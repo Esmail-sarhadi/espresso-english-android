@@ -18,7 +18,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.VolumeUp
@@ -192,10 +194,14 @@ fun WordSheet(
     onDismiss: () -> Unit,
     onToggleSave: () -> Unit,
     modifier: Modifier = Modifier,
+    /** When non-null the Persian meaning can be edited in place (notebook). */
+    onEditMeaning: ((String) -> Unit)? = null,
 ) {
     val palette = espresso
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val speaker = rememberSpeaker()
+    var editing by remember(token) { mutableStateOf(false) }
+    var draft by remember(token) { mutableStateOf(meaning?.fa.orEmpty()) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -271,12 +277,39 @@ fun WordSheet(
                         color = palette.textSecondary,
                     )
                 }
-            } else {
-                Text(
-                    text = meaning.fa,
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = palette.textPrimary,
+            } else if (editing) {
+                androidx.compose.material3.OutlinedTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    textStyle = MaterialTheme.typography.titleMedium,
+                    colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = palette.accent,
+                        unfocusedBorderColor = palette.outline,
+                        focusedTextColor = palette.textPrimary,
+                        unfocusedTextColor = palette.textPrimary,
+                        cursorColor = palette.accent,
+                    ),
                 )
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = meaning.fa,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = palette.textPrimary,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (onEditMeaning != null) {
+                        SoftIconButton(
+                            icon = Icons.Rounded.Edit,
+                            contentDescription = "ویرایش معنی",
+                            onClick = { editing = true },
+                            background = palette.surfaceHigh,
+                            tint = palette.textSecondary,
+                            size = 36.dp,
+                        )
+                    }
+                }
             }
 
             meaning?.en?.takeIf { it.isNotBlank() }?.let { definition ->
@@ -308,6 +341,26 @@ fun WordSheet(
             }
 
             Spacer(Modifier.height(24.dp))
+
+            if (editing) {
+                Button(
+                    onClick = {
+                        onEditMeaning?.invoke(draft)
+                        editing = false
+                    },
+                    modifier = Modifier.fillMaxWidth().height(52.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = palette.mint.copy(alpha = 0.18f),
+                        contentColor = palette.mint,
+                    ),
+                ) {
+                    Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("ذخیرهٔ معنی", style = MaterialTheme.typography.titleMedium)
+                }
+                Spacer(Modifier.height(10.dp))
+            }
 
             Button(
                 onClick = onToggleSave,

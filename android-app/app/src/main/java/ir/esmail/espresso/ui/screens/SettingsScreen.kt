@@ -69,7 +69,33 @@ fun SettingsScreen(
     var checking by remember { mutableStateOf(false) }
     var showTour by remember { mutableStateOf(false) }
     var reports by remember { mutableStateOf<List<ProviderReport>>(emptyList()) }
+    var showOemGuide by remember { mutableStateOf(false) }
+    var importStatus by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
+    val importLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.GetContent(),
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            importStatus = "در حال خواندن پشتیبان…"
+            val text = runCatching {
+                context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+            }.getOrNull()
+            if (text.isNullOrBlank()) {
+                importStatus = "فایل خوانده نشد."
+            } else {
+                vm.importData(text) { result ->
+                    importStatus = result.fold(
+                        onSuccess = { summary: ir.esmail.espresso.data.UserRepository.ImportSummary ->
+                            "ادغام شد: ${Fa.num(summary.totalWords)} واژه، ${Fa.num(summary.phrasesAdded)} عبارت، " +
+                                "${Fa.num(summary.progress)} درس، ${Fa.num(summary.quizzes)} آزمون، ${Fa.num(summary.reviews)} مرور"
+                        },
+                        onFailure = { it.message ?: "پشتیبان معتبر نیست." },
+                    )
+                }
+            }
+        }
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().statusBarsPadding(),
@@ -273,6 +299,110 @@ fun SettingsScreen(
         }
 
         item {
+            SettingsCard(title = "یادآوری مرور") {
+                Text(
+                    text = "هر روز سر ساعت دلخواهت یادآوری بگیر؛ فقط وقتی چیزی برای مرور داری یا زنجیره‌ات در خطر است.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary,
+                )
+                Spacer(Modifier.height(10.dp))
+                val enabled = settings.reminderTime.isNotBlank()
+                ToggleRow(
+                    title = if (enabled) "یادآوری روشن · ${Fa.digits(settings.reminderTime)}" else "یادآوری روزانه",
+                    subtitle = if (enabled) "با ساعت و منطقهٔ زمانی گوشی" else "خاموش",
+                    checked = enabled,
+                    onCheckedChange = { on ->
+                        val t = if (on) "20:00" else ""
+                        vm.setReminderTime(t)
+                        ir.esmail.espresso.reminders.ReminderScheduler.schedule(context, t)
+                    },
+                )
+                if (enabled) {
+                    Spacer(Modifier.height(4.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("08:00", "12:00", "18:00", "20:00", "21:30").forEach { t ->
+                            FilterPill(
+                                text = Fa.digits(t),
+                                selected = settings.reminderTime == t,
+                                onClick = {
+                                    vm.setReminderTime(t)
+                                    ir.esmail.espresso.reminders.ReminderScheduler.schedule(context, t)
+                                },
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(palette.accentSoft)
+                            .clickable { showOemGuide = true }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                    ) {
+                        Text("راهنمای باتری و خودکار-شروع (شیائومی / سامسونگ)", style = MaterialTheme.typography.labelLarge, color = palette.accent)
+                    }
+                }
+            }
+        }
+
+        item {
+            SettingsCard(title = "پشتیبان‌گیری و بازیابی") {
+                Text(
+                    text = "از واژه‌ها، عبارت‌ها، پیشرفت، آزمون‌ها، مرورها و آمار پشتیبان بگیر؛ روی گوشی جدید همان فایل را وارد کن. ورود، داده‌ها را ادغام می‌کند، نه جایگزین.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textSecondary,
+                )
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(palette.accentSoft)
+                            .clickable {
+                                vm.exportData { result ->
+                                    result.onSuccess { json ->
+                                        val file = java.io.File(context.cacheDir, "espresso-backup.json")
+                                        file.writeText(json, Charsets.UTF_8)
+                                        val uri = androidx.core.content.FileProvider.getUriForFile(
+                                            context, "${context.packageName}.fileprovider", file,
+                                        )
+                                        val share = Intent(Intent.ACTION_SEND).apply {
+                                            type = "application/json"
+                                            putExtra(Intent.EXTRA_STREAM, uri)
+                                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                        }
+                                        runCatching {
+                                            context.startActivity(Intent.createChooser(share, "اشتراک‌گذاری پشتیبان"))
+                                        }
+                                    }
+                                }
+                            }
+                            .padding(vertical = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("صدور پشتیبان", style = MaterialTheme.typography.labelLarge, color = palette.accent)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(palette.mint.copy(alpha = 0.14f))
+                            .clickable { importLauncher.launch("application/json") }
+                            .padding(vertical = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("ورود پشتیبان", style = MaterialTheme.typography.labelLarge, color = palette.mint)
+                    }
+                }
+                importStatus?.let {
+                    Spacer(Modifier.height(10.dp))
+                    Text(it, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+            }
+        }
+
+        item {
             SettingsCard(title = "اتصال به سرویس‌های آنلاین") {
                 Text(
                     text = "بررسی کن کدام سرویس ترجمه و ترانه از شبکهٔ تو در دسترس است. اگر همه قرمز بودند، VPN یا اینترنت دیگری را امتحان کن.",
@@ -382,6 +512,33 @@ fun SettingsScreen(
 
     if (showTour) {
         OnboardingTour(onFinish = { showTour = false })
+    }
+
+    if (showOemGuide) {
+        AlertDialog(
+            onDismissRequest = { showOemGuide = false },
+            title = { Text("یادآوری روی گوشی‌های شیائومی و سامسونگ") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "شیائومی (MIUI / HyperOS): تنظیمات ← برنامه‌ها ← مدیریت برنامه‌ها ← Espresso English ← «خودکار-شروع» را روشن کن؛ و در «صرفه‌جویی باتری» گزینهٔ «بدون محدودیت» را انتخاب کن. سپس برنامه را در فهرست «اخیراً» قفل کن.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
+                    )
+                    Text(
+                        "سامسونگ (One UI): تنظیمات ← باتری ← محدودیت‌های استفاده در پس‌زمینه ← Espresso English را از «برنامه‌های خواب» بردار و به «هرگز خواب نیست» اضافه کن.",
+                        style = MaterialTheme.typography.bodySmall, color = palette.textSecondary,
+                    )
+                    Text(
+                        "این محدودیت‌ها از سوی سازنده‌اند و هیچ برنامه‌ای نمی‌تواند از داخل خودش دورشان بزند؛ یادآوری با WorkManager برنامه‌ریزی شده و پس از ریبوت هم زنده می‌ماند.",
+                        style = MaterialTheme.typography.labelSmall, color = palette.textTertiary,
+                    )
+                }
+            },
+            confirmButton = { TextButton(onClick = { showOemGuide = false }) { Text("فهمیدم", color = palette.accent) } },
+            containerColor = palette.surface,
+            titleContentColor = palette.textPrimary,
+            textContentColor = palette.textSecondary,
+        )
     }
 
     if (confirmClear) {

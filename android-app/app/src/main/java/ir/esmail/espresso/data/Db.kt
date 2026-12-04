@@ -133,7 +133,7 @@ interface AppDao {
     fun quizFlow(): Flow<List<QuizResultEntity>>
 
     @Insert
-    suspend fun insertQuiz(result: QuizResultEntity)
+    suspend fun insertQuiz(result: QuizResultEntity): Long
 
     @Query("DELETE FROM quiz_results")
     suspend fun clearQuizzes()
@@ -254,19 +254,24 @@ interface AppDao {
         SavedPhraseEntity::class,
         FavoriteEntity::class,
         PronunciationAttemptEntity::class,
+        QuizAnswerEntity::class,
+        ReviewLogEntity::class,
+        ListenSessionEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dao(): AppDao
+    abstract fun activityDao(): ActivityDao
 
     companion object {
         fun build(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, "espresso.db")
-                // The schema is authored by this app only; destructive migration is a last resort
-                // guard so a future version bump can never leave the app stuck on launch.
-                .fallbackToDestructiveMigration(dropAllTables = true)
+                // Explicit migrations only: an update must never wipe a learner's words, progress
+                // or streak. A missing path throws on open, which is loud in testing instead of
+                // silent data loss in production.
+                .addMigrations(*Migrations.ALL)
                 .build()
     }
 }

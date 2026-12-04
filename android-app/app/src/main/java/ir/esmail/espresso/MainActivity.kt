@@ -37,6 +37,13 @@ class MainActivity : ComponentActivity() {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
             }
 
+            // Keep the reminder chain armed on every launch (cheap; REPLACE only when the time changed).
+            val reminderTime by viewModel.settings.collectAsStateWithLifecycle()
+            LaunchedEffect(reminderTime.reminderTime) {
+                ir.esmail.espresso.reminders.ReminderScheduler.ensureChannel(this@MainActivity)
+                ir.esmail.espresso.reminders.ReminderScheduler.schedule(this@MainActivity, reminderTime.reminderTime)
+            }
+
             val view = LocalView.current
             LaunchedEffect(dark) {
                 val window = (view.context as? ComponentActivity)?.window ?: return@LaunchedEffect

@@ -183,6 +183,10 @@ fun NotebookScreen(
                 vm.deleteWord(word)
                 selected = null
             },
+            onEditMeaning = { newMeaning ->
+                vm.editWordMeaning(word, newMeaning)
+                selected = null
+            },
         )
     }
 }

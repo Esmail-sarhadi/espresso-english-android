@@ -69,9 +69,13 @@ fun ReviewScreen(
     var revealed by remember { mutableStateOf(false) }
     var reviewed by remember { mutableStateOf(0) }
 
-    LaunchedEffect(Unit) {
-        due = vm.dueWords(40)
-        duePhrases = vm.duePhrases(40)
+    // Loads a capped, weakest-first session (Srs.planSession). Reloading after the session ends
+    // picks up cards that came due again in the meantime (AGAIN = +10 min) without ever repeating
+    // a card inside one pass.
+    var session by remember { mutableStateOf(0) }
+    LaunchedEffect(session) {
+        due = vm.dueWords()
+        duePhrases = vm.duePhrases()
     }
 
     val cards = due.orEmpty()
@@ -144,18 +148,33 @@ fun ReviewScreen(
                     },
                     modifier = Modifier.weight(1f),
                     action = {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(14.dp))
-                                .background(palette.accent)
-                                .clickable(onClick = onGoToNotebook)
-                                .padding(horizontal = 20.dp, vertical = 12.dp),
-                        ) {
-                            Text(
-                                text = "رفتن به دفترچه",
-                                style = MaterialTheme.typography.labelLarge,
-                                color = palette.accentInk,
-                            )
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(palette.surfaceHigh)
+                                    .clickable { index = 0; reviewed = 0; session += 1 }
+                                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                            ) {
+                                Text(
+                                    text = "بررسی دوباره",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = palette.textSecondary,
+                                )
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .background(palette.accent)
+                                    .clickable(onClick = onGoToNotebook)
+                                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                            ) {
+                                Text(
+                                    text = "رفتن به دفترچه",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = palette.accentInk,
+                                )
+                            }
                         }
                     },
                 )

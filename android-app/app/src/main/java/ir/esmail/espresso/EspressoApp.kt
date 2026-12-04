@@ -25,7 +25,7 @@ class AppContainer(context: Context) {
 
     val content: ContentRepository by lazy { ContentRepository(appContext) }
 
-    val users: UserRepository by lazy { UserRepository(database.dao()) }
+    val users: UserRepository by lazy { UserRepository(database.dao(), database.activityDao(), BuildConfig.VERSION_NAME) }
 
     private val bundledTts: BundledTts by lazy { BundledTts(appContext) }
 

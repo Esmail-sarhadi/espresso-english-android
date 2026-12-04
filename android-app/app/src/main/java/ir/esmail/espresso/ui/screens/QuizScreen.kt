@@ -44,6 +44,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -87,11 +88,13 @@ fun QuizScreen(
     var correctCount by rememberSaveable { mutableStateOf(0) }
     var finished by rememberSaveable { mutableStateOf(false) }
     var recorded by rememberSaveable { mutableStateOf(false) }
+    // One row per answered question, persisted with the quiz result (v3 activity memory).
+    val answers = remember(episode.id) { mutableStateListOf<ir.esmail.espresso.data.QuizAnswerEntity>() }
 
     LaunchedEffect(finished) {
         if (finished && !recorded) {
             recorded = true
-            vm.recordQuiz(episode, correctCount, questions.size)
+            vm.recordQuiz(episode, correctCount, questions.size, answers.toList())
         }
     }
 
@@ -257,6 +260,15 @@ fun QuizScreen(
                                         selected = optionIndex
                                         vm.playSound(if (isCorrect) SoundManager.CORRECT else SoundManager.WRONG)
                                         if (isCorrect) correctCount += 1
+                                        answers += ir.esmail.espresso.data.QuizAnswerEntity(
+                                            quizResultId = 0L,
+                                            episodeId = episode.id,
+                                            kind = q.kind.name,
+                                            prompt = q.prompt,
+                                            correctAnswer = q.options[q.correctIndex],
+                                            pickedAnswer = option,
+                                            correct = isCorrect,
+                                        )
                                     }
                                     .padding(horizontal = 14.dp, vertical = 14.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -357,6 +369,7 @@ fun QuizScreen(
                     correctCount = 0
                     finished = false
                     recorded = false
+                    answers.clear()
                 },
                 onClose = onClose,
             )

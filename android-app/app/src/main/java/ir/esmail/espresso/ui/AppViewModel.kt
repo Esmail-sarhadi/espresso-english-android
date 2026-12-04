@@ -98,31 +98,34 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
      */
     private suspend fun persistPlayback() {
         var lastSavedFraction = -1f
-        var lastPosition = 0L
+        var lastTickAt = 0L
         var pendingDelta = 0L
         var activeEpisode: String? = null
         player.state.collect { state ->
             val episodeId = state.episodeId
             if (episodeId == null || state.durationMs <= 0L) {
                 pendingDelta = 0L
+                lastTickAt = 0L
                 return@collect
             }
+            val now = android.os.SystemClock.elapsedRealtime()
             if (activeEpisode != episodeId) {
                 activeEpisode = episodeId
                 lastSavedFraction = -1f
-                lastPosition = state.positionMs
+                lastTickAt = now
                 pendingDelta = 0L
             }
             // Persist a FRACTION of playback progress. TTS WAVs and the authored transcript have
             // different durations, so storing an absolute millisecond value resumes at the wrong
             // sentence. A fraction works for both timelines.
             val fraction = (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f)
-            // Sum the small 50 ms ticks between saves. Comparing only consecutive ticks produced
-            // ~50 ms deltas which were discarded — the reason "0 minutes" and an empty streak.
-            val rawDelta = state.positionMs - lastPosition
-            val tickDelta = rawDelta.coerceIn(0L, 500L)
-            if (state.isPlaying) pendingDelta += tickDelta
-            lastPosition = state.positionMs
+            // Listening time = wall-clock time spent playing between ticks (bounded to 5 s so a
+            // stalled main thread cannot invent minutes). The old code summed position deltas
+            // clamped to 500 ms, so background playback under-counted the daily goal.
+            if (state.isPlaying && lastTickAt > 0L) {
+                pendingDelta += (now - lastTickAt).coerceIn(0L, 5_000L)
+            }
+            lastTickAt = now
 
             val moved = kotlin.math.abs(fraction - lastSavedFraction) >= 0.02f
             val settled = !state.isPlaying && kotlin.math.abs(fraction - lastSavedFraction) > 0.001f
@@ -178,12 +181,12 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { users.deleteWord(word) }
     }
 
-    fun rateWord(word: SavedWordEntity, rating: Rating) {
-        viewModelScope.launch { users.rate(word, rating) }
+    fun rateWord(word: SavedWordEntity, rating: Rating, onDone: (SavedWordEntity) -> Unit = {}) {
+        viewModelScope.launch { onDone(users.rate(word, rating)) }
     }
 
-    fun recordQuiz(episode: Episode, score: Int, total: Int) {
-        viewModelScope.launch { users.recordQuiz(episode, score, total) }
+    fun recordQuiz(episode: Episode, score: Int, total: Int, answers: List<ir.esmail.espresso.data.QuizAnswerEntity> = emptyList()) {
+        viewModelScope.launch { users.recordQuiz(episode, score, total, answers) }
     }
 
     fun setTheme(mode: ThemeMode) = viewModelScope.launch { users.setTheme(mode) }
@@ -221,8 +224,36 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { users.deletePhrase(phrase) }
     }
 
-    fun ratePhrase(phrase: SavedPhraseEntity, rating: Rating) {
-        viewModelScope.launch { users.ratePhrase(phrase, rating) }
+    fun ratePhrase(phrase: SavedPhraseEntity, rating: Rating, onDone: (SavedPhraseEntity) -> Unit = {}) {
+        viewModelScope.launch { onDone(users.ratePhrase(phrase, rating)) }
+    }
+
+    fun editWordMeaning(word: SavedWordEntity, meaning: String) {
+        viewModelScope.launch { users.editWordMeaning(word, meaning) }
+    }
+
+    fun editPhraseMeaning(phrase: SavedPhraseEntity, meaning: String) {
+        viewModelScope.launch { users.editPhraseMeaning(phrase, meaning) }
+    }
+
+    // ---- personalisation / reminder (5.5.0) ------------------------------------------------
+
+    fun setPersonalisation(cefr: String, accent: String, topics: String) {
+        viewModelScope.launch { users.setPersonalisation(cefr, accent, topics) }
+    }
+
+    fun setReminderTime(time: String) {
+        viewModelScope.launch { users.setReminderTime(time) }
+    }
+
+    /** Persists progress immediately (called from onStop so a kill never loses the last seconds). */
+    fun flushProgress() {
+        val state = player.state.value
+        val id = state.episodeId ?: return
+        if (state.durationMs <= 0L) return
+        val fraction = (state.positionMs.toFloat() / state.durationMs).coerceIn(0f, 1f)
+        val source = episode(id)?.durationMs ?: state.durationMs
+        viewModelScope.launch { users.saveProgress(id, (fraction * source).toLong(), source, 0L) }
     }
 
     suspend fun duePhrases(limit: Int = 40): List<SavedPhraseEntity> = users.duePhrases(limit)
@@ -249,6 +280,10 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
 
     fun exportData(onResult: (Result<String>) -> Unit) {
         viewModelScope.launch { onResult(runCatching { users.exportSnapshot() }) }
+    }
+
+    fun importData(json: String, onResult: (Result<ir.esmail.espresso.data.UserRepository.ImportSummary>) -> Unit) {
+        viewModelScope.launch { onResult(runCatching { users.importSnapshot(json) }) }
     }
 
     fun clearLearningData(onDone: () -> Unit = {}) {

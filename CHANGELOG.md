@@ -3,6 +3,45 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.5.0] — 2026-12-05
+
+### Added — memory (phase 2)
+- **Full activity memory** (Room v3): `quiz_answers` (every question, pick, correctness),
+  `review_logs` (every Leitner rating with box before/after), `listen_sessions`. Export includes
+  all of them.
+- **Explicit Room migrations** `1→2→3` (`Migrations.kt`); `fallbackToDestructiveMigration` is gone.
+  A learner updating from any 5.x build keeps words, progress, streaks and settings.
+- **Backup import**: a JSON backup can be merged into this device (`BackupMerge`, unit-tested):
+  progress keeps completions and the furthest position, words take the later review and the better
+  box (review counts are a max, never a sum), daily listening is a max per day, quizzes/answers/
+  attempts/reviews are appended with timestamp de-duplication, settings only fill absent keys.
+  `schemaVersion` on every backup; newer backups are refused with a readable message.
+- **Daily review reminder** (WorkManager, self-rescheduling `OneTimeWorkRequest`, re-armed on boot /
+  app update / time-zone / clock change). Quiet when there is nothing due and no streak at risk.
+  Settings: on/off + time chips. In-app guide for MIUI/HyperOS and Samsung battery limits.
+- **Leitner hardening**: due dates are local *days* (device zone, DST-safe), derived from the
+  scheduling instant — never from the wall clock; AGAIN re-shows a card the same day (10–60 min);
+  the daily queue is capped at 40 and prioritises the weakest / most overdue cards, never repeating
+  a card inside one pass; Review screen offers «بررسی دوباره» after a finished pass.
+- **Edit meaning** in the notebook (word sheet), reported as missing in the 5.4.1 review.
+- Personalisation settings fields (`cefr`, `accent`, `topics`) and `reminderTime` in `AppSettings`.
+- Maven Central mirror (Aliyun) in `settings.gradle.kts`: `repo.maven.apache.org` is unreachable
+  from Iranian networks and the build hung on it.
+
+### Changed
+- Listening time is wall-clock (`elapsedRealtime`, ≤5 s per tick) instead of position deltas clamped
+  to 500 ms — background playback no longer under-counts the daily goal. Progress is also flushed
+  on `onStop` so a kill loses at most a tick.
+- `AppViewModel.rateWord/ratePhrase` return the updated entity; `recordQuiz` stores the answers.
+
+### Tested
+- JVM: 35 unit tests green (12 lyrics, 3 seed, 10 Leitner/streak/reminder, 10 backup merge).
+  The zone test caught a real bug (`nextDue` used `Instant.now()`); fixed.
+- Emulator API 35 x86_64: `MigrationTest` (androidTest) **OK (3 tests)** — v1→v3 and v2→v3 with
+  learner rows, validated against the exported schema.
+- **Not tested**: import on a device through the file picker UI; reminder firing at the chosen
+  time on a real MIUI/Samsung device; ARM.
+
 ## [5.4.2] — 2026-12-04
 
 ### Fixed
