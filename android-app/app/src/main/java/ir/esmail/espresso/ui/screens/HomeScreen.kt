@@ -4,6 +4,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import ir.esmail.espresso.tour.tourAnchor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -122,7 +123,7 @@ fun HomeScreen(
         }
 
         item {
-            Column(Modifier.padding(horizontal = 18.dp)) {
+            Column(Modifier.padding(horizontal = 18.dp).tourAnchor(ir.esmail.espresso.tour.A.HOME_TOOLS)) {
                 SectionTitle(title = "ابزارهای هوشمند", trailing = null, onTrailingClick = null)
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -295,6 +296,7 @@ private fun Header(onOpenSettings: () -> Unit, onOpenTranslate: () -> Unit) {
                 icon = Icons.Rounded.Settings,
                 contentDescription = "تنظیمات",
                 onClick = onOpenSettings,
+                modifier = Modifier.tourAnchor(ir.esmail.espresso.tour.A.HOME_SETTINGS),
             )
         }
     }
@@ -326,7 +328,11 @@ private fun ResumeCard(
                 ),
             )
             .border(1.dp, accent.copy(alpha = 0.28f), RoundedCornerShape(28.dp))
-            .clickable(onClick = onClick),
+            .tourAnchor(ir.esmail.espresso.tour.A.HOME_RESUME)
+            .clickable {
+                ir.esmail.espresso.tour.TourBridge.report(ir.esmail.espresso.tour.TourAction.TAP_ANCHOR)
+                onClick()
+            },
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(14.dp),
@@ -401,7 +407,8 @@ private fun ResumeCard(
 private fun StatsRow(stats: LearnerStats) {
     val palette = espresso
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp)
+            .tourAnchor(ir.esmail.espresso.tour.A.HOME_STATS),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         StatTile(

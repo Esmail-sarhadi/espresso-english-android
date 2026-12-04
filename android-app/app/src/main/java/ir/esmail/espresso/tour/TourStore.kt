@@ -29,6 +29,11 @@ class TourStore(private val context: Context) {
         val COMPLETED = booleanPreferencesKey("completed")
     }
 
+    /** Index (in the full unseen list) at which the last `pending()` resumed; for absolute numbering. */
+    @Volatile
+    var resumeOffset: Int = 0
+        private set
+
     val progress: Flow<TourProgress> = context.tourDataStore.data.map { p ->
         TourProgress(
             version = p[Keys.VERSION] ?: 0,
@@ -49,9 +54,12 @@ class TourStore(private val context: Context) {
     /** Steps still to show, in order, starting at the saved index when the version is unchanged. */
     suspend fun pending(steps: List<TourStep>): List<TourStep> {
         val p = current()
-        val unseen = steps.filter { it.version > p.version }
+        // The welcome/personalisation is a full screen (TourWelcomeScreen); the matching step is a
+        // marker for versioning only and is never shown as a tooltip.
+        val unseen = steps.filter { it.version > p.version && it.id != PERSONALISATION_STEP }
         // Resume only when the saved index points inside the unseen list of the same version.
-        return if (!p.completed && p.stepIndex in 1 until unseen.size) unseen.drop(p.stepIndex) else unseen
+        resumeOffset = if (!p.completed && p.stepIndex in 1..unseen.size) p.stepIndex.coerceAtMost(unseen.size - 1) else 0
+        return unseen.drop(resumeOffset)
     }
 
     suspend fun saveStep(step: TourStep, indexInPending: Int) {

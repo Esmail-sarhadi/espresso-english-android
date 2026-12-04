@@ -58,7 +58,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import ir.esmail.espresso.ui.screens.OnboardingTour
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -121,45 +120,8 @@ fun AppRoot(vm: AppViewModel) {
         is ContentState.Loading -> SplashScreen()
         is ContentState.Failed -> ErrorScreen(message = state.message, onRetry = { vm.loadContent() })
         is ContentState.Ready -> {
-            val context = LocalContext.current
-            var showTour by remember { mutableStateOf(!TourPrefs.seen(context)) }
-            Box(Modifier.fillMaxSize()) {
-                MainNavigation(vm = vm, bundle = state.bundle)
-                AnimatedVisibility(
-                    visible = showTour,
-                    enter = fadeIn(tween(260)),
-                    exit = fadeOut(tween(320)),
-                ) {
-                    OnboardingTour(
-                        episodeCount = state.bundle.episodes.size,
-                        onFinish = {
-                            TourPrefs.markSeen(context)
-                            showTour = false
-                        },
-                    )
-                }
-            }
+            MainNavigation(vm = vm, bundle = state.bundle)
         }
-    }
-}
-
-/** Remembers whether the first-run walkthrough has already been shown. */
-object TourPrefs {
-    private const val FILE = "espresso_onboarding"
-    private const val KEY_SEEN = "seen"
-
-    fun seen(context: android.content.Context): Boolean =
-        context.getSharedPreferences(FILE, android.content.Context.MODE_PRIVATE)
-            .getBoolean(KEY_SEEN, false)
-
-    fun markSeen(context: android.content.Context) {
-        context.getSharedPreferences(FILE, android.content.Context.MODE_PRIVATE)
-            .edit().putBoolean(KEY_SEEN, true).apply()
-    }
-
-    fun reset(context: android.content.Context) {
-        context.getSharedPreferences(FILE, android.content.Context.MODE_PRIVATE)
-            .edit().putBoolean(KEY_SEEN, false).apply()
     }
 }
 
@@ -261,6 +223,9 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
         }
     }
 
+    // Route of the *visible* destination ("home", "library", "player", ...), used by the tour.
+    val visibleRoute = backStackEntry?.destination?.route?.substringBefore('/')?.substringBefore('?').orEmpty()
+
     Scaffold(
         containerColor = palette.background,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -296,6 +261,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
         },
     ) { innerPadding ->
         CompositionLocalProvider(LocalBottomInset provides innerPadding.calculateBottomPadding()) {
+            Box(Modifier.fillMaxSize()) {
             NavHost(
                 navController = navController,
                 startDestination = ROUTE_HOME,
@@ -489,6 +455,20 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         )
                     }
                 }
+            }
+            // Interactive, mandatory first-run tour (versioned, resumable); sits above every screen.
+            ir.esmail.espresso.tour.TourHost(
+                vm = vm,
+                currentRoute = visibleRoute,
+                navigate = { target ->
+                    when {
+                        target == ir.esmail.espresso.tour.R_LESSON_FIRST ->
+                            navController.navigate("$ROUTE_PLAYER/${bundle.episodes.firstOrNull()?.id.orEmpty()}")
+                        target == ROUTE_SETTINGS -> navController.navigate(ROUTE_SETTINGS)
+                        TABS.any { it.route == target } -> navController.navigateTopLevel(target)
+                    }
+                },
+            )
             }
         }
     }

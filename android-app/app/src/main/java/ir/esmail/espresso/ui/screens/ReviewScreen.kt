@@ -52,6 +52,7 @@ import ir.esmail.espresso.ui.components.ThinProgress
 import ir.esmail.espresso.ui.components.rememberSpeaker
 import ir.esmail.espresso.ui.theme.Fraunces
 import ir.esmail.espresso.ui.theme.espresso
+import ir.esmail.espresso.tour.tourAnchor
 
 @Composable
 fun ReviewScreen(
@@ -223,7 +224,11 @@ fun ReviewScreen(
                                     ),
                                 )
                                 .border(1.dp, palette.outline, RoundedCornerShape(28.dp))
-                                .clickable { revealed = true }
+                                .tourAnchor(ir.esmail.espresso.tour.A.REVIEW_CARD)
+                                .clickable {
+                                    revealed = true
+                                    ir.esmail.espresso.tour.TourBridge.report(ir.esmail.espresso.tour.TourAction.REVEAL_MEANING)
+                                }
                                 .padding(24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
@@ -333,9 +338,13 @@ fun ReviewScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 18.dp)
+                            .tourAnchor(ir.esmail.espresso.tour.A.REVIEW_REVEAL)
                             .clip(RoundedCornerShape(16.dp))
                             .background(palette.accent)
-                            .clickable { revealed = true }
+                            .clickable {
+                                revealed = true
+                                ir.esmail.espresso.tour.TourBridge.report(ir.esmail.espresso.tour.TourAction.REVEAL_MEANING)
+                            }
                             .padding(vertical = 16.dp),
                         contentAlignment = Alignment.Center,
                     ) {

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -88,26 +89,29 @@ fun TourOverlay(
             }
         }
 
-        // Touch gate. Empty clickable so the Box participates in hit testing above the scrim.
-        Box(
-            Modifier
-                .fillMaxSize()
-                .pointerInput(frame.step.id, anchor) {
-                    detectTapGestures { offset ->
-                        val inside = anchor?.contains(offset) == true
-                        if (inside) return@detectTapGestures // let the real UI get it
-                        if (frame.step.expects == TourAction.NONE) onNext()
-                    }
-                },
-        )
-
+        // Touch gate = four opaque-to-touch rectangles AROUND the hole. Nothing is placed over the
+        // hole itself, so hit-testing goes straight to the real UI underneath (Compose has no way to
+        // forward a consumed event to a sibling; not covering the area is the only correct trick).
+        val hole = anchor?.let { inflateForHole(it) }
+        val density = LocalDensity.current
         val screenH = with(density) { androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp.dp.toPx() }
+        val screenW = with(density) { androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp.dp.toPx() }
+        if (hole == null) {
+            ScrimTapCatcher(Modifier.fillMaxSize(), frame.step.expects == TourAction.NONE, onNext)
+        } else {
+            ScrimTapCatcher(Modifier.fillMaxWidth().height(with(density) { hole.top.toDp() }), enabled = frame.step.expects == TourAction.NONE, onNext)
+            ScrimTapCatcher(Modifier.fillMaxWidth().height(with(density) { (screenH - hole.bottom).coerceAtLeast(0f).toDp() }).align(Alignment.BottomCenter), enabled = frame.step.expects == TourAction.NONE, onNext)
+            ScrimTapCatcher(Modifier.width(with(density) { hole.left.toDp() }).height(with(density) { hole.height.toDp() }).align(Alignment.CenterStart).offset(y = with(density) { (hole.top - (screenH - hole.height) / 2f).toDp() }), enabled = frame.step.expects == TourAction.NONE, onNext)
+            ScrimTapCatcher(Modifier.width(with(density) { (screenW - hole.right).coerceAtLeast(0f).toDp() }).height(with(density) { hole.height.toDp() }).align(Alignment.CenterEnd).offset(y = with(density) { (hole.top - (screenH - hole.height) / 2f).toDp() }), enabled = frame.step.expects == TourAction.NONE, onNext)
+        }
         val showCardBelow = (anchor?.let { it.center.y < screenH / 2f } ?: true)
+        val bottomInset = ir.esmail.espresso.ui.LocalBottomInset.current
         TourTooltip(
             frame = frame,
             modifier = Modifier
                 .align(if (showCardBelow) Alignment.BottomCenter else Alignment.TopCenter)
-                .padding(horizontal = 20.dp, vertical = 28.dp),
+                .padding(horizontal = 20.dp)
+                .padding(top = 28.dp, bottom = 28.dp + bottomInset),
             onNext = onNext,
             onLater = onLater,
         )
@@ -116,6 +120,16 @@ fun TourOverlay(
 
 private fun inflateForHole(r: Rect): Rect =
     Rect(r.left - 14f, r.top - 14f, r.right + 14f, r.bottom + 14f)
+
+@Composable
+private fun ScrimTapCatcher(modifier: Modifier, enabled: Boolean, onNext: () -> Unit) {
+    androidx.compose.foundation.layout.Box(
+        modifier.pointerInput(enabled) {
+            if (!enabled) return@pointerInput
+            detectTapGestures { onNext() }
+        },
+    )
+}
 
 @Composable
 private fun TourTooltip(frame: TourFrame, modifier: Modifier, onNext: () -> Unit, onLater: () -> Unit) {

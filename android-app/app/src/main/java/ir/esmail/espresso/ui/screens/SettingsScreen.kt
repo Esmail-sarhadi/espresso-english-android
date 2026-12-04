@@ -252,7 +252,9 @@ fun SettingsScreen(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
                         .background(palette.accentSoft)
-                        .clickable { showTour = true }
+                        .clickable {
+                        ir.esmail.espresso.tour.TourBridge.controller?.let { it.replay() }
+                    }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
                     Text("دیدن دوبارهٔ تور آموزشی", style = MaterialTheme.typography.labelLarge, color = palette.accent)
@@ -511,7 +513,13 @@ fun SettingsScreen(
     }
 
     if (showTour) {
-        OnboardingTour(onFinish = { showTour = false })
+        // Replays the interactive tour from the first step (versioned store is reset).
+        androidx.compose.runtime.LaunchedEffect(Unit) {
+            ir.esmail.espresso.tour.TourBridge.controller?.let { c ->
+                c.replay()
+            }
+            showTour = false
+        }
     }
 
     if (showOemGuide) {

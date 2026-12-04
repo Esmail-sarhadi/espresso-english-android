@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.ImeAction
+import ir.esmail.espresso.tour.tourAnchor
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -103,13 +104,16 @@ fun LibraryScreen(
                     color = palette.textTertiary,
                 )
                 Spacer(Modifier.height(16.dp))
-                SearchField(value = query, onValueChange = { query = it })
+                Box(Modifier.tourAnchor(ir.esmail.espresso.tour.A.LIB_SEARCH)) {
+                    SearchField(value = query, onValueChange = { query = it })
+                }
                 Spacer(Modifier.height(12.dp))
             }
         }
 
         item {
             LazyRow(
+                modifier = Modifier.tourAnchor(ir.esmail.espresso.tour.A.LIB_LEVEL),
                 contentPadding = PaddingValues(horizontal = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {

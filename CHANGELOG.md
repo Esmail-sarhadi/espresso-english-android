@@ -5,6 +5,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [5.5.0] — 2026-12-05
 
+### Added — mandatory interactive tour (phase 3)
+- **Replaces the 4-page onboarding** with a versioned, resumable spotlight tour over the real UI:
+  welcome + personalisation (CEFR A1–C2, American/British accent, topics, daily goal), then 12
+  steps covering Home/continue, streak & goal, smart tools, Library level filter, lesson playback
+  controls, "tap a word", lesson tabs, spaced review, notebook, podcasts, settings/backup.
+  Permission-only features are explained; nothing is requested mid-tour.
+- Steps that need an action unlock «بعدی» only after the learner does it on the real screen (taps
+  inside the spotlight hole reach the UI; the scrim around it is blocked by four tap-catchers —
+  Compose cannot forward a consumed event to a sibling, so the hole is simply never covered).
+- «بعداً ادامه می‌دهم» persists the step (Preferences DataStore); relaunch resumes at that step
+  with absolute numbering («گام ۵ از ۱۲»). Steps carry a `version`; after an update only the new
+  steps are shown to existing users. Replays from Settings.
+
+### Tested
+- Emulator API 35 x86_64: fresh install → welcome → personalise → start → step 1 action (lesson
+  opened through the hole) → «انجام شد ✓» → steps 2–4 (auto-navigates to Library, level pills
+  spotlighted) → «بعداً» → relaunch → resumed at step 5. 0 crashes.
+- **Not tested**: ARM; steps 5–12 end-to-end on device; tour on a tablet/large font.
+
 ### Added — memory (phase 2)
 - **Full activity memory** (Room v3): `quiz_answers` (every question, pick, correctness),
   `review_logs` (every Leitner rating with box before/after), `listen_sessions`. Export includes

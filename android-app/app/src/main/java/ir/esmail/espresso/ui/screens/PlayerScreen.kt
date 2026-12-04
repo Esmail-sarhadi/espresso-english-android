@@ -87,6 +87,7 @@ import ir.esmail.espresso.ui.theme.TranscriptStyle
 import ir.esmail.espresso.ui.theme.TranscriptTranslationStyle
 import ir.esmail.espresso.ui.theme.coverAccent
 import ir.esmail.espresso.ui.theme.espresso
+import ir.esmail.espresso.tour.tourAnchor
 import java.util.Locale
 
 private val SPEEDS = listOf(0.75f, 1f, 1.25f, 1.5f)
@@ -498,6 +499,7 @@ private fun Controls(
         Box {
             Box(
                 modifier = Modifier
+                    .tourAnchor(ir.esmail.espresso.tour.A.LESSON_SPEED)
                     .clip(CircleShape)
                     .background(palette.surfaceHigh)
                     .clickable { onSpeedMenu(true) }
@@ -533,6 +535,7 @@ private fun Controls(
         Box(
             modifier = Modifier
                 .size(68.dp)
+                .tourAnchor(ir.esmail.espresso.tour.A.LESSON_PLAY)
                 .clip(CircleShape)
                 .background(palette.accent)
                 .clickable(onClick = onToggle),
@@ -561,6 +564,7 @@ private fun Controls(
         Box {
             Box(
                 modifier = Modifier
+                    .tourAnchor(ir.esmail.espresso.tour.A.LESSON_SLEEP)
                     .clip(CircleShape)
                     .background(if (sleepEndsAt != null) palette.accentSoft else palette.surfaceHigh)
                     .clickable { onTimerMenu(true) }
@@ -603,6 +607,7 @@ private fun Tabs(selected: Int, onSelect: (Int) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 22.dp)
+            .tourAnchor(ir.esmail.espresso.tour.A.LESSON_TABS)
             .clip(RoundedCornerShape(14.dp))
             .background(palette.surfaceHigh)
             .padding(4.dp),
@@ -686,6 +691,7 @@ private fun TranscriptTab(
                 savedKeys = savedKeys,
                 onWordTap = {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    ir.esmail.espresso.tour.TourBridge.report(ir.esmail.espresso.tour.TourAction.TAP_ANY_WORD)
                     onWordTap(it)
                 },
                 onSeek = { onSeek(segment.startMs) },

@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import ir.esmail.espresso.tour.tourAnchor
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -160,8 +162,10 @@ fun NotebookScreen(
             }
         }
 
-        items(filtered, key = { it.id }) { word ->
-            WordRow(word = word, onClick = { selected = word })
+        itemsIndexed(filtered, key = { _, w -> w.id }) { index, word ->
+            Box(if (index == 0) Modifier.tourAnchor(ir.esmail.espresso.tour.A.NOTEBOOK_ROW) else Modifier) {
+                WordRow(word = word, onClick = { selected = word })
+            }
         }
     }
 
