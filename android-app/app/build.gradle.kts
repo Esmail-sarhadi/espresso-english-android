@@ -16,10 +16,11 @@ android {
         applicationId = "ir.esmail.espresso"
         minSdk = 24
         targetSdk = 35
-        versionCode = 11
-        versionName = "5.4.2"
+        versionCode = 12
+        versionName = "5.5.0"
         resourceConfigurations += listOf("fa", "en")
         vectorDrawables.useSupportLibrary = true
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Real devices only need ARM. Opt in with -ParmOnly to drop x86/x86_64 and save ~78 MB
         // of native libs; leave it off for emulator testing / a universal APK.
         if (project.hasProperty("armOnly")) {
@@ -141,6 +142,21 @@ dependencies {
     // Play Services on first use; our own translation still goes through MyMemory online.
     implementation("com.google.mlkit:text-recognition:16.0.1")
 
-    // Pure-JVM tests for the LRC parser and the lyrics/playback alignment maths.
+    // Daily review reminder (5.5.0): self-rescheduling OneTimeWorkRequest, survives reboot.
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
+    // Tour progress (versioned, resumable) and future small preferences.
+    implementation("androidx.datastore:datastore-preferences:1.3.0")
+
+    // Pure-JVM tests for the LRC parser and the lyrics/playback alignment maths, Leitner math,
+    // backup merge and timezone-aware streaks.
     testImplementation("junit:junit:4.13.2")
+
+    // Room migration tests run on a device/emulator (MigrationTestHelper needs instrumentation).
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation("androidx.room:room-testing:2.7.2")
 }
+
+// Exported Room schemas are read by MigrationTestHelper from the androidTest assets.
+android.sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
