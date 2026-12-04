@@ -1,0 +1,41 @@
+{
+  "id": "story-001",
+  "title": "The Wrong Bus",
+  "titleFa": "اتوبوس اشتباه",
+  "subtitle": "داستان کوتاه · سفر",
+  "cefr": "A2-B1",
+  "accent": "gb",
+  "category": "conversation",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "سارا در یک شهر خارجی سوار اتوبوس اشتباه می‌شود و باید از یک مسافر راه بپرسد. درس مکالمهٔ سطح A2 با واژه‌های کاربردی سفر.",
+  "tags": ["داستان کوتاه", "سفر", "مکالمه", "اتوبوس"],
+  "topics": ["travel", "daily"],
+  "paragraphs": [
+    {"en": "Sara stood at the bus stop and looked at the map. She was in a new city, and she did not know the streets. The map was large and the words were small. A red bus arrived, and she got on quickly.",
+     "fa": "سارا ایستاده بود و به نقشه نگاه می‌کرد. او در یک شهر تازه بود و خیابان‌ها را نمی‌شناخت. نقشه بزرگ بود و واژه‌ها ریز. یک اتوبوس قرمز رسید و او سریع سوار شد."},
+    {"en": "\"Is this bus going to the museum?\" she asked the driver. The driver shook his head. \"No, this one goes to the beach. The museum is on bus number twelve.\" Sara's face turned red. \"Oh no,\" she said quietly. \"I got on the wrong bus.\"",
+     "fa": "«این اتوبوس به موزه می‌رود؟» از راننده پرسید. راننده سرش را تکان داد. «نه، این یکی به ساحل می‌رود. موزه با اتوبوس شمارهٔ دوازده است.» صورت سارا سرخ شد. «اوه نه،» آرام گفت. «سوار اتوبوس اشتباه شدم.»"},
+    {"en": "A woman sitting nearby smiled at her. \"Don't worry,\" she said. \"The beach is lovely too. You can visit the museum tomorrow.\" Sara smiled back. \"That's a good idea. Thank you.\" She sat down by the window and watched the city go by.",
+     "fa": "زنی که کنارش نشسته بود به او لبخند زد. «نگران نباش،» گفت. «ساحل هم خیلی قشنگ است. می‌توانی فردا به موزه بروی.» سارا جواب لبخند او را داد. «ایدهٔ خوبی است. ممنون.» کنار پنجره نشست و تماشا کرد که شهر از کنارش می‌گذرد."},
+    {"en": "Ten minutes later, the bus stopped near the sea. Sara got off and took a deep breath. The air was cool and the sky was clear. \"Maybe this is better than the museum,\" she thought. Sometimes a wrong turn shows you a new place.",
+     "fa": "ده دقیقه بعد، اتوبوس کنار دریا ایستاد. سارا پیاده شد و نفس عمیقی کشید. هوا خنک بود و آسمان صاف. «شاید این از موزه هم بهتر باشد،» فکر کرد. گاهی یک مسیر اشتباه جایی تازه نشانت می‌دهد."}
+  ],
+  "vocab": [
+    {"term": "bus stop", "fa": "ایستگاه اتوبوس", "pos": "noun", "en": "a place where a bus stops for passengers", "example": "I'll wait for you at the bus stop.", "ipa": "/ˈbʌs stɒp/"},
+    {"term": "got on", "fa": "سوار شد", "pos": "verb", "en": "past of get on; to enter a bus, train or plane", "example": "She got on the bus before it moved.", "ipa": "/ɡɒt ɒn/"},
+    {"term": "shook his head", "fa": "سرش را تکان داد (نه)", "pos": "verb", "en": "moved the head from side to side to say no", "example": "He shook his head and said nothing.", "ipa": "/ʃʊk hɪz hɛd/"},
+    {"term": "wrong", "fa": "اشتباه", "pos": "adjective", "en": "not the correct one", "example": "I took the wrong bag by mistake.", "ipa": "/rɒŋ/"},
+    {"term": "nearby", "fa": "نزدیک، همسایگی", "pos": "adverb", "en": "close to here", "example": "Is there a café nearby?", "ipa": "/ˌnɪəˈbaɪ/"},
+    {"term": "go by", "fa": "گذشتن، از کنار رفتن", "pos": "phrasal verb", "en": "to pass; to move past a place", "example": "We watched the boats go by.", "ipa": "/ɡəʊ baɪ/"},
+    {"term": "deep breath", "fa": "نفس عمیق", "pos": "noun", "en": "a big breath of air into the lungs", "example": "She took a deep breath and jumped in.", "ipa": "/diːp brɛθ/"},
+    {"term": "wrong turn", "fa": "مسیر اشتباه", "pos": "noun", "en": "a turn in the wrong direction", "example": "We took a wrong turn and got lost.", "ipa": "/rɒŋ tɜːn/"}
+  ],
+  "phrases": [
+    {"en": "Don't worry.", "fa": "نگران نباش.", "note": "برای آرام‌کردن طرف مقابل؛ با فعل مخفف don't."},
+    {"en": "That's a good idea.", "fa": "ایدهٔ خوبی است.", "note": "پاسخ مثبت به یک پیشنهاد."},
+    {"en": "got on the wrong bus", "fa": "سوار اتوبوس اشتباه شدم", "note": "get on the wrong + وسیله برای هر وسیلهٔ نقلیه."},
+    {"en": "by the window", "fa": "کنار پنجره", "note": "by = کنار، برای جای‌ها."}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "story-002",
+  "title": "The First Day at Work",
+  "titleFa": "اولین روز در محل کار",
+  "subtitle": "داستان کوتاه · کار",
+  "cefr": "B1-B2",
+  "accent": "us",
+  "category": "conversation",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "دانیال اولین روز کارش را شروع می‌کند و باید با همکار جدیدش هماهنگ شود. واژه‌های محیط کار و عبارت‌های مؤدبانهٔ درخواست.",
+  "tags": ["داستان کوتاه", "کار", "مکالمه", "محل کار"],
+  "topics": ["work", "daily"],
+  "paragraphs": [
+    {"en": "It was Daniel's first day at the new job. He arrived twenty minutes early, but the office was already busy. His manager, Laura, met him at the door and showed him to his desk. \"You'll be working with Priya,\" she said. \"She knows everything about this project.\"",
+     "fa": "اولین روز دانیال در کار تازه بود. او بیست دقیقه زودتر رسید، اما دفتر از قبل شلوغ بود. مدیرش، لورا، در راهرو منتظرش بود و میزش را نشانش داد. «با پریا کار می‌کنی،» گفت. «او همه‌چیز را دربارهٔ این پروژه می‌داند.»"},
+    {"en": "Priya was on the phone, so Daniel waited. When she finished, she smiled. \"Sorry about that. Where should I start?\" Daniel laughed. \"That's exactly what I was going to ask you.\"",
+     "fa": "پریا سر تلفن بود، پس دانیال منتظر ماند. وقتی تمام کرد، لبخند زد. «ببخشید برای این. از کجا شروع کنم؟» دانیال خندید. «دقیقاً همین چیزی است که می‌خواستم از تو بپرسم.»"},
+    {"en": "They spent the morning going over the project files. Priya explained which clients were easy to work with and which ones needed more patience. Daniel took notes and asked questions whenever something was unclear. By lunchtime, he felt a little less nervous.",
+     "fa": "صبح را گذراندند روی پرونده‌های پروژه. پریا توضیح داد کدام مشتری‌ها کارشان راحت است و کدام‌ها حوصلهٔ بیشتری می‌خواهند. دانیال یادداشت می‌کرد و هر جا چیزی مبهم بود سؤال می‌پرسید. تا وقت ناهار، کمی کمتر عصبی بود."},
+    {"en": "At one o'clock, Laura invited everyone to the kitchen for cake. \"It's Priya's birthday,\" she announced. Daniel was glad he had waited instead of interrupting her earlier that morning. Sometimes the best way to start is simply to listen.",
+     "fa": "ساعت یک، لورا همه را به آشپزخانه برای کیک دعوت کرد. «تولد پریاست،» اعلام کرد. دانیال خوشحال بود که صبر کرده بود و صبح پریا را قطع نکرده بود. گاهی بهترین شروع، فقط گوش دادن است."}
+  ],
+  "vocab": [
+    {"term": "manager", "fa": "مدیر", "pos": "noun", "en": "the person who leads a team at work", "example": "My manager checks the plan every Monday.", "ipa": "/ˈmænɪdʒər/"},
+    {"term": "arrived early", "fa": "زود رسید", "pos": "verb", "en": "got to a place before the expected time", "example": "Please arrive early for the meeting.", "ipa": "/əˈraɪvd ˈɜːrli/"},
+    {"term": "showed him", "fa": "به او نشان داد", "pos": "verb", "en": "past of show; to point out where something is", "example": "She showed me the way to the station.", "ipa": "/ʃoʊd hɪm/"},
+    {"term": "go over", "fa": "مرور کردن", "pos": "phrasal verb", "en": "to look at something carefully, often together", "example": "Let's go over the report before we send it.", "ipa": "/ɡoʊ ˈoʊvər/"},
+    {"term": "patience", "fa": "حوصله، صبر", "pos": "noun", "en": "the ability to stay calm when something takes time", "example": "Teaching small children needs a lot of patience.", "ipa": "/ˈpeɪʃəns/"},
+    {"term": "take notes", "fa": "یادداشت برداشتن", "pos": "verb", "en": "to write down important points", "example": "I take notes during every call.", "ipa": "/teɪk noʊts/"},
+    {"term": "unclear", "fa": "مبهم، نامشخص", "pos": "adjective", "en": "not easy to understand", "example": "The instructions were unclear, so I asked for help.", "ipa": "/ˌʌnˈklɪr/"},
+    {"term": "interrupt", "fa": "قطع کردن، وسط حرف پریدن", "pos": "verb", "en": "to stop someone while they are speaking or working", "example": "It's rude to interrupt people.", "ipa": "/ˌɪntəˈrʌpt/"}
+  ],
+  "phrases": [
+    {"en": "Sorry about that.", "fa": "بابت آن عذرخواهی می‌کنم.", "note": "عذرخواهی کوتاه و غیررسمی."},
+    {"en": "That's exactly what I was going to ask.", "fa": "دقیقاً همین را می‌خواستم بپرسم.", "note": "was going to = قصد داشتم."},
+    {"en": "by lunchtime", "fa": "تا وقت ناهار", "note": "by + زمان = تا آن لحظه."},
+    {"en": "glad (that) …", "fa": "خوشحالم که …", "note": "glad + جملهٔ گذشته برای رضایت از کار انجام‌شده."}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "story-005",
+  "title": "The Lighthouse Keeper's Letter",
+  "titleFa": "نامهٔ نگهبان فانوس دریایی",
+  "subtitle": "داستان کوتاه · طبیعت و تنهایی",
+  "cefr": "B2-C1",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "یک نگهبان فانوس دریایی پس از سال‌ها نامه‌ای به برادرش می‌نویسد و دربارهٔ سکوت و عادت حرف می‌زند. واژه‌های توصیفی و ساختارهای ادبی ساده.",
+  "tags": ["داستان کوتاه", "دریا", "نامه", "لیسنینگ"],
+  "topics": ["culture"],
+  "paragraphs": [
+    {"en": "For thirty-one years, Owen had climbed the same eighty-seven steps every evening. The lighthouse stood on a rock far from the nearest town, and the only sounds were the wind, the waves, and the slow turning of the lamp. Most people would have found the silence heavy. Owen had learned to live inside it.",
+     "fa": "سی‌ویک سال، اوون هر شب همان هشتادوهفت پله را بالا می‌رفت. فانوس دریایی روی صخره‌ای دور از نزدیک‌ترین شهر ایستاده بود و تنها صداها باد، موج‌ها و چرخش آرام چراغ بودند. بیشتر مردم این سکوت را سنگین می‌یافتند. اوون یاد گرفته بود در آن زندگی کند."},
+    {"en": "One winter morning, he decided to write to his brother, whom he had not seen in almost a decade. He sharpened his pencil, sat by the window, and began. \"You asked me once why I stay,\" he wrote. \"I could never answer properly. Let me try again.\"",
+     "fa": "یک صبح زمستانی تصمیم گرفت به برادرش نامه بنویسد، که نزدیک یک دهه او را ندیده بود. مدادش را تیز کرد، کنار پنجره نشست و شروع کرد. «یک بار از من پرسیدی چرا می‌مانم،» نوشت. «هرگز نتوانستم درست جواب بدهم. بگذار دوباره تلاش کنم.»"},
+    {"en": "\"Out here, time does not pass the way it does in a city. It does not rush; it breathes. I know the mood of the sea by the colour of the sky, and I know which boat is coming home by the sound of its engine. I have fewer things than you, but I notice each of them more.\"",
+     "fa": "«اینجا، زمان مثل شهر نمی‌گذرد. عجله ندارد؛ نفس می‌کشد. حال دریا را از رنگ آسمان می‌فهمم و می‌دانم کدام قایق دارد به خانه برمی‌گردد از صدای موتورش. چیزهای کمتری از تو دارم، اما هرکدام را بیشتر می‌بینم.»"},
+    {"en": "He read the letter twice, put it in an envelope, and walked down to the village to post it. On the way back, the sun broke through the clouds and lit the water. Owen stopped and watched for a long minute. Then he climbed the eighty-seven steps again, as he had done every evening for thirty-one years.",
+     "fa": "نامه را دو بار خواند، در پاکت گذاشت و به دهکده رفت تا پستش کند. در راه برگشت، خورشید از میان ابرها بیرون زد و آب را روشن کرد. اوون ایستاد و یک دقیقهٔ طولانی تماشا کرد. بعد دوباره هشتادوهفت پله را بالا رفت، همان‌طور که سی‌ویک سال هر شب کرده بود."}
+  ],
+  "vocab": [
+    {"term": "lighthouse", "fa": "فانوس دریایی", "pos": "noun", "en": "a tower with a light that warns ships", "example": "The lighthouse flashes every ten seconds.", "ipa": "/ˈlaɪthaʊs/"},
+    {"term": "keeper", "fa": "نگهبان", "pos": "noun", "en": "a person who looks after a place or thing", "example": "The keeper lights the lamp at sunset.", "ipa": "/ˈkiːpə/"},
+    {"term": "silence", "fa": "سکوت", "pos": "noun", "en": "the state of having no sound", "example": "The silence in the mountains was complete.", "ipa": "/ˈsaɪləns/"},
+    {"term": "heavy", "fa": "سنگین (احساس)", "pos": "adjective", "en": "hard to bear; oppressive", "example": "The news made the air feel heavy.", "ipa": "/ˈhevi/"},
+    {"term": "decade", "fa": "دهه", "pos": "noun", "en": "a period of ten years", "example": "She lived abroad for a decade.", "ipa": "/ˈdekeɪd/"},
+    {"term": "mood", "fa": "حال و هوا، خلق", "pos": "noun", "en": "the way a person or place feels", "example": "The sea's mood changed by evening.", "ipa": "/muːd/"},
+    {"term": "break through", "fa": "از میان … بیرون زدن", "pos": "phrasal verb", "en": "to force a way through something", "example": "The sun broke through the clouds.", "ipa": "/breɪk θruː/"},
+    {"term": "notice", "fa": "متوجه شدن، توجه کردن", "pos": "verb", "en": "to see or become aware of something", "example": "I noticed a change in her voice.", "ipa": "/ˈnəʊtɪs/"}
+  ],
+  "phrases": [
+    {"en": "find something heavy", "fa": "چیزی را سنگین یافتن", "note": "find + صفت برای احساس."},
+    {"en": "let me try again", "fa": "بگذار دوباره تلاش کنم", "note": "let me + فعل ساده."},
+    {"en": "the way it does", "fa": "طوری که …", "note": "the way + جمله برای مقایسهٔ روش."},
+    {"en": "as he had done", "fa": "همان‌طور که کرده بود", "note": "as + گذشتهٔ کامل برای عادت قبلی."}
+  ]
+}

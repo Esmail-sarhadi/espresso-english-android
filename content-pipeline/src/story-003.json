@@ -1,0 +1,41 @@
+{
+  "id": "story-003",
+  "title": "The Recipe from Grandma",
+  "titleFa": "دستور پخت مادربزرگ",
+  "subtitle": "داستان کوتاه · غذای خانگی",
+  "cefr": "B1-B2",
+  "accent": "gb",
+  "category": "vocabulary",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "نریمن دستور پخت قدیمی مادربزرگ را پیدا می‌کند و می‌فهمد بعضی چیزها را نمی‌شود دقیق اندازه گرفت. واژه‌های آشپزی و عبارت‌های مقدار.",
+  "tags": ["داستان کوتاه", "غذا", "خانواده", "واژگان"],
+  "topics": ["daily", "culture"],
+  "paragraphs": [
+    {"en": "While cleaning the kitchen cupboard, Negin found an old notebook. The cover was soft and the pages were yellow. Inside, in her grandmother's handwriting, there was a recipe for rice with herbs. Negin smiled. She had loved that dish as a child.",
+     "fa": "وقتی کابینت آشپزخانه را تمیز می‌کرد، نریمن یک دفترچهٔ قدیمی پیدا کرد. جلودش نرم بود و صفحه‌ها زرد. داخلش، با خط مادربزرگ، دستور پخت سبزی‌پلو بود. نریمن لبخند زد. بچگی آن غذا را دوست داشت."},
+    {"en": "She read the first line: \"Take a handful of rice for each person.\" A handful? How much was that? Her grandmother never used cups or scales. \"Add a little salt, as much as you like.\" Negin laughed. \"That's not a recipe, that's a riddle.\"",
+     "fa": "خط اول را خواند: «به ازای هر نفر یک مشت برنج بردار.» یک مشت؟ چقدر می‌شود؟ مادربزرگش هرگز پیمانه یا ترازو استفاده نمی‌کرد. «کمی نمک اضافه کن، هر قدر که دوست داری.» نریمن خندید. «این دستور پخت نیست، این چیستان است.»"},
+    {"en": "She called her mother. \"Don't worry,\" her mother said. \"Start with less salt. You can always add more, but you can't take it out.\" Negin followed the recipe step by step, tasting as she went. The kitchen slowly filled with the smell of herbs and butter.",
+     "fa": "به مادرش زنگ زد. «نگران نباش،» مادرش گفت. «با نمک کمتر شروع کن. همیشه می‌توانی بیشتر اضافه کنی، ولی نمی‌توانی برش داری.» نریمن قدم‌به‌قدم دستور را دنبال کرد و در همین حین مزه می‌کرد. آشپزخانه آهسته پر شد از بوی سبزی و کره."},
+    {"en": "When the rice was ready, Negin took a bite. It tasted almost right — not exactly the same, but close enough to make her eyes wet. Some recipes, she thought, are not about measuring. They are about remembering.",
+     "fa": "وقتی برنج آماده شد، نریمن یک قاشق چشید. تقریباً همان مزه بود — نه دقیقاً همان، ولی به قدر کافی نزدیک که چشمانش خیس شود. بعضی دستورها، فکر کرد، دربارهٔ اندازه‌گیری نیستند. دربارهٔ یادآوری‌اند."}
+  ],
+  "vocab": [
+    {"term": "handwriting", "fa": "دست‌خط", "pos": "noun", "en": "the way a person writes by hand", "example": "I recognised the handwriting on the envelope.", "ipa": "/ˈhændraɪtɪŋ/"},
+    {"term": "handful", "fa": "مشت (مقدار)", "pos": "noun", "en": "an amount that fits in one hand", "example": "Add a handful of nuts to the salad.", "ipa": "/ˈhændfʊl/"},
+    {"term": "scale", "fa": "ترازو", "pos": "noun", "en": "a machine that shows how heavy something is", "example": "Weigh the flour on the kitchen scale.", "ipa": "/skeɪl/"},
+    {"term": "riddle", "fa": "چیستان", "pos": "noun", "en": "a question or phrase that is hard to understand", "example": "The instructions were like a riddle to me.", "ipa": "/ˈrɪdl/"},
+    {"term": "step by step", "fa": "قدم‌به‌قدم", "pos": "adverb", "en": "one stage at a time, in order", "example": "I'll explain the process step by step.", "ipa": "/step baɪ step/"},
+    {"term": "taste", "fa": "چشیدن، مزه کردن", "pos": "verb", "en": "to try a little food to see how it is", "example": "Taste the soup before you serve it.", "ipa": "/teɪst/"},
+    {"term": "fill with", "fa": "پر کردن از", "pos": "phrasal verb", "en": "to make a space full of something", "example": "The room filled with laughter.", "ipa": "/fɪl wɪð/"},
+    {"term": "close enough", "fa": "به قدر کافی نزدیک", "pos": "phrase", "en": "near enough for the purpose", "example": "The colour isn't exact, but it's close enough.", "ipa": "/kləʊs ɪˈnʌf/"}
+  ],
+  "phrases": [
+    {"en": "as much as you like", "fa": "هر قدر که دوست داری", "note": "برای مقدار دلخواه."},
+    {"en": "You can always …", "fa": "همیشه می‌توانی …", "note": "برای اطمینان‌دادن به طرف."},
+    {"en": "start with …", "fa": "با … شروع کن", "note": "start with + اسم."},
+    {"en": "as she went", "fa": "در همان حین، هم‌زمان", "note": "همان‌طور که جلو می‌رفت."}
+  ]
+}

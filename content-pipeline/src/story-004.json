@@ -1,0 +1,41 @@
+{
+  "id": "story-004",
+  "title": "A Quiet Negotiation",
+  "titleFa": "یک مذاکرهٔ آرام",
+  "subtitle": "داستان کوتاه · بازار قدیم",
+  "cefr": "B2-C1",
+  "accent": "us",
+  "category": "conversation",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "رضا در یک بازار قدیمی می‌خواهد یک فرش بخرد و یاد می‌گیرد چطور مؤدبانه چانه بزند. واژه‌های مذاکره و عبارت‌های شرطی.",
+  "tags": ["داستان کوتاه", "بازار", "مذاکره", "خرید"],
+  "topics": ["travel", "daily"],
+  "paragraphs": [
+    {"en": "The old bazaar was louder than Reza had expected. Shopkeepers called out from every doorway, and the smell of spice hung in the air. He was looking for one thing: a small rug for his living room. He had read that haggling was expected here, but he had never done it before.",
+     "fa": "بازار قدیمی از آنچه رضا انتظار داشت پرصداتر بود. فروشنده‌ها از هر درگاه فریاد می‌زدند و بوی ادویه در هوا بود. دنبال یک چیز می‌گشت: یک قالیچهٔ کوچک برای پذیرایی. خوانده بود که چانه‌زدن این‌جا انتظار می‌رود، اما هرگز انجامش نداده بود."},
+    {"en": "In a narrow shop, he found a blue rug with a simple pattern. The seller named a price that made Reza raise his eyebrows. Instead of saying yes, he took a breath and said, \"It's beautiful, but that's more than I planned to spend. Is there a price we could both be happy with?\"",
+     "fa": "در یک مغازهٔ باریک، قالیچهٔ آبی‌ای با نقش ساده پیدا کرد. فروشنده قیمتی گفت که ابروهای رضا را بالا برد. به‌جای بله گفتن، نفس کشید و گفت: «قشنگ است، ولی بیشتر از برنامه‌ریزی من است. قیمتی هست که هر دوی‌مان از آن راضی باشیم؟»"},
+    {"en": "The seller smiled. He had heard this many times, but he liked the polite way it was said. He lowered the price a little. Reza did not accept at once. He mentioned a similar rug he had seen in another shop, without saying where. The seller thought for a moment and lowered the price again.",
+     "fa": "فروشنده لبخند زد. این را بارها شنیده بود، اما شیوهٔ مؤدبانه‌اش را پسندید. قیمت را کمی کم کرد. رضا بلافاصله نپذیرفت. به قالیچهٔ مشابهی که در مغازهٔ دیگری دیده بود اشاره کرد، بدون اینکه بگوید کجا. فروشنده لحظه‌ای فکر کرد و قیمت را دوباره پایین آورد."},
+    {"en": "In the end, they agreed on a number that was fair for both. The seller wrapped the rug in brown paper and shook Reza's hand. \"You bargained well,\" he said, \"and you were kind. Come back next time.\" Reza left with the rug under his arm, feeling that he had learned more than a price.",
+     "fa": "در پایان، روی عددی توافق کردند که برای هر دو منصفانه بود. فروشنده قالیچه را در کاغذ قهوه‌ای پیچید و با رضا دست داد. «خوب چانه زدی،» گفت، «و مهربان بودی. دفعهٔ بعد بیا.» رضا قالیچه را زیر بغلش رفت و حس می‌کرد بیش از یک قیمت یاد گرفته است."}
+  ],
+  "vocab": [
+    {"term": "haggling", "fa": "چانه‌زدن", "pos": "noun", "en": "talking about the price to make it lower", "example": "Haggling is normal in many traditional markets.", "ipa": "/ˈhæɡəlɪŋ/"},
+    {"term": "named a price", "fa": "قیمتی گفت", "pos": "verb", "en": "to say how much you want for something", "example": "He named a price before I could ask.", "ipa": "/neɪmd ə praɪs/"},
+    {"term": "raise his eyebrows", "fa": "ابروهایش را بالا برد (تعجب)", "pos": "verb", "en": "to show surprise with the face", "example": "She raised her eyebrows when she heard the cost.", "ipa": "/reɪz hɪz ˈaɪbraʊz/"},
+    {"term": "planned to spend", "fa": "قصد داشت خرج کند", "pos": "verb", "en": "had decided to pay a certain amount", "example": "I planned to spend less this month.", "ipa": "/plænd tuː spend/"},
+    {"term": "lower the price", "fa": "قیمت را پایین آوردن", "pos": "verb", "en": "to make something cheaper", "example": "Can you lower the price a little?", "ipa": "/ˈloʊər ðə praɪs/"},
+    {"term": "at once", "fa": "بلافاصله، فوراً", "pos": "adverb", "en": "immediately", "example": "Don't answer at once; think about it.", "ipa": "/ət wʌns/"},
+    {"term": "mention", "fa": "اشاره کردن، به‌زبان آوردن", "pos": "verb", "en": "to say something briefly", "example": "He mentioned the problem in the meeting.", "ipa": "/ˈmenʃn/"},
+    {"term": "fair", "fa": "منصفانه", "pos": "adjective", "en": "right and reasonable for everyone", "example": "That seems like a fair price.", "ipa": "/fer/"}
+  ],
+  "phrases": [
+    {"en": "more than I planned to spend", "fa": "بیشتر از چیزی که قصد داشتم خرج کنم", "note": "روش مؤدبانه برای گفتن «گران است»."},
+    {"en": "a price we could both be happy with", "fa": "قیمتی که هر دو از آن راضی باشیم", "note": "پیشنهاد همکاری به‌جای تقابل."},
+    {"en": "agree on", "fa": "توافق کردن روی", "note": "agree on + اسم (نه agree to)."},
+    {"en": "more than a price", "fa": "بیش از یک قیمت", "note": "more than برای معنی انتزاعی."}
+  ]
+}

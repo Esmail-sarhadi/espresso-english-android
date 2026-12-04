@@ -1,0 +1,41 @@
+{
+  "id": "story-006",
+  "title": "The Archive of Small Hours",
+  "titleFa": "بایگانی ساعات کوچک",
+  "subtitle": "داستان کوتاه · حافظه و شهر",
+  "cefr": "C1",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "یک آرشیویست جوان در شهری که قرار است بخشی از آن تخریب شود، صداهای روزمره را ضبط می‌کند تا چیزی از حافظهٔ شهر زنده بماند. واژه‌های انتزاعی و ساختارهای پیچیده.",
+  "tags": ["داستان کوتاه", "شهر", "حافظه", "آرشیو", "سطح پیشرفته"],
+  "topics": ["culture"],
+  "paragraphs": [
+    {"en": "By the time the demolition order was posted, Mara had already been recording the district for four months. She had not set out to be an archivist of sound; it had begun, as most of her projects did, with a small annoyance — the click of a shop shutter she knew she would never hear again once the bulldozers arrived.",
+     "fa": "تا وقتی حکم تخریب نصب شد، مارا چهار ماه بود که محله را ضبط می‌کرد. قصدش آرشیویست صدا شدن نبوده؛ مثل بیشتر پروژه‌هایش، با یک ناراحتی کوچک شروع شده بود — صدای تق‌کردن کرکرهٔ مغازه‌ای که می‌دانست با آمدن بولدوزرها دیگر هرگز نخواهد شنید."},
+    {"en": "What started as a private habit became, almost without her noticing, a discipline. Every evening she walked the same route with a small recorder: the baker's ovens at five, the call to prayer echoing off the courtyard walls, the metalworker whose hammer kept a rhythm more reliable than any clock in the city.",
+     "fa": "آنچه به‌عنوان یک عادت شخصی شروع شد، تقریباً بی‌آنکه متوجه شود، به یک نظم تبدیل شد. هر شب همان مسیر را با یک ضبط‌صوت کوچک می‌رفت: تنورهای نانوایی ساعت پنج، اذینی که از دیوارهای حیاط بازمی‌گشت، فلزکاری که چکشش ریتمی مطمئن‌تر از هر ساعتی در شهر داشت."},
+    {"en": "Her neighbours, initially amused, grew curious, and then protective. An old woman insisted that Mara record the song she used to sing while kneading bread, and a retired teacher brought a box of letters he could no longer bear to keep but could not bring himself to burn. The archive, Mara realised, was no longer hers.",
+     "fa": "همسایه‌ها اول سرگرم شدند، بعد کنجکاو شدند و بعد حامی. یک پیرزن اصرار کرد مارا آوازی را ضبط کند که هنگام خمیر کردن نان می‌خواند، و یک معلم بازنشسته جعبه‌ای نامه آورد که دیگر تحمل نگه‌داشتنش را نداشت ولی نمی‌توانست بسوزاندش. مارا فهمید آرشیو دیگر مال او نیست."},
+    {"en": "On the last morning, she stood in the empty square and let the recorder run. There was almost nothing left to hear — a stray dog, the wind through broken glass — and yet she kept the file. Silence, she wrote in her notebook, is also a sound a city makes, and perhaps the most honest one.",
+     "fa": "در آخرین صبح، در میدان خالی ایستاد و گذاشت ضبط‌صوت کار کند. تقریباً چیزی برای شنیدن نمانده بود — یک سگ ولگرد، باد از میان شیشه‌های شکسته — با این حال فایل را نگه داشت. سکوت، در دفترش نوشت، خودش هم صدایی است که یک شهر تولید می‌کند، و شاید صادق‌ترینش."}
+  ],
+  "vocab": [
+    {"term": "demolition", "fa": "تخریب", "pos": "noun", "en": "the act of tearing a building down", "example": "The demolition of the old bridge begins next week.", "ipa": "/ˌdeməˈlɪʃn/"},
+    {"term": "archivist", "fa": "آرشیویست، بایگان", "pos": "noun", "en": "a person who keeps and organises historical records", "example": "The archivist catalogued every letter by date.", "ipa": "/ˈɑːkɪvɪst/"},
+    {"term": "set out to", "fa": "قصد داشتن، دست به کار شدن برای", "pos": "verb", "en": "to begin a task with a particular aim", "example": "I didn't set out to become a teacher; it happened.", "ipa": "/set aʊt tuː/"},
+    {"term": "without her noticing", "fa": "بی‌آنکه متوجه شود", "pos": "phrase", "en": "unnoticed by her", "example": "The years passed without him noticing.", "ipa": "/wɪˈðaʊt hə ˈnəʊtɪsɪŋ/"},
+    {"term": "discipline", "fa": "نظم، انضباط", "pos": "noun", "en": "a regular habit or controlled practice", "example": "Writing every day requires discipline.", "ipa": "/ˈdɪsəplɪn/"},
+    {"term": "echo off", "fa": "بازگشتن (صدا) از", "pos": "phrasal verb", "en": "to reflect sound back from a surface", "example": "Footsteps echoed off the marble walls.", "ipa": "/ˈekəʊ ɒf/"},
+    {"term": "bring oneself to", "fa": "توانستن (از نظر احساسی) کاری را انجام دادن", "pos": "verb", "en": "to make oneself do something difficult", "example": "I couldn't bring myself to open the letter.", "ipa": "/brɪŋ wʌnˈself tuː/"},
+    {"term": "stray", "fa": "ولگرد", "pos": "adjective", "en": "lost or without a home", "example": "A stray cat slept on the doorstep.", "ipa": "/streɪ/"}
+  ],
+  "phrases": [
+    {"en": "by the time …", "fa": "تا وقتی که …", "note": "by the time + گذشتهٔ ساده، جملهٔ اصلی گذشتهٔ کامل."},
+    {"en": "grow curious", "fa": "کنجکاو شدن", "note": "grow + صفت = به‌تدریج شدن."},
+    {"en": "could not bring himself to", "fa": "نمی‌توانست خودش را راضی کند", "note": "برای کارهای سخت از نظر احساسی."},
+    {"en": "no longer", "fa": "دیگر نه", "note": "جایگاه: بعد از فعل کمکی یا قبل از فعل اصلی."}
+  ]
+}

@@ -5,6 +5,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [5.5.0] — 2026-12-05
 
+### Added — content pipeline + first new lessons (phase 5)
+- **`content-pipeline/`**: `build_lesson.py` turns a reviewed source JSON (paragraphs EN+FA, vocab,
+  phrases) into a complete episode with proportional word timings and a 150-wpm duration;
+  `REVIEW.md` is the mandatory checklist; `tools/validate_content.py` gates every merge
+  (structure, timing, labels, CEFR/accent, Persian coverage, and for generated content `origin` +
+  `reviewed:true` / `licence`).
+- **6 original short stories** (AI-generated, human-reviewed, `origin: ai`): A2-B1 "The Wrong Bus"
+  (travel), B1-B2 "The First Day at Work", B1-B2 "The Recipe from Grandma", B2-C1 "A Quiet
+  Negotiation", B2-C1 "The Lighthouse Keeper's Letter", C1 "The Archive of Small Hours". 196 → 202
+  lessons; C1 now has real content; all 202 covers regenerated.
+- Licence table skeleton `docs/CONTENT-LICENSES.md` (manager fills scope per source) and
+  `tools/remove_source.py` for a one-command takedown of a whole source.
+
+### Tested
+- Validator: 202 lessons, 0 errors. Emulator: Categories shows real CEFR/accent counts, B2 filter
+  lists the two B2 stories, "The Lighthouse Keeper's Letter" synthesises with Piper
+  (55 s WAV, 17 parts) and plays.
+- **Not tested**: human listening of the 6 stories' TTS for naturalness; ARM.
+
 ### Added — content structure (phase 4)
 - **CEFR + accent on every lesson** (`tools/annotate_content.py`, honest mapping: beginner→A2-B1,
   intermediate→B1-B2, upper→B2-C1, advanced→C1; accent from the source podcast: BBC→British,
