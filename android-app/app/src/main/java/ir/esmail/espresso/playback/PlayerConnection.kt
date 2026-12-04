@@ -41,6 +41,8 @@ data class PlayerUiState(
     val ended: Boolean = false,
     val error: String? = null,
     val sleepTimerEndsAt: Long? = null,
+    /** True when [error] is about a missing system TTS engine and a settings button makes sense. */
+    val needsTtsSetup: Boolean = false,
 )
 
 /**
@@ -196,15 +198,23 @@ class PlayerConnection(private val context: Context, private val ttsCache: TtsCa
             }
             val item = runCatching { withContext(Dispatchers.IO) { episode.toMediaItem() } }
                 .getOrElse { error ->
+                    val ttsProblem = error is TtsUnavailableError ||
+                        error.cause is TtsUnavailableError
                     _state.update {
                         it.copy(
                             preparing = false,
                             isPlaying = false,
-                            error = error.message ?: "صوت درس ساخته نشد.",
+                            error = if (ttsProblem) {
+                                (error as? TtsUnavailableError ?: error.cause as TtsUnavailableError).message
+                            } else {
+                                error.message ?: "صوت درس ساخته نشد."
+                            },
+                            needsTtsSetup = ttsProblem,
                         )
                     }
                     return@launch
                 }
+            _state.update { it.copy(error = null, needsTtsSetup = false) }
 
             mediaController.setMediaItems(listOf(item), 0, 0L)
             mediaController.prepare()
@@ -288,7 +298,7 @@ class PlayerConnection(private val context: Context, private val ttsCache: TtsCa
         }
     }
 
-    fun clearError() = _state.update { it.copy(error = null) }
+    fun clearError() = _state.update { it.copy(error = null, needsTtsSetup = false) }
 
     fun release() {
         ticker?.cancel()

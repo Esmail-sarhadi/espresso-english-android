@@ -1,0 +1,11 @@
+{
+  "id": "en_US-lessac-medium",
+  "label": "American · Lessac (medium)",
+  "model": "en_US-lessac-medium.onnx",
+  "tokens": "tokens.txt",
+  "dataDir": "espeak-ng-data",
+  "espeakVoice": "en-us",
+  "lang": "en-US",
+  "accent": "us",
+  "note": "Research-only dataset (Blizzard Lessac 2013). To be replaced by a commercially licensed voice before store publication."
+}

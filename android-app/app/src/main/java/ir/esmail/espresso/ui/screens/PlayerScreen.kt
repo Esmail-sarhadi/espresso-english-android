@@ -101,6 +101,7 @@ fun PlayerScreen(
     onOpenQuiz: () -> Unit,
 ) {
     val palette = espresso
+    val context = LocalContext.current
     val playerState by vm.player.state.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val savedWords by vm.words.collectAsStateWithLifecycle()
@@ -234,25 +235,23 @@ fun PlayerScreen(
                 }
 
                 Spacer(Modifier.height(10.dp))
-                if (playerState.preparing) {
-                    Row(
-                        Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center,
-                    ) {
-                        androidx.compose.material3.CircularProgressIndicator(
-                            modifier = Modifier.size(18.dp),
-                            strokeWidth = 2.dp,
-                            color = palette.accent,
-                        )
-                        Spacer(Modifier.width(10.dp))
-                        Text(
-                            "در حال ساخت صوت درس…",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = palette.accent,
-                        )
-                    }
-                }
+                PlayerStatus(
+                    preparing = playerState.preparing,
+                    error = playerState.error,
+                    needsTtsSetup = playerState.needsTtsSetup,
+                    onOpenTtsSettings = {
+                        runCatching {
+                            context.startActivity(Intent("com.android.settings.TTS_SETTINGS"))
+                        }.onFailure {
+                            runCatching {
+                                context.startActivity(
+                                    Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                                )
+                            }
+                        }
+                    },
+                    onRetry = { vm.player.playQueue(bundle.episodes, episodeIndex, sourcePositionMs) },
+                )
                 Waveform(
                     peaks = if (episode.peaks.isNotEmpty()) episode.peaks else decorativePeaks(episode.id),
                     progress = progress,
@@ -404,6 +403,72 @@ private fun TopBar(subtitle: String, sourceUrl: String, onClose: () -> Unit) {
             )
         } else {
             Spacer(Modifier.width(40.dp))
+        }
+    }
+}
+
+/**
+ * Preparing indicator and the error strip. Before 5.4.2 the player never rendered `error`, so a
+ * device without any English TTS engine showed a silent lesson and no explanation.
+ */
+@Composable
+private fun PlayerStatus(
+    preparing: Boolean,
+    error: String?,
+    needsTtsSetup: Boolean,
+    onOpenTtsSettings: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    val palette = espresso
+    if (preparing) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.Center,
+        ) {
+            androidx.compose.material3.CircularProgressIndicator(
+                modifier = Modifier.size(18.dp),
+                strokeWidth = 2.dp,
+                color = palette.accent,
+            )
+            Spacer(Modifier.width(10.dp))
+            Text("در حال ساخت صوت درس…", style = MaterialTheme.typography.bodySmall, color = palette.accent)
+        }
+    } else if (error != null) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 22.dp, vertical = 6.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .background(palette.danger.copy(alpha = 0.12f))
+                .border(1.dp, palette.danger.copy(alpha = 0.35f), RoundedCornerShape(16.dp))
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                Icons.Rounded.VolumeUp,
+                contentDescription = null,
+                tint = palette.danger,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = error,
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textPrimary,
+                modifier = Modifier.weight(1f),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = if (needsTtsSetup) "تنظیمات صدا" else "تلاش دوباره",
+                style = MaterialTheme.typography.labelLarge,
+                color = palette.accent,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(palette.accentSoft)
+                    .clickable { if (needsTtsSetup) onOpenTtsSettings() else onRetry() }
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+            )
         }
     }
 }

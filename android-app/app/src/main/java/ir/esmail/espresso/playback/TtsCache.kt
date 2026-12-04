@@ -13,6 +13,12 @@ import java.nio.ByteOrder
 import kotlin.math.max
 
 /**
+ * Raised when no speech engine could produce audio on this device. Carries a user-facing Persian
+ * message plus a flag so the UI can offer a button that opens the system TTS settings.
+ */
+class TtsUnavailableError(message: String, cause: Throwable? = null) : Exception(message, cause)
+
+/**
  * Turns a text-only lesson into a WAV in the app cache. Media3 can then play that file exactly like
  * an MP3, so notifications, audio focus, seek and lock-screen controls keep working unchanged.
  *
@@ -78,14 +84,25 @@ class TtsCache(
             var totalSamples = 0
             val parts = ArrayList<FloatArray>(texts.size)
             for (text in texts) {
-                val generated = engine.synthesize(text)
+                val generated = try {
+                    engine.synthesize(text)
+                } catch (error: Throwable) {
+                    throw TtsUnavailableError(
+                        "موتور صدای آفلاین روی این گوشی کار نکرد. برای شنیدن درس‌ها، «Google Text-to-Speech» " +
+                            "(یا هر موتور گفتار انگلیسی دیگر) را نصب کن و در تنظیمات گوشی آن را فعال کن.",
+                        error,
+                    )
+                }
                 if (generated.samples.isEmpty()) {
-                    error("صوت این درس ساخته نشد (متن: ${text.take(40)}).")
+                    throw TtsUnavailableError(
+                        "موتور صدای آفلاین روی این گوشی صدا نساخت. «Google Text-to-Speech» را نصب کن " +
+                            "(Play Store یا فروشگاه گوشی) و دوباره امتحان کن.",
+                    )
                 }
                 totalSamples += generated.samples.size
                 parts.add(generated.samples)
             }
-            if (totalSamples <= 0) error("صوت این درس ساخته نشد (هیچ نمونهای ساخته نشد).")
+            if (totalSamples <= 0) error("صوت این درس ساخته نشد (هیچ نمونه‌ای ساخته نشد).")
 
             val sampleRate = engine.sampleRate
             val pcm = ByteBuffer.allocate(totalSamples * 2).order(ByteOrder.LITTLE_ENDIAN)

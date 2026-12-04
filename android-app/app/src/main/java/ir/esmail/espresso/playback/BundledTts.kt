@@ -20,20 +20,25 @@ import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
  * phonemizer produced zero phonemes and therefore zero audio samples (the v3 bug). We always
  * phonemize with the model's espeak voice, never with [OfflineTts.lang].
  */
-class BundledTts(private val context: Context) {
+class BundledTts(private val context: Context, private val voiceDir: String = DEFAULT_VOICE_DIR) {
 
     private companion object {
         const val TAG = "BundledTts"
-        const val MODEL = "tts/voice/en_US-lessac-medium.onnx"
-        const val TOKENS = "tts/voice/tokens.txt"
-        const val DATA_DIR = "tts/voice/espeak-ng-data"
-        // The espeak voice this Piper model expects (from en_US-lessac-medium.onnx.json).
-        const val PHONEMIZE_VOICE = "en-us"
+        const val DEFAULT_VOICE_DIR = "tts/voice"
         // Keep each synthesis call small: piper splits on punctuation, and very long blobs can
         // exhaust the native buffer. Segments are synthesized separately and joined by TtsCache.
         const val MAX_CHARS_PER_CHUNK = 320
         val WHITESPACE = Regex("\\s+")
     }
+
+    private val modelFile: String get() = "$voiceDir/${voiceConfig.model}"
+    private val tokensFile: String get() = "$voiceDir/${voiceConfig.tokens}"
+    private val dataDir: String get() = "$voiceDir/${voiceConfig.dataDir}"
+
+    /** The espeak voice this Piper model expects, read from the model's `.onnx.json`. */
+    private val phonemizeVoice: String get() = voiceConfig.espeakVoice
+
+    private val voiceConfig: VoiceConfig by lazy { readVoiceConfig(voiceDir) }
 
     private var tts: OfflineTts? = null
     private val lock = Any()
@@ -43,17 +48,17 @@ class BundledTts(private val context: Context) {
     private fun ensure(): OfflineTts = synchronized(lock) {
         tts?.let { return@synchronized it }
         // The piper-phonemize AAR ships its own 17 MB copy of espeak-ng-data in assets/, which
-        // would be merged into our APK. We already bundle the identical data under tts/voice/,
+        // would be merged into our APK. We already bundle the identical data under the voice dir,
         // so pre-seed filesDir/espeak-ng-data from our copy: the library then skips its own
         // extraction path entirely and we can exclude the duplicate at packaging time.
         seedEspeakData()
         val initResult = piperPhonemizeInitialize(context.applicationContext)
         Log.i(TAG, "piper espeak init result=$initResult")
         val vits = OfflineTtsVitsModelConfig(
-            model = MODEL,
+            model = modelFile,
             lexicon = "",
-            tokens = TOKENS,
-            dataDir = DATA_DIR,
+            tokens = tokensFile,
+            dataDir = dataDir,
             dictDir = "",
             noiseScale = 0.667f,
             noiseScaleW = 0.8f,
@@ -78,22 +83,61 @@ class BundledTts(private val context: Context) {
         }
     }
 
-    /** Copies our bundled espeak data into the location piper-phonemize expects. */
+    private data class VoiceConfig(
+        val model: String,
+        val tokens: String,
+        val dataDir: String,
+        val espeakVoice: String,
+    )
+
+    /** Reads `<voiceDir>/voice.json` (manifest for one bundled voice), with sane defaults. */
+    private fun readVoiceConfig(dir: String): VoiceConfig {
+        val json = org.json.JSONObject(
+            runCatching {
+                context.assets.open("$dir/voice.json").bufferedReader().use { it.readText() }
+            }.getOrElse {
+                Log.w(TAG, "voice.json missing in $dir; falling back to lessac defaults")
+                "{}"
+            },
+        )
+        return VoiceConfig(
+            model = json.optString("model", "en_US-lessac-medium.onnx"),
+            tokens = json.optString("tokens", "tokens.txt"),
+            dataDir = json.optString("dataDir", "espeak-ng-data"),
+            espeakVoice = json.optString("espeakVoice", "en-us"),
+        )
+    }
+
+    /**
+     * Copies our bundled espeak data into the location piper-phonemize expects.
+     *
+     * The walk is recursive (see [AssetTreeCopier]): `assets.list()` returns the `lang` and
+     * `voices` sub-directories next to the `*_dict` files, and the old flat copy threw on the
+     * first directory, so nothing was ever copied and the phonemizer never initialised.
+     */
     private fun seedEspeakData() {
         val target = java.io.File(context.applicationContext.filesDir, "espeak-ng-data")
         val marker = java.io.File(target, "en_dict")
-        if (marker.exists() && marker.length() > 0L) return
-        target.mkdirs()
+        if (marker.exists() && marker.length() > 0L &&
+            java.io.File(target, "voices").isDirectory &&
+            java.io.File(target, "lang").isDirectory
+        ) {
+            return
+        }
+        // A half-seeded tree from an older build must not be merged with; start clean.
+        target.deleteRecursively()
         try {
-            context.assets.list(DATA_DIR)?.forEach { name ->
-                java.io.File(target, name).outputStream().use { out ->
-                    context.assets.open("$DATA_DIR/$name").use { it.copyTo(out) }
-                }
-            }
-            Log.i(TAG, "seeded espeak data (${target.list()?.size ?: 0} files)")
+            val result = AssetTreeCopier.copy(AssetManagerSource(context.assets), dataDir, target)
+            Log.i(TAG, "seeded espeak data (${result.filesCopied} files, ${result.dirsCreated} dirs)")
         } catch (error: Throwable) {
             Log.w(TAG, "espeak seed failed; library will use its own assets copy", error)
         }
+    }
+
+    private class AssetManagerSource(private val assets: android.content.res.AssetManager) :
+        AssetTreeCopier.Source {
+        override fun list(path: String): Array<String>? = runCatching { assets.list(path) }.getOrNull()
+        override fun open(path: String): java.io.InputStream = assets.open(path)
     }
 
     val sampleRate: Int get() = ensure().sampleRate()
@@ -114,7 +158,7 @@ class BundledTts(private val context: Context) {
             .getOrNull()
         if (plain != null && plain.samples.isNotEmpty()) return plain
 
-        error("صوت برای «${clean.take(40)}» ساخته نشد (هیچ نمونهای تولید نشد).")
+        error("صوت برای «${clean.take(40)}» ساخته نشد (هیچ نمونه‌ای تولید نشد).")
     }
 
     private fun synthesizeWithPhonemes(
@@ -122,7 +166,7 @@ class BundledTts(private val context: Context) {
         text: String,
         speed: Float,
     ): GeneratedAudio? {
-        val phonemes = piperPhonemizeText(text, PHONEMIZE_VOICE) ?: return null
+        val phonemes = piperPhonemizeText(text, phonemizeVoice) ?: return null
         val codepoints = try {
             Array(phonemes.numSentences) { i -> phonemes.getPhonemes(i) }
         } finally {
