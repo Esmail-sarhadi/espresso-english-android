@@ -3,6 +3,36 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.4.2] — 2026-12-04
+
+### Fixed
+- **The offline voice never produced audio.** `BundledTts.seedEspeakData()` opened every entry of
+  `assets/tts/voice/espeak-ng-data` as a file; `assets.list()` also returns the `lang/` and
+  `voices/` sub-directories, so it threw on the first one and copied nothing. `piperPhonemizeInitialize`
+  then returned `-1`, `piperPhonemizeText` yielded no phonemes and the plain `generate` fallback had no
+  frontend either — on every device that lacks a system English TTS engine, lessons were silent. The
+  walk is now recursive (`AssetTreeCopier`, unit-tested), a stale half-seeded tree is wiped first, and
+  the espeak voice is read from `voice.json` instead of being hardcoded.
+- The player never rendered `PlayerUiState.error`, so a failed lesson said nothing. It now shows a
+  strip with a readable message and either «تلاش دوباره» or «تنظیمات صدا» (opens the system TTS
+  settings) when no engine is available.
+
+### Changed
+- Removed 12 episodes with no teaching value or unsafe for store review (`bulk-189` NYT bonus with a
+  racial slur in the title and a wrong `ted` source label; 11 promotional / housekeeping episodes
+  such as BLACK FRIDAY SALE, "Welcome to…", "Community Update"). 208 → 196 lessons. The count shown
+  in Home and the onboarding tour is now derived from the data instead of hardcoded.
+- `tools/review_content.py` flags profanity, promo/meta titles and source/host mismatches; a content
+  batch must pass with 0 findings before it is merged.
+- Backup export writes the real `BuildConfig.VERSION_NAME` instead of a hardcoded `4.0.0`.
+- UI typos: «استریگ» → «زنجیرهٔ روزها», «فعالیgut», missing ZWNJ in several strings.
+
+### Tested
+- Upgrade 5.4.1 (code 10) → 5.4.2 (code 11) on an API 35 x86_64 emulator: notebook entry kept, tour not
+  re-shown, no crash. Piper built `bulk-000.wav` (39.6 s) and playback reached `PLAYING`.
+- **Not tested**: ARM device, devices with Google TTS present (system-voice path unchanged), screen
+  scan / bubble / microphone.
+
 ## [5.4.1] — 2026-11-24
 
 ### Fixed
