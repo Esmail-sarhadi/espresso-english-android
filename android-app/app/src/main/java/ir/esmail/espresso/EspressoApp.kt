@@ -35,8 +35,20 @@ class AppContainer(context: Context) {
     @Volatile
     var useNaturalVoice: Boolean = true
 
+    /** "us" / "gb" chosen by the learner, or "" to follow each lesson's own accent. */
+    @Volatile
+    var preferredAccent: String = ""
+        set(value) {
+            field = value
+            if (value.isNotBlank()) systemTts.setAccent(value)
+        }
+
     val ttsCache: TtsCache by lazy {
-        TtsCache(appContext, bundledTts, systemTts, preferSystemVoice = { useNaturalVoice })
+        TtsCache(
+            appContext, bundledTts, systemTts,
+            preferSystemVoice = { useNaturalVoice },
+            preferredAccent = { preferredAccent },
+        )
     }
 
     val player: PlayerConnection by lazy { PlayerConnection(appContext, ttsCache) }

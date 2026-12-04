@@ -80,7 +80,12 @@ fun QuizScreen(
     onClose: () -> Unit,
 ) {
     val palette = espresso
-    val questions = remember(episode.id) { QuizBuilder.build(episode, bundle.glossary, 14) }
+    var attempt by rememberSaveable(episode.id) { mutableStateOf(0) }
+    val questions = remember(episode.id, attempt) {
+        // Each retry gets a fresh order and a fresh pick; the first attempt is deterministic so a
+        // learner who leaves and comes back sees the same quiz.
+        QuizBuilder.build(episode, bundle.glossary, 14, seed = episode.id.hashCode().toLong() + attempt * 7919L)
+    }
     val speaker = rememberSpeaker()
 
     var index by rememberSaveable { mutableStateOf(0) }
@@ -314,21 +319,34 @@ fun QuizScreen(
                             .fillMaxWidth()
                             .padding(top = 16.dp)
                             .clip(RoundedCornerShape(18.dp))
-                            .background(palette.surfaceHigh)
+                            .background(
+                                if (selected == question.correctIndex) palette.mint.copy(alpha = 0.10f)
+                                else palette.danger.copy(alpha = 0.10f),
+                            )
                             .padding(16.dp)
                             .animateContentSize(),
                     ) {
+                        val right = selected == question.correctIndex
                         Text(
-                            text = if (selected == question.correctIndex) "درست بود" else "پاسخ درست مشخص شد",
+                            text = if (right) "درست بود" else "پاسخ درست: ${question.options[question.correctIndex]}",
                             style = MaterialTheme.typography.titleSmall,
-                            color = if (selected == question.correctIndex) palette.mint else palette.danger,
+                            color = if (right) palette.mint else palette.danger,
                         )
                         Spacer(Modifier.height(6.dp))
+                        // The rule, not just the answer.
                         Text(
                             text = question.explanation,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = palette.textSecondary,
+                            color = palette.textPrimary,
                         )
+                        if (!right && question.whyWrong.isNotBlank()) {
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                text = "چرا غلط است: ${question.whyWrong}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = palette.textSecondary,
+                            )
+                        }
                     }
                 }
 
@@ -370,6 +388,7 @@ fun QuizScreen(
                     finished = false
                     recorded = false
                     answers.clear()
+                    attempt += 1
                 },
                 onClose = onClose,
             )

@@ -35,6 +35,8 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Icon
@@ -90,6 +92,7 @@ fun HomeScreen(
     onOpenSearch: () -> Unit,
     onOpenSpeak: () -> Unit,
     onOpenStats: () -> Unit,
+    onOpenCategories: () -> Unit = {},
 ) {
     val palette = espresso
     val progress by vm.progress.collectAsStateWithLifecycle()
@@ -120,6 +123,33 @@ fun HomeScreen(
 
         item {
             StatsRow(stats = stats)
+        }
+
+        item {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 18.dp)
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(Brush.linearGradient(listOf(palette.lilac.copy(alpha = 0.22f), palette.surface)))
+                    .border(1.dp, palette.lilac.copy(alpha = 0.3f), RoundedCornerShape(22.dp))
+                    .clickable(onClick = onOpenCategories)
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(palette.lilac.copy(alpha = 0.18f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(Icons.Rounded.Dashboard, contentDescription = null, tint = palette.lilac, modifier = Modifier.size(22.dp))
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("دسته‌بندی‌ها", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
+                    Text("پادکست، واژگان، گرامر، مکالمه… بر اساس سطح و لهجه", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+                }
+                Icon(Icons.Rounded.ChevronLeft, contentDescription = null, tint = palette.textTertiary, modifier = Modifier.size(18.dp))
+            }
         }
 
         item {

@@ -5,6 +5,30 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [5.5.0] — 2026-12-05
 
+### Added — content structure (phase 4)
+- **CEFR + accent on every lesson** (`tools/annotate_content.py`, honest mapping: beginner→A2-B1,
+  intermediate→B1-B2, upper→B2-C1, advanced→C1; accent from the source podcast: BBC→British,
+  Espresso/All Ears/Culips→American, RealLife→mixed).
+- **Categories screen** (Home → «دسته‌بندی‌ها»): podcast, vocabulary, phrases, grammar,
+  conversation, listening, pronunciation with live counts; stories/books, film, music, exam and kids
+  are honest «به‌زودی» tiles — film/series are link-only, nothing is streamed or copied.
+- **Library filters**: CEFR level (empty levels marked «به‌زودی»), accent (American / British /
+  mixed), topic; deep-link filter from Categories.
+- **Accent selection** in Settings: «هر درس با لهجهٔ خودش» (default), American, British. The system
+  TTS voice is pinned to an exact `en-GB` / `en-US` voice; the WAV cache is keyed by accent so
+  switching regenerates; Settings warns when the device has no British voice.
+- **Explanatory quiz feedback**: every question now carries a rule-based `explanation` and a
+  `whyWrong` («چرا غلط است») derived from the lesson material — offline, deterministic.
+- «تلاش دوباره» draws a new question set/order (seed per attempt) instead of replaying the same one.
+- Fixed: pronunciation (IPA) questions were never generated because earlier kinds filled the quota
+  first; each kind now has a quota.
+
+### Tested
+- JVM: 40 unit tests green (5 new for QuizBuilder: explanations non-blank, unique options, new
+  seed → new order, IPA-only pronunciation, tiny-material guard).
+- **Not tested on device**: Categories navigation and Library filters (compiled only); accent
+  switching on a device with Google TTS; ARM.
+
 ### Added — mandatory interactive tour (phase 3)
 - **Replaces the 4-page onboarding** with a versioned, resumable spotlight tour over the real UI:
   welcome + personalisation (CEFR A1–C2, American/British accent, topics, daily goal), then 12

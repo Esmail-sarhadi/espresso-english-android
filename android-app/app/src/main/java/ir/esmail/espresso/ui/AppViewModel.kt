@@ -85,6 +85,9 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
                 player.autoPlayNext = it.autoPlayNext
                 sounds.enabled = it.soundEffects
                 container.useNaturalVoice = it.useNaturalVoice
+                // "" = follow each lesson's own accent; otherwise the learner's choice.
+                container.preferredAccent = it.accent
+                refreshAccentAvailability(it.accent)
             }
         }
         viewModelScope.launch { persistPlayback() }
@@ -239,7 +242,26 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
     // ---- personalisation / reminder (5.5.0) ------------------------------------------------
 
     fun setPersonalisation(cefr: String, accent: String, topics: String) {
-        viewModelScope.launch { users.setPersonalisation(cefr, accent, topics) }
+        viewModelScope.launch {
+            users.setPersonalisation(cefr, accent, topics)
+            container.preferredAccent = accent
+        }
+    }
+
+    fun setAccent(accent: String) {
+        viewModelScope.launch {
+            users.setAccent(accent)
+            container.preferredAccent = accent
+        }
+    }
+
+    /** Whether the device engine can produce the British accent; refreshed when the accent changes. */
+    private val _accentAvailable = MutableStateFlow(true)
+    val accentAvailable: StateFlow<Boolean> = _accentAvailable.asStateFlow()
+
+    private suspend fun refreshAccentAvailability(accent: String) {
+        if (accent.isBlank()) { _accentAvailable.value = true; return }
+        _accentAvailable.value = container.systemTts.isAccentMatched()
     }
 
     fun setReminderTime(time: String) {

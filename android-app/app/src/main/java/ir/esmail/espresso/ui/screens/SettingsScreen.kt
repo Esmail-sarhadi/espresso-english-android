@@ -63,6 +63,7 @@ fun SettingsScreen(
     val palette = espresso
     val settings by vm.settings.collectAsStateWithLifecycle()
     val stats by vm.stats.collectAsStateWithLifecycle()
+    val accentAvailable by vm.accentAvailable.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var confirmClear by remember { mutableStateOf(false) }
     var localScale by remember(settings.fontScale) { mutableStateOf(settings.fontScale) }
@@ -197,6 +198,21 @@ fun SettingsScreen(
                     checked = settings.soundEffects,
                     onCheckedChange = { vm.setSoundEffects(it) },
                 )
+                Text("لهجهٔ خوانش", style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterPill("هر درس با لهجهٔ خودش", settings.accent.isBlank(), onClick = { vm.setAccent("") })
+                    FilterPill("آمریکایی", settings.accent == "us", onClick = { vm.setAccent("us") })
+                    FilterPill("بریتیش", settings.accent == "gb", onClick = { vm.setAccent("gb") })
+                }
+                if (settings.accent == "gb" && !accentAvailable) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "موتور گفتار این گوشی صدای بریتیش ندارد؛ تا نصب نکنی با نزدیک‌ترین صدای انگلیسی خوانده می‌شود (Google TTS → صدای زبان انگلیسی بریتانیا).",
+                        style = MaterialTheme.typography.labelSmall, color = palette.textTertiary,
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
                 ToggleRow(
                     title = "صدای طبیعی دستگاه",
                     subtitle = "به‌جای صدای تولیدشده، از صدای گویندهٔ خود گوشی استفاده شود",

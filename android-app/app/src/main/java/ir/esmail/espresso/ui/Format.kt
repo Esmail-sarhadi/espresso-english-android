@@ -62,6 +62,19 @@ object Fa {
         else -> pos
     }
 
+    /** Human label for a CEFR band; the stored value is already "A2-B1" style. */
+    fun cefr(value: String): String = value.ifBlank { "—" }
+
+    fun accent(value: String): String = when (value.lowercase(Locale.US)) {
+        "us" -> "آمریکایی"
+        "gb" -> "بریتیش"
+        "mixed" -> "ترکیبی"
+        else -> ""
+    }
+
+    /** Short CEFR bucket used for filters: A1, A2, B1, B2, C1, C2 (first level of a band). */
+    fun cefrBucket(value: String): String = value.take(2).uppercase(Locale.US)
+
     fun speed(value: Float): String {
         val text = if (value % 1f == 0f) value.toInt().toString() else String.format(Locale.US, "%.2f", value)
         return digits(text) + "×"

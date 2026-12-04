@@ -234,6 +234,8 @@ class UserRepository(
         dao.putSetting(SettingEntity(AppSettings.KEY_TOPICS, topics))
     }
 
+    suspend fun setAccent(accent: String) = dao.putSetting(SettingEntity(AppSettings.KEY_ACCENT, accent))
+
     suspend fun setReminderTime(time: String) {
         val value = time.takeIf { AppSettings.isValidReminderTime(it) }.orEmpty()
         dao.putSetting(SettingEntity(AppSettings.KEY_REMINDER, value))

@@ -31,6 +31,7 @@ class TtsCache(
     private val engine: BundledTts,
     private val systemTts: SystemTts,
     private val preferSystemVoice: () -> Boolean = { true },
+    private val preferredAccent: () -> String = { "" },
 ) {
 
     private val mutex = Mutex()
@@ -40,7 +41,9 @@ class TtsCache(
             val dir = File(context.cacheDir, "tts-audio")
             dir.mkdirs()
             val safeId = episode.id.filter { it.isLetterOrDigit() || it == '-' || it == '_' }
-            val file = File(dir, "$safeId.wav")
+            val accent = preferredAccent().ifBlank { episode.accent.ifBlank { "us" } }
+            val suffix = if (systemTts.isAvailable()) "-$accent" else ""
+            val file = File(dir, "$safeId$suffix.wav")
             if (file.exists() && file.length() > 1_024L) return@withLock file
 
             // A partial/failed file from a previous run must never be treated as a cache hit.
@@ -54,6 +57,8 @@ class TtsCache(
             // than the small bundled model. Fall back per lesson if the device has no voice.
             val systemReady = preferSystemVoice() && systemTts.isAvailable()
             if (systemReady) {
+                // Lesson accent (from the source podcast) unless the learner pinned one in Settings.
+                systemTts.setAccent(preferredAccent().ifBlank { episode.accent.ifBlank { "us" } })
                 val tempDir = File(dir, "sys-${safeId}").also { it.mkdirs() }
                 val wavFiles = ArrayList<File>(texts.size)
                 var ok = true

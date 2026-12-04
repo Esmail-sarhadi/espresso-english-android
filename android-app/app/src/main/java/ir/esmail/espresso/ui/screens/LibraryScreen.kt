@@ -61,18 +61,29 @@ fun LibraryScreen(
     bundle: ContentBundle,
     bottomInset: Dp,
     onOpenEpisode: (Episode) -> Unit,
+    /** "cefr=B1", "accent=gb" or "category=grammar" applied once on entry (from Categories). */
+    initialFilter: String? = null,
 ) {
+    val parsedFilter = remember(initialFilter) {
+        initialFilter?.split('=')?.takeIf { it.size == 2 }?.let { it[0] to it[1] }
+    }
     val palette = espresso
     val progress by vm.progress.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     var level by rememberSaveable { mutableStateOf("all") }
     var favoritesOnly by rememberSaveable { mutableStateOf(false) }
+    var cefr by rememberSaveable { mutableStateOf(parsedFilter?.takeIf { it.first == "cefr" }?.second ?: "all") }
+    var accent by rememberSaveable { mutableStateOf(parsedFilter?.takeIf { it.first == "accent" }?.second ?: "all") }
+    var category by rememberSaveable { mutableStateOf(parsedFilter?.takeIf { it.first == "category" }?.second ?: "all") }
     val favoriteIds by vm.favorites.collectAsStateWithLifecycle()
     val favoriteSet = remember(favoriteIds) { favoriteIds.map { it.episodeId }.toSet() }
 
-    val filtered = remember(bundle, query, level, favoritesOnly, favoriteSet) {
+    val filtered = remember(bundle, query, level, favoritesOnly, favoriteSet, cefr, accent, category) {
         bundle.episodes.filter { episode ->
             val matchesLevel = level == "all" || episode.level == level
+            val matchesCefr = cefr == "all" || ir.esmail.espresso.ui.Fa.cefrBucket(episode.cefr) == cefr
+            val matchesAccent = accent == "all" || episode.accent == accent
+            val matchesCategory = category == "all" || episode.category == category
             val matchesFavorite = !favoritesOnly || episode.id in favoriteSet
             val matchesQuery = query.isBlank() || listOf(
                 episode.title,
@@ -81,7 +92,7 @@ fun LibraryScreen(
                 episode.category,
                 episode.tags.joinToString(" "),
             ).any { it.contains(query, ignoreCase = true) }
-            matchesLevel && matchesQuery && matchesFavorite
+            matchesLevel && matchesQuery && matchesFavorite && matchesCefr && matchesAccent && matchesCategory
         }
     }
 
@@ -121,7 +132,48 @@ fun LibraryScreen(
                 item { FilterPill("مقدماتی", level == "beginner", onClick = { level = "beginner" }) }
                 item { FilterPill("متوسط", level == "intermediate", onClick = { level = "intermediate" }) }
                 item { FilterPill("پیشرفته", level == "advanced", onClick = { level = "advanced" }) }
-                item { FilterPill("علاقهمندیها", favoritesOnly, onClick = { favoritesOnly = !favoritesOnly }) }
+                item { FilterPill("علاقه‌مندی‌ها", favoritesOnly, onClick = { favoritesOnly = !favoritesOnly }) }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+
+        item {
+            LazyRow(
+                modifier = Modifier.tourAnchor(ir.esmail.espresso.tour.A.LIB_LEVEL),
+                contentPadding = PaddingValues(horizontal = 18.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                item { FilterPill("همهٔ سطوح", cefr == "all", onClick = { cefr = "all" }) }
+                listOf("A1", "A2", "B1", "B2", "C1", "C2").forEach { c ->
+                    val count = bundle.episodes.count { ir.esmail.espresso.ui.Fa.cefrBucket(it.cefr) == c }
+                    item {
+                        FilterPill(
+                            text = if (count == 0) "$c · به‌زودی" else c,
+                            selected = cefr == c,
+                            onClick = { if (count > 0) cefr = c },
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+
+        item {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 18.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                item { FilterPill("همهٔ لهجه‌ها", accent == "all", onClick = { accent = "all" }) }
+                item { FilterPill("آمریکایی", accent == "us", onClick = { accent = "us" }) }
+                item { FilterPill("بریتیش", accent == "gb", onClick = { accent = "gb" }) }
+                item { FilterPill("ترکیبی", accent == "mixed", onClick = { accent = "mixed" }) }
+                item { Box(Modifier.width(8.dp)) }
+                item { FilterPill("همهٔ موضوع‌ها", category == "all", onClick = { category = "all" }) }
+                listOf("vocabulary", "phrases", "grammar", "conversation", "listening", "idioms", "pronunciation").forEach { c ->
+                    if (bundle.episodes.any { it.category == c }) {
+                        item { FilterPill(ir.esmail.espresso.ui.Fa.category(c), category == c, onClick = { category = c }) }
+                    }
+                }
             }
             Spacer(Modifier.height(12.dp))
         }

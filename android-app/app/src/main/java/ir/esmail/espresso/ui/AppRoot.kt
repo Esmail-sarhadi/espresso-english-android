@@ -93,6 +93,7 @@ private const val ROUTE_LIBRARY = "library"
 private const val ROUTE_REVIEW = "review"
 private const val ROUTE_NOTEBOOK = "notebook"
 private const val ROUTE_PODCASTS = "podcasts"
+private const val ROUTE_CATEGORIES = "categories"
 private const val ROUTE_SETTINGS = "settings"
 private const val ROUTE_PLAYER = "player"
 private const val ROUTE_QUIZ = "quiz"
@@ -283,15 +284,32 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         onOpenSearch = { navController.navigate(ROUTE_SEARCH) },
                         onOpenSpeak = { navController.navigate(ROUTE_SPEAK) },
                         onOpenStats = { navController.navigate(ROUTE_STATS) },
+                        onOpenCategories = { navController.navigate(ROUTE_CATEGORIES) },
                     )
                 }
 
-                composable(ROUTE_LIBRARY, enterTransition = { fadeIn(tween(180)) }, exitTransition = { fadeOut(tween(120)) }) {
+                composable(
+                    route = "$ROUTE_LIBRARY?filter={filter}",
+                    arguments = listOf(navArgument("filter") { type = NavType.StringType; nullable = true; defaultValue = null }),
+                    enterTransition = { fadeIn(tween(180)) }, exitTransition = { fadeOut(tween(120)) },
+                ) { entry ->
                     LibraryScreen(
                         vm = vm,
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
                         onOpenEpisode = { navController.navigate("$ROUTE_PLAYER/${it.id}") },
+                        initialFilter = entry.arguments?.getString("filter"),
+                    )
+                }
+
+                composable(ROUTE_CATEGORIES, enterTransition = { fadeIn(tween(180)) }, exitTransition = { fadeOut(tween(120)) }) {
+                    ir.esmail.espresso.ui.screens.CategoriesScreen(
+                        bundle = bundle,
+                        bottomInset = LocalBottomInset.current,
+                        onOpenLibrary = { key, value ->
+                            navController.navigateTopLevel(ROUTE_LIBRARY)
+                            navController.navigate("$ROUTE_LIBRARY?filter=$key=$value")
+                        },
                     )
                 }
 

@@ -68,6 +68,10 @@ data class Episode(
     val source: String = "",
     val sourceUrl: String = "",
     val ttsOnly: Boolean = false,
+    /** CEFR band derived from the authored level, e.g. "A2-B1" (see tools/annotate_content.py). */
+    val cefr: String = "",
+    /** "us", "gb" or "mixed" — from the source podcast. */
+    val accent: String = "",
     val segments: List<Segment> = emptyList(),
     val vocab: List<VocabItem> = emptyList(),
     val phrases: List<PhraseItem> = emptyList(),
