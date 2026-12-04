@@ -128,7 +128,7 @@ fun TranslateScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
                     color = palette.textPrimary,
                 )
                 Text(
-                    text = "به هر جملهای که در درس میبینی، سریع معنی بگیر",
+                    text = "به هر جمله‌ای که در درس میبینی، سریع معنی بگیر",
                     style = MaterialTheme.typography.labelMedium,
                     color = palette.textTertiary,
                 )
@@ -182,7 +182,7 @@ fun TranslateScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().height(150.dp),
                     placeholder = {
                         Text(
-                            if (englishToPersian) "جملهای را از درس اینجا وارد کن..."
+                            if (englishToPersian) "جمله‌ای را از درس اینجا وارد کن..."
                             else "یک جمله یا واژهٔ فارسی بنویس..."
                         )
                     },

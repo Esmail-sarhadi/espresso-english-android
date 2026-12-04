@@ -141,14 +141,14 @@ fun StatsScreen(
         }
 
         Spacer(Modifier.height(20.dp))
-        SectionHeader("استریگ و فعالیgut", palette)
+        SectionHeader("زنجیرهٔ روزها و فعالیت", palette)
         StreakCalendar(daily = daily, palette = palette)
         Spacer(Modifier.height(8.dp))
         Row(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            StatBox("استریگ", Fa.num(stats.streakDays) + " روز", palette, Modifier.weight(1f))
+            StatBox("زنجیرهٔ روزها", Fa.num(stats.streakDays) + " روز", palette, Modifier.weight(1f))
             StatBox(" کل شنیده", Fa.num(stats.minutesListened) + " دقیقه", palette, Modifier.weight(1f))
         }
         Spacer(Modifier.height(10.dp))

@@ -173,7 +173,7 @@ fun SettingsScreen(
                 )
                 ToggleRow(
                     title = "صدای طبیعی دستگاه",
-                    subtitle = "بهجای صدای جنریت شده، از صدای گویندهٔ خود گوشی استفاده شود",
+                    subtitle = "به‌جای صدای تولیدشده، از صدای گویندهٔ خود گوشی استفاده شود",
                     checked = settings.useNaturalVoice,
                     onCheckedChange = { vm.setNaturalVoice(it) },
                 )

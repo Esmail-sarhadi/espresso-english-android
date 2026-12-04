@@ -16,8 +16,8 @@ android {
         applicationId = "ir.esmail.espresso"
         minSdk = 24
         targetSdk = 35
-        versionCode = 10
-        versionName = "5.4.1"
+        versionCode = 11
+        versionName = "5.4.2"
         resourceConfigurations += listOf("fa", "en")
         vectorDrawables.useSupportLibrary = true
         // Real devices only need ARM. Opt in with -ParmOnly to drop x86/x86_64 and save ~78 MB

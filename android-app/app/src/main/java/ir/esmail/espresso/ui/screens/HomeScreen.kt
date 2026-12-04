@@ -145,7 +145,7 @@ fun HomeScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ToolCard(
                         title = "جستجوی واژهها",
-                        subtitle = "در تمام ۲۰۸ درس",
+                        subtitle = "در تمام ${Fa.num(bundle.episodes.size)} درس",
                         icon = Icons.Rounded.Search,
                         modifier = Modifier.weight(1f),
                         onClick = onOpenSearch,
@@ -162,7 +162,7 @@ fun HomeScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     ToolCard(
                         title = "آمار پیشرفت",
-                        subtitle = "استریگ و اهداف",
+                        subtitle = "زنجیرهٔ روزها و اهداف",
                         icon = Icons.Rounded.InsertChart,
                         modifier = Modifier.weight(1f),
                         onClick = onOpenStats,

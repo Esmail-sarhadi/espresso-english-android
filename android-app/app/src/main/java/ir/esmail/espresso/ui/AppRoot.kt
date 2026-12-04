@@ -131,6 +131,7 @@ fun AppRoot(vm: AppViewModel) {
                     exit = fadeOut(tween(320)),
                 ) {
                     OnboardingTour(
+                        episodeCount = state.bundle.episodes.size,
                         onFinish = {
                             TourPrefs.markSeen(context)
                             showTour = false

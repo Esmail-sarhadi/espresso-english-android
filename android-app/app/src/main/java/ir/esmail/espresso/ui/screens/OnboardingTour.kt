@@ -37,6 +37,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ir.esmail.espresso.ui.Fa
 import ir.esmail.espresso.ui.theme.espresso
 import kotlinx.coroutines.launch
 import kotlin.math.PI
@@ -61,12 +63,12 @@ private data class TourPage(
     val chips: List<String>,
 )
 
-private val PAGES = listOf(
+private fun pages(episodeCount: Int): List<TourPage> = listOf(
     TourPage(
         icon = Icons.Rounded.Headphones,
         title = "به Espresso English خوش آمدی",
-        body = "۲۰۸ درس واقعی از پادکست Espresso English — با متن هم‌زمان، ترجمهٔ فارسی، واژه‌نامه و آزمون.",
-        chips = listOf("۲۰۸ درس", "متن همگام", "ترجمهٔ فارسی"),
+        body = "${Fa.num(episodeCount)} درس واقعی از پادکست Espresso English — با متن هم‌زمان، ترجمهٔ فارسی، واژه‌نامه و آزمون.",
+        chips = listOf("${Fa.num(episodeCount)} درس", "متن همگام", "ترجمهٔ فارسی"),
     ),
     TourPage(
         icon = Icons.Rounded.GraphicEq,
@@ -93,11 +95,12 @@ private val PAGES = listOf(
  * entry screen feels like part of the product rather than a legal notice.
  */
 @Composable
-fun OnboardingTour(onFinish: () -> Unit) {
+fun OnboardingTour(episodeCount: Int = 196, onFinish: () -> Unit) {
     val palette = espresso
-    val pager = rememberPagerState(pageCount = { PAGES.size })
+    val pages = remember(episodeCount) { pages(episodeCount) }
+    val pager = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
-    val last = pager.currentPage == PAGES.lastIndex
+    val last = pager.currentPage == pages.lastIndex
 
     Box(
         modifier = Modifier
@@ -132,14 +135,14 @@ fun OnboardingTour(onFinish: () -> Unit) {
                 state = pager,
                 modifier = Modifier.weight(1f),
             ) { page ->
-                TourPageView(PAGES[page])
+                TourPageView(pages[page])
             }
 
             Row(
                 modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
                 horizontalArrangement = Arrangement.Center,
             ) {
-                PAGES.indices.forEach { index ->
+                pages.indices.forEach { index ->
                     val active = index == pager.currentPage
                     Box(
                         modifier = Modifier

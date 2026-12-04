@@ -271,7 +271,7 @@ class UserRepository(private val dao: AppDao) {
     suspend fun exportSnapshot(): String {
         val snapshot = DataSnapshot(
             exportedAt = System.currentTimeMillis(),
-            appVersion = "4.0.0",
+            appVersion = ir.esmail.espresso.BuildConfig.VERSION_NAME,
             progress = dao.allProgress(),
             words = dao.allWords(),
             phrases = dao.allPhrases(),
