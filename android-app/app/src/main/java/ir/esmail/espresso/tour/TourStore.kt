@@ -62,9 +62,10 @@ class TourStore(private val context: Context) {
         return unseen.drop(resumeOffset)
     }
 
+    /** Stores the absolute queue index to resume at (0-based), matching [pending]'s drop offset. */
     suspend fun saveStep(step: TourStep, indexInPending: Int) {
         context.tourDataStore.edit { p ->
-            p[Keys.STEP] = indexInPending + 1
+            p[Keys.STEP] = indexInPending
         }
     }
 

@@ -88,6 +88,11 @@ class TourController(
         start()
     }
 
+    /** «بعداً ادامه می‌دهم» on the welcome screen: don't ask again; replay lives in Settings. */
+    fun skipWelcome() = scope.launch {
+        store.markCompleted()
+    }
+
     /** Called by hosts when the learner performed the action the current step asks for. */
     fun report(action: TourAction) {
         val step = current ?: return
@@ -105,7 +110,7 @@ class TourController(
             index += 1
             actionDone = false
             requestedRoute = queue[index].route
-            scope.launch { store.saveStep(step, index) }
+            scope.launch { store.saveStep(step, numberingOffset + index) }
         }
     }
 
@@ -113,7 +118,7 @@ class TourController(
         val cur = current
         active = false
         requestedRoute = null
-        if (cur != null) scope.launch { store.saveStep(cur, index) }
+        if (cur != null) scope.launch { store.saveStep(cur, numberingOffset + index) }
     }
 
 

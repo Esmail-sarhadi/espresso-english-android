@@ -23,11 +23,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.OpenInNew
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -39,7 +45,9 @@ import androidx.compose.ui.unit.dp
 import ir.esmail.espresso.data.ContentBundle
 import ir.esmail.espresso.data.PodcastRef
 import ir.esmail.espresso.ui.Fa
+import ir.esmail.espresso.ui.components.FilterPill
 import ir.esmail.espresso.ui.components.LevelBadge
+import ir.esmail.espresso.ui.components.SoftIconButton
 import ir.esmail.espresso.ui.components.ltrStart
 import ir.esmail.espresso.ui.theme.CoverPalette
 import ir.esmail.espresso.ui.theme.espresso
@@ -48,30 +56,56 @@ import ir.esmail.espresso.ui.theme.espresso
 fun PodcastsScreen(
     bundle: ContentBundle,
     bottomInset: Dp,
+    onClose: () -> Unit = {},
 ) {
     val palette = espresso
-    val context = LocalContext.current
+    var level by rememberSaveable { mutableStateOf("all") }
+
+    val visible = remember(level) {
+        val filtered = if (level == "all") bundle.podcasts else bundle.podcasts.filter { it.level == level }
+        filtered.sortedWith(compareBy({ levelRank(it.level) }, { it.name }))
+    }
+    val american = visible.filter { it.accent.equals("American", ignoreCase = true) }
+    val british = visible.filter { it.accent.equals("British", ignoreCase = true) }
+    val other = visible.filter {
+        !it.accent.equals("American", ignoreCase = true) && !it.accent.equals("British", ignoreCase = true)
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(top = 18.dp, bottom = bottomInset + 24.dp),
+        contentPadding = PaddingValues(top = 12.dp, bottom = bottomInset + 24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         item {
             Column(Modifier.padding(horizontal = 18.dp)) {
-                Text(
-                    text = "پادکست‌ها",
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = palette.textPrimary,
-                )
-                Spacer(Modifier.height(6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SoftIconButton(
+                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = "بازگشت",
+                        onClick = onClose,
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = "پادکست‌ها",
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = palette.textPrimary,
+                        )
+                        Text(
+                            text = "${Fa.num(bundle.podcasts.size)} پادکست معتبر، جدا شده بر اساس لهجه و سطح",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = palette.textTertiary,
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
                 Text(
                     text = "این درس‌ها با متن همگام و آزمون داخل برنامه هستند. بقیهٔ این پادکست‌ها را " +
                         "می‌توانی از سایت رسمی‌شان گوش کنی؛ همه معتبر و مناسب یادگیری‌اند.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textTertiary,
                 )
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(14.dp))
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -93,22 +127,93 @@ fun PodcastsScreen(
                         color = palette.textSecondary,
                     )
                 }
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(
+                        "all" to "همهٔ سطوح",
+                        "beginner" to "مقدماتی",
+                        "intermediate" to "متوسط",
+                        "advanced" to "پیشرفته",
+                    ).forEach { (key, label) ->
+                        FilterPill(label, level == key, onClick = { level = key })
+                    }
+                }
             }
         }
 
-        items(bundle.podcasts, key = { it.name }) { podcast ->
-            PodcastCard(podcast = podcast, onOpen = {
-                runCatching {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(podcast.url)))
-                }
-            })
+        podcastShelf("آمریکایی", "American English", american)
+        podcastShelf("بریتیش", "British English", british)
+        podcastShelf("سایر لهجه‌ها", "Australian, Canadian & varied", other)
+
+        if (visible.isEmpty()) {
+            item {
+                Text(
+                    text = "پادکستی با این سطح ثبت نشده است.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = palette.textTertiary,
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 24.dp),
+                )
+            }
+        }
+
+        item {
+            Text(
+                text = "همهٔ لینک‌ها به سایت رسمی صاحبان پادکست باز می‌شوند. برنامه محتوای این پادکست‌ها را میزبانی نمی‌کند.",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.textTertiary,
+                modifier = Modifier.padding(horizontal = 18.dp, vertical = 4.dp),
+            )
         }
     }
 }
 
+private fun levelRank(level: String): Int = when (level.lowercase()) {
+    "beginner" -> 0
+    "intermediate" -> 1
+    "advanced" -> 2
+    else -> 3
+}
+
+private fun androidx.compose.foundation.lazy.LazyListScope.podcastShelf(
+    title: String,
+    subtitle: String,
+    podcasts: List<PodcastRef>,
+) {
+    if (podcasts.isEmpty()) return
+    item(key = "shelf-$title") {
+        val palette = espresso
+        Row(
+            modifier = Modifier.padding(horizontal = 18.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = palette.textPrimary,
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall.ltrStart(),
+                    color = palette.textTertiary,
+                )
+            }
+            Text(
+                text = Fa.num(podcasts.size),
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.textTertiary,
+            )
+        }
+    }
+    items(podcasts, key = { "podcast-${it.name}" }) { podcast ->
+        PodcastCard(podcast = podcast)
+    }
+}
+
 @Composable
-private fun PodcastCard(podcast: PodcastRef, onOpen: () -> Unit) {
+private fun PodcastCard(podcast: PodcastRef) {
     val palette = espresso
+    val context = LocalContext.current
     val accent = CoverPalette[podcast.name.hashCode().let { if (it < 0) -it else it } % CoverPalette.size]
 
     Column(
@@ -218,7 +323,11 @@ private fun PodcastCard(podcast: PodcastRef, onOpen: () -> Unit) {
                 modifier = Modifier
                     .clip(CircleShape)
                     .background(palette.accent.copy(alpha = 0.14f))
-                    .clickable(onClick = onOpen)
+                    .clickable {
+                        runCatching {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(podcast.url)))
+                        }
+                    }
                     .padding(horizontal = 12.dp, vertical = 7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

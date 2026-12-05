@@ -83,7 +83,7 @@ fun TourHost(
                 },
                 onLater = {
                     showWelcome = false
-                    controller.later()
+                    controller.skipWelcome()
                 },
             )
         }
@@ -103,7 +103,9 @@ fun TourHost(
                 index = controller.index + controller.numberingOffset,
                 total = controller.queue.size + controller.numberingOffset,
                 anchorBounds = bounds,
-                actionDone = controller.actionDone,
+                // Never lock "بعدی" behind a target that is not on screen.
+                actionDone = controller.actionDone ||
+                    (step.expects == TourAction.TAP_ANCHOR && bounds == null),
             ),
             boundsProvider = { controller.registry.rect(it) },
             onNext = { controller.next() },

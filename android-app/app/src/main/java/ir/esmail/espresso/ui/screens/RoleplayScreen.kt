@@ -16,6 +16,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -73,6 +75,7 @@ import ir.esmail.espresso.ui.theme.espresso
  * learner answers by tapping a reply or by saying it (device speech recognition + word-level
  * pronunciation score). Wrong replies get a rule-based explanation and the node repeats.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
     val palette = espresso
@@ -233,6 +236,45 @@ fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
                             Spacer(Modifier.height(6.dp))
                             Text("شنیده شد: ${s.recognized}", style = MaterialTheme.typography.labelSmall, color = palette.textSecondary)
                             Text("تلفظ: ${Fa.num(s.overall)}٪", style = MaterialTheme.typography.labelMedium, color = if (s.overall >= 70) palette.mint else palette.danger)
+                            Spacer(Modifier.height(6.dp))
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                s.words.forEach { w ->
+                                    Box(
+                                        Modifier
+                                            .clip(CircleShape)
+                                            .background(
+                                                if (w.correct) palette.mint.copy(alpha = 0.16f)
+                                                else palette.danger.copy(alpha = 0.16f),
+                                            )
+                                            .padding(horizontal = 8.dp, vertical = 3.dp),
+                                    ) {
+                                        Text(
+                                            w.word,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = if (w.correct) palette.mint else palette.danger,
+                                        )
+                                    }
+                                }
+                            }
+                            val missed = s.words.count { !it.correct }
+                            if (missed > 0) {
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    "واژه‌های قرمز را آرام‌تر و واضح‌تر تکرار کن.",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.textSecondary,
+                                )
+                            } else {
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    "همهٔ واژه‌ها را درست گفتی.",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = palette.mint,
+                                )
+                            }
                         }
                     }
                 }

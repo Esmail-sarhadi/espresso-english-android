@@ -49,6 +49,7 @@ import ir.esmail.espresso.BuildConfig
 import ir.esmail.espresso.data.ProviderReport
 import ir.esmail.espresso.data.Reach
 import ir.esmail.espresso.data.ThemeMode
+import ir.esmail.espresso.tour.tourAnchor
 import ir.esmail.espresso.ui.AppViewModel
 import ir.esmail.espresso.ui.Fa
 import ir.esmail.espresso.ui.components.FilterPill
@@ -279,44 +280,6 @@ fun SettingsScreen(
         }
 
         item {
-            SettingsCard(title = "پشتیبانگیری") {
-                Text(
-                    text = "کپی از تمام واژهها، عبارتها، پیشرفت و آمار خود بگیر و با هر برنامهٔ دیگری به اشتراک بگذار.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textSecondary,
-                )
-                Spacer(Modifier.height(12.dp))
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(palette.accentSoft)
-                        .clickable {
-                            vm.exportData { result ->
-                                result.onSuccess { json ->
-                                    val file = java.io.File(context.cacheDir, "espresso-backup.json")
-                                    file.writeText(json, Charsets.UTF_8)
-                                    val uri = androidx.core.content.FileProvider.getUriForFile(
-                                        context, "${context.packageName}.fileprovider", file,
-                                    )
-                                    val share = Intent(Intent.ACTION_SEND).apply {
-                                        type = "application/json"
-                                        putExtra(Intent.EXTRA_STREAM, uri)
-                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                    }
-                                    runCatching {
-                                        context.startActivity(Intent.createChooser(share, "اشتراکگذاری پشتیبان"))
-                                    }
-                                }
-                            }
-                        }
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                ) {
-                    Text("صدور پشتیبان (JSON)", style = MaterialTheme.typography.labelLarge, color = palette.accent)
-                }
-            }
-        }
-
-        item {
             SettingsCard(title = "یادآوری مرور") {
                 Text(
                     text = "هر روز سر ساعت دلخواهت یادآوری بگیر؛ فقط وقتی چیزی برای مرور داری یا زنجیره‌ات در خطر است.",
@@ -364,7 +327,10 @@ fun SettingsScreen(
         }
 
         item {
-            SettingsCard(title = "پشتیبان‌گیری و بازیابی") {
+            SettingsCard(
+                title = "پشتیبان‌گیری و بازیابی",
+                modifier = Modifier.tourAnchor(ir.esmail.espresso.tour.A.SETTINGS_BACKUP),
+            ) {
                 Text(
                     text = "از واژه‌ها، عبارت‌ها، پیشرفت، آزمون‌ها، مرورها و آمار پشتیبان بگیر؛ روی گوشی جدید همان فایل را وارد کن. ورود، داده‌ها را ادغام می‌کند، نه جایگزین.",
                     style = MaterialTheme.typography.bodySmall,
@@ -593,10 +559,14 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SettingsCard(title: String, content: @Composable () -> Unit) {
+private fun SettingsCard(
+    title: String,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
     val palette = espresso
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 18.dp)
             .clip(RoundedCornerShape(22.dp))

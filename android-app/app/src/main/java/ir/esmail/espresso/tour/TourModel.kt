@@ -30,7 +30,7 @@ enum class TourAction { NONE, TAP_ANCHOR, TAP_ANY_WORD, OPEN_LESSON, REVEAL_MEAN
  * Bumped when a step is added or its meaning changes. Old users see only the steps whose
  * `version` is greater than the version they have completed.
  */
-const val TOUR_VERSION = 1
+const val TOUR_VERSION = 3
 
 /** Where the tour stands for this install. */
 data class TourProgress(

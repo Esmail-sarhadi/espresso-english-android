@@ -679,7 +679,7 @@ private fun TranscriptTab(
 
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().tourAnchor(ir.esmail.espresso.tour.A.LESSON_TRANSCRIPT),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
@@ -691,8 +691,13 @@ private fun TranscriptTab(
                 savedKeys = savedKeys,
                 onWordTap = {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    val tour = ir.esmail.espresso.tour.TourBridge.controller
+                    val waitingForWord = tour?.current?.expects == ir.esmail.espresso.tour.TourAction.TAP_ANY_WORD &&
+                        !tour.actionDone
                     ir.esmail.espresso.tour.TourBridge.report(ir.esmail.espresso.tour.TourAction.TAP_ANY_WORD)
-                    onWordTap(it)
+                    // While the tour waits for this tap, keep its tooltip reachable instead of
+                    // covering it with the word sheet.
+                    if (!waitingForWord) onWordTap(it)
                 },
                 onSeek = { onSeek(segment.startMs) },
             )

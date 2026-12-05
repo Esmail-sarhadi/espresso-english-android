@@ -1,0 +1,155 @@
+[
+  {
+    "kind": "film",
+    "title": "Learn English with TV Series",
+    "subtitleFa": "صحنه‌های کوتاه سریال‌ها با توضیح واژه و عبارت",
+    "level": "B1–B2",
+    "accent": "American",
+    "url": "https://www.youtube.com/@LearnEnglishWithTVSeries",
+    "badge": "یوتیوب"
+  },
+  {
+    "kind": "film",
+    "title": "Film English",
+    "subtitleFa": "درس‌های آماده بر پایهٔ فیلم‌های کوتاه",
+    "level": "B1–C1",
+    "accent": "British",
+    "url": "https://film-english.com",
+    "badge": "سایت"
+  },
+  {
+    "kind": "animation",
+    "title": "TED-Ed",
+    "subtitleFa": "انیمیشن‌های کوتاه علمی با روایت شفاف",
+    "level": "B2–C1",
+    "accent": "American",
+    "url": "https://ed.ted.com",
+    "badge": "سایت"
+  },
+  {
+    "kind": "animation",
+    "title": "Kurzgesagt – In a Nutshell",
+    "subtitleFa": "انیمیشن علمی با تصویر و روایت روشن",
+    "level": "B2–C1",
+    "accent": "American",
+    "url": "https://www.youtube.com/@kurzgesagt",
+    "badge": "یوتیوب"
+  },
+  {
+    "kind": "documentary",
+    "title": "BBC Earth",
+    "subtitleFa": "مستندهای طبیعت با انگلیسی بریتیش",
+    "level": "B2–C1",
+    "accent": "British",
+    "url": "https://www.youtube.com/@BBCEarth",
+    "badge": "یوتیوب"
+  },
+  {
+    "kind": "documentary",
+    "title": "National Geographic",
+    "subtitleFa": "مستندهای کوتاه علمی و طبیعت",
+    "level": "B2–C1",
+    "accent": "American",
+    "url": "https://www.youtube.com/@NatGeo",
+    "badge": "یوتیوب"
+  },
+  {
+    "kind": "kids",
+    "title": "Super Simple Songs",
+    "subtitleFa": "آهنگ و شعر ساده برای شروع",
+    "level": "A1–A2",
+    "accent": "American",
+    "url": "https://supersimple.com",
+    "badge": "سایت"
+  },
+  {
+    "kind": "kids",
+    "title": "Dream English Kids",
+    "subtitleFa": "آهنگ‌ها و درس‌های تصویری کودکانه",
+    "level": "A1–A2",
+    "accent": "American",
+    "url": "https://www.dreamenglish.com",
+    "badge": "سایت"
+  },
+  {
+    "kind": "exam",
+    "title": "IELTS (official)",
+    "subtitleFa": "منابع و اطلاعات رسمی آزمون آیلتس",
+    "level": "B2–C1",
+    "accent": "",
+    "url": "https://ielts.org",
+    "badge": "رسمی"
+  },
+  {
+    "kind": "exam",
+    "title": "TOEFL iBT (ETS)",
+    "subtitleFa": "سایت رسمی آزمون تافل",
+    "level": "B2–C1",
+    "accent": "American",
+    "url": "https://www.ets.org/toefl",
+    "badge": "رسمی"
+  },
+  {
+    "kind": "exam",
+    "title": "Cambridge English",
+    "subtitleFa": "آزمون‌های کمبریج از A1 تا C2",
+    "level": "A1–C2",
+    "accent": "British",
+    "url": "https://www.cambridgeenglish.org",
+    "badge": "رسمی"
+  },
+  {
+    "kind": "business",
+    "title": "Business English Pod",
+    "subtitleFa": "مکالمه و واژگان محیط کار",
+    "level": "B2–C1",
+    "accent": "American",
+    "url": "https://www.businessenglishpod.com",
+    "badge": "پادکست"
+  },
+  {
+    "kind": "book",
+    "title": "Project Gutenberg",
+    "subtitleFa": "کتاب‌های مالکیت عمومی؛ رایگان و قانونی",
+    "level": "B1–C2",
+    "accent": "",
+    "url": "https://www.gutenberg.org",
+    "badge": "رایگان"
+  },
+  {
+    "kind": "book",
+    "title": "Open Library",
+    "subtitleFa": "کتابخانهٔ باز برای خواندن آنلاین",
+    "level": "B1–C2",
+    "accent": "",
+    "url": "https://openlibrary.org",
+    "badge": "رایگان"
+  },
+  {
+    "kind": "music",
+    "title": "LyricsTraining",
+    "subtitleFa": "تمرین شنیداری با متن ترانه‌ها",
+    "level": "A2–C1",
+    "accent": "",
+    "url": "https://lyricstraining.com",
+    "badge": "سایت"
+  },
+  {
+    "kind": "listening",
+    "title": "BBC Learning English",
+    "subtitleFa": "درس‌ها و ویدئوهای رایگان بی‌بی‌سی",
+    "level": "A2–C1",
+    "accent": "British",
+    "url": "https://www.bbc.co.uk/learningenglish",
+    "badge": "سایت"
+  },
+  {
+    "kind": "listening",
+    "title": "Randall's ESL Cyber Listening Lab",
+    "subtitleFa": "تمرین شنیداری سطح‌بندی‌شده با آزمون",
+    "level": "A2–C1",
+    "accent": "American",
+    "url": "https://www.esl-lab.com",
+    "badge": "سایت"
+  }
+]

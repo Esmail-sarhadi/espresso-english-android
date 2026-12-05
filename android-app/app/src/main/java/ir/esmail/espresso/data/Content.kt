@@ -104,11 +104,27 @@ data class PodcastRef(
     val badge: String = "",
 )
 
+/**
+ * A licensed third-party resource that the app only links to (podcasts, films, exam boards).
+ * Audio and video are never bundled or proxied: the learner opens the official source.
+ */
+@Serializable
+data class ExternalRef(
+    val kind: String,
+    val title: String,
+    val subtitleFa: String = "",
+    val level: String = "",
+    val accent: String = "",
+    val url: String,
+    val badge: String = "",
+)
+
 /** Everything the UI needs, resolved once. */
 class ContentBundle(
     val episodes: List<Episode>,
     val glossary: Map<String, GlossaryEntry>,
     val podcasts: List<PodcastRef>,
+    val externals: List<ExternalRef> = emptyList(),
 ) {
     val byId: Map<String, Episode> = episodes.associateBy { it.id }
 
@@ -215,6 +231,10 @@ class ContentRepository(private val context: Context) {
             json.decodeFromString<List<PodcastRef>>(read("content/podcasts.json"))
         }.onFailure { Log.e(TAG, "podcasts.json could not be parsed", it) }.getOrElse { emptyList() }
 
+        val externals = runCatching {
+            json.decodeFromString<List<ExternalRef>>(read("content/extras.json"))
+        }.onFailure { Log.e(TAG, "extras.json could not be parsed", it) }.getOrElse { emptyList() }
+
         // Beginners first, then by length: the library reads as a course, and the lesson
         // numbers printed on the cover art stay in sync with the order shown in the app.
         val levelRank = mapOf("beginner" to 0, "intermediate" to 1, "advanced" to 2)
@@ -224,6 +244,7 @@ class ContentRepository(private val context: Context) {
             ),
             glossary = glossary,
             podcasts = podcasts,
+            externals = externals,
         )
     }
 

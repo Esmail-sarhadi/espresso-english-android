@@ -32,9 +32,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmarks
+import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.LibraryBooks
-import androidx.compose.material.icons.rounded.Podcasts
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -93,7 +93,7 @@ private const val ROUTE_LIBRARY = "library"
 private const val ROUTE_REVIEW = "review"
 private const val ROUTE_NOTEBOOK = "notebook"
 private const val ROUTE_PODCASTS = "podcasts"
-private const val ROUTE_CATEGORIES = "categories"
+private const val ROUTE_EXPLORE = "explore"
 private const val ROUTE_ROLEPLAY = "roleplay"
 private const val ROUTE_SETTINGS = "settings"
 private const val ROUTE_PLAYER = "player"
@@ -109,10 +109,10 @@ private data class Tab(val route: String, val label: String, val icon: ImageVect
 
 private val TABS = listOf(
     Tab(ROUTE_HOME, "خانه", Icons.Rounded.Home),
+    Tab(ROUTE_EXPLORE, "کاوش", Icons.Rounded.Explore),
     Tab(ROUTE_LIBRARY, "کتابخانه", Icons.Rounded.LibraryBooks),
     Tab(ROUTE_REVIEW, "مرور", Icons.Rounded.Style),
     Tab(ROUTE_NOTEBOOK, "دفترچه", Icons.Rounded.Bookmarks),
-    Tab(ROUTE_PODCASTS, "پادکست", Icons.Rounded.Podcasts),
 )
 
 @Composable
@@ -206,7 +206,9 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route.orEmpty()
-    val showChrome = TABS.any { it.route == route }
+    // Route of the *visible* destination ("home", "library", "player", ...), used by the tour.
+    val visibleRoute = route.substringBefore('/').substringBefore('?')
+    val showChrome = TABS.any { it.route == visibleRoute }
 
     val playerState by vm.player.state.collectAsStateWithLifecycle()
     val currentEpisode = bundle.episode(playerState.episodeId)
@@ -224,9 +226,6 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
             if (!granted) permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
-
-    // Route of the *visible* destination ("home", "library", "player", ...), used by the tour.
-    val visibleRoute = backStackEntry?.destination?.route?.substringBefore('/')?.substringBefore('?').orEmpty()
 
     Scaffold(
         containerColor = palette.background,
@@ -255,7 +254,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         )
                     }
                     BottomBar(
-                        current = route,
+                        current = visibleRoute,
                         onNavigate = { target -> navController.navigateTopLevel(target) },
                     )
                 }
@@ -277,7 +276,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         onOpenEpisode = { navController.navigate("$ROUTE_PLAYER/${it.id}") },
                         onOpenSettings = { navController.navigate(ROUTE_SETTINGS) },
                         onOpenReview = { navController.navigateTopLevel(ROUTE_REVIEW) },
-                        onOpenPodcasts = { navController.navigateTopLevel(ROUTE_PODCASTS) },
+                        onOpenPodcasts = { navController.navigate(ROUTE_PODCASTS) },
                         onOpenLibrary = { navController.navigateTopLevel(ROUTE_LIBRARY) },
                         onOpenTranslate = { navController.navigate(ROUTE_TRANSLATE) },
                         onOpenSongs = { navController.navigate(ROUTE_SONG) },
@@ -285,7 +284,8 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         onOpenSearch = { navController.navigate(ROUTE_SEARCH) },
                         onOpenSpeak = { navController.navigate(ROUTE_SPEAK) },
                         onOpenStats = { navController.navigate(ROUTE_STATS) },
-                        onOpenCategories = { navController.navigate(ROUTE_CATEGORIES) },
+                        onOpenExplore = { navController.navigateTopLevel(ROUTE_EXPLORE) },
+                        onOpenLibraryFilter = { key, value -> openLibraryFilter(navController, key, value) },
                         onOpenRoleplay = { navController.navigate(ROUTE_ROLEPLAY) },
                     )
                 }
@@ -318,14 +318,17 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     )
                 }
 
-                composable(ROUTE_CATEGORIES, enterTransition = { fadeIn(tween(180)) }, exitTransition = { fadeOut(tween(120)) }) {
-                    ir.esmail.espresso.ui.screens.CategoriesScreen(
+                composable(ROUTE_EXPLORE, enterTransition = { fadeIn(tween(180)) }, exitTransition = { fadeOut(tween(120)) }) {
+                    ir.esmail.espresso.ui.screens.ExploreScreen(
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
-                        onOpenLibrary = { key, value ->
-                            navController.navigateTopLevel(ROUTE_LIBRARY)
-                            navController.navigate("$ROUTE_LIBRARY?filter=$key=$value")
-                        },
+                        onOpenLibraryFilter = { key, value -> openLibraryFilter(navController, key, value) },
+                        onOpenSearch = { navController.navigate(ROUTE_SEARCH) },
+                        onOpenPodcasts = { navController.navigate(ROUTE_PODCASTS) },
+                        onOpenRoleplay = { navController.navigate(ROUTE_ROLEPLAY) },
+                        onOpenSongs = { navController.navigate(ROUTE_SONG) },
+                        onOpenSpeak = { navController.navigate(ROUTE_SPEAK) },
+                        onOpenEpisode = { navController.navigate("$ROUTE_PLAYER/${it.id}") },
                     )
                 }
 
@@ -346,8 +349,18 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     )
                 }
 
-                composable(ROUTE_PODCASTS, enterTransition = { fadeIn(tween(180)) }, exitTransition = { fadeOut(tween(120)) }) {
-                    PodcastsScreen(bundle = bundle, bottomInset = LocalBottomInset.current)
+                composable(
+                    route = ROUTE_PODCASTS,
+                    enterTransition = { slideInVertically(tween(260)) { it } },
+                    exitTransition = { fadeOut(tween(140)) },
+                    popEnterTransition = { fadeIn(tween(140)) },
+                    popExitTransition = { slideOutVertically(tween(220)) { it } },
+                ) {
+                    PodcastsScreen(
+                        bundle = bundle,
+                        bottomInset = LocalBottomInset.current,
+                        onClose = { navController.popBackStack() },
+                    )
                 }
 
                 composable(ROUTE_SETTINGS, enterTransition = { fadeIn(tween(180)) }, exitTransition = { fadeOut(tween(120)) }) {
@@ -506,6 +519,11 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
             }
         }
     }
+}
+
+private fun openLibraryFilter(nav: NavHostController, key: String, value: String) {
+    nav.navigateTopLevel(ROUTE_LIBRARY)
+    nav.navigate("$ROUTE_LIBRARY?filter=$key=$value")
 }
 
 private fun NavHostController.navigateTopLevel(route: String) {

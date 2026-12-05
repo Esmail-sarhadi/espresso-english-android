@@ -3,6 +3,62 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.6.0] — 2026-12-05
+
+### Added — a real discovery structure, not a menu reskin
+- **New «کاوش» tab** (replaces the old Podcasts tab; podcasts are still one tap away):
+  - «منابع سطح‌بندی‌شده»: A1–C2 tiles with **real** lesson counts (`A1` and `C2` say «به‌زودی»,
+    no fake numbers).
+  - «دوره‌های تعاملی»: conversation role-play and the 6 original graded stories.
+  - 15 popular categories with real counts (podcasts, vocabulary, phrases, grammar, stories,
+    conversation, music, pronunciation, film, animation, documentary, kids, IELTS/TOEFL,
+    business, free public-domain books); each opens an in-app contact sheet for link-only
+    sources or the matching library filter.
+  - Podcast shelves **split by accent** — American (ESL Pod, Espresso English, The American
+    English Podcast, RealLife…), British (6 Minute English, Pronunciation with Emma, English
+    with Lucy…), Australian/Canadian/varied — with level chips, «همینجا» for our own playable
+    lessons, and a legal footer: everything else opens the owner's official site.
+  - «راویان و مدرسان» with initial-letter avatars (no copied host photos or show posters) and
+    «داستان‌های سطح‌بندی‌شده» (our own stories, playable in-app).
+- **Home rebuilt around speaking**: AI-Speaking hero (original artwork, no borrowed image),
+  «ادامه بده» that always has something to play, real stats (streak, minutes, saved words) and
+  six popular-category tiles.
+- **Podcasts screen**: pushed screen with back arrow, level filter, accent shelves and
+  «سایت پادکست» buttons that open the official page in the browser.
+- **Role-play feedback**: after speech scoring, the answer is shown word by word (correct =
+  mint, missed = red) with a plain-language hint; 4 scenarios with topic/level/persona.
+- **Library collection links**: `collection=stories` deep link from «قصه‌های کوتاه» / «داستان»
+  with a single removable filter chip.
+
+### Fixed — the tour no longer gets stuck
+- Filter taps in the Library now report the expected action, so the «کتابخانه» step unlocks.
+- The transcript has a tour anchor; «هر واژه بزن» unlocks on any word, and the word sheet is
+  suppressed while the tour is waiting so it can no longer cover the tooltip.
+- Anchors that are not on screen no longer lock the «بعدی» button (auto-unlock fallback).
+- Tour progress is saved as an absolute index (resume no longer restarts/skips steps);
+  final step is «پشتیبان‌گیری» with «تمام شد» and completes/persists.
+- Off-by-one in the saved step index fixed: after a restart the tour resumes on the exact step
+  (verified: pause on step 2 → relaunch → «گام ۲ از ۱۳», no skip).
+- «بعداً ادامه می‌دهم» on the welcome screen now really skips the tour (persisted) instead of
+  showing the welcome on every launch; «دیدن دوبارهٔ تور آموزشی» in Settings replays it.
+- Library bottom bar no longer disappears on `library?filter=…`.
+- Tour is now 13 steps (v3) and verified end-to-end on the API 35 emulator; completion state
+  `version=3, completed=true` confirmed in DataStore.
+
+### Honest limits
+- Intonation-level diagnosis is **not** implemented; scoring is word-level only (offline ASR).
+- A1 and C2 lessons do not exist yet (shown as «به‌زودی», not hidden).
+- Third-party podcasts/films/animation are **link-only**: no episodes, images or posters are
+  bundled; Espresso English lessons remain the only fully offline native audio.
+- Microphone/role-play path is untestable on the emulator; release APK untested on an ARM phone.
+- No Room schema change in this release; existing words/stats are untouched.
+
+### Tested
+- Emulator API 35 x86_64: new Home hero, Explore (levels → categories → accent shelves →
+  speakers → stories → legal footer), podcast site button → browser, stories deep link,
+  bottom bar on Library, role-play screens, full 13-step tour with the word step and resume,
+  0 crashes.
+
 ## [5.5.0] — 2026-12-05
 
 ### Changed — size & stability (phase 7)

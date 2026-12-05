@@ -26,17 +26,20 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.InsertChart
+import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Podcasts
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.Translate
@@ -49,6 +52,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
@@ -93,7 +98,8 @@ fun HomeScreen(
     onOpenSearch: () -> Unit,
     onOpenSpeak: () -> Unit,
     onOpenStats: () -> Unit,
-    onOpenCategories: () -> Unit = {},
+    onOpenExplore: () -> Unit = {},
+    onOpenLibraryFilter: (filterKey: String, filterValue: String) -> Unit = { _, _ -> },
     onOpenRoleplay: () -> Unit = {},
 ) {
     val palette = espresso
@@ -102,6 +108,7 @@ fun HomeScreen(
 
     val resume = resumeTarget(bundle, progress)
     val newLessons = bundle.episodes.take(8)
+    val storyCount = bundle.episodes.count { it.id.startsWith("story-") }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().statusBarsPadding(),
@@ -110,6 +117,10 @@ fun HomeScreen(
     ) {
         item {
             Header(onOpenSettings = onOpenSettings, onOpenTranslate = onOpenTranslate)
+        }
+
+        item {
+            TalkHero(onClick = onOpenRoleplay)
         }
 
         item {
@@ -128,29 +139,47 @@ fun HomeScreen(
         }
 
         item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 18.dp)
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(Brush.linearGradient(listOf(palette.lilac.copy(alpha = 0.22f), palette.surface)))
-                    .border(1.dp, palette.lilac.copy(alpha = 0.3f), RoundedCornerShape(22.dp))
-                    .clickable(onClick = onOpenCategories)
-                    .padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    modifier = Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(palette.lilac.copy(alpha = 0.18f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Rounded.Dashboard, contentDescription = null, tint = palette.lilac, modifier = Modifier.size(22.dp))
+            Column(Modifier.padding(horizontal = 18.dp)) {
+                SectionTitle(title = "دسته‌بندی‌های محبوب", trailing = "کاوش", onTrailingClick = onOpenExplore)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "مکالمه، واژگان، پادکست، داستان و بیشتر",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = palette.textTertiary,
+                )
+                Spacer(Modifier.height(12.dp))
+                val cats = listOf(
+                    CategoryItem(
+                        "talk", "تمرین مکالمه", "نقش‌آفرینی با تشخیص گفتار",
+                        Icons.Rounded.Forum, palette.mint, onOpenRoleplay,
+                    ),
+                    CategoryItem(
+                        "vocab", "واژگان", "${Fa.num(bundle.episodes.count { it.category == "vocabulary" })} درس در بافت",
+                        Icons.Rounded.MenuBook, palette.lilac,
+                    ) { onOpenLibraryFilter("category", "vocabulary") },
+                    CategoryItem(
+                        "podcast", "پادکست", "${Fa.num(bundle.podcasts.size)} منبع معتبر",
+                        Icons.Rounded.Podcasts, palette.sky, onOpenPodcasts,
+                    ),
+                    CategoryItem(
+                        "stories", "داستان", "${Fa.num(storyCount)} داستان سطح‌بندی‌شده",
+                        Icons.Rounded.AutoStories, palette.mint,
+                    ) { onOpenLibraryFilter("collection", "stories") },
+                    CategoryItem(
+                        "music", "آهنگ", "متن همگام با ترجمه",
+                        Icons.Rounded.MusicNote, palette.coral, onOpenSongs,
+                    ),
+                    CategoryItem(
+                        "all", "همه دسته‌ها", "مرور منظم کاوش",
+                        Icons.Rounded.GridView, palette.accent, onOpenExplore,
+                    ),
+                )
+                cats.chunked(2).forEachIndexed { rowIndex, pair ->
+                    if (rowIndex > 0) Spacer(Modifier.height(10.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        pair.forEach { cat -> PopularCategoryTile(cat, Modifier.weight(1f)) }
+                    }
                 }
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("دسته‌بندی‌ها", style = MaterialTheme.typography.titleMedium, color = palette.textPrimary)
-                    Text("پادکست، واژگان، گرامر، مکالمه… بر اساس سطح و لهجه", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
-                }
-                Icon(Icons.Rounded.ChevronLeft, contentDescription = null, tint = palette.textTertiary, modifier = Modifier.size(18.dp))
             }
         }
 
@@ -258,6 +287,69 @@ fun HomeScreen(
                         PodcastChip(name = podcast.name, host = podcast.host, onClick = onOpenPodcasts)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TalkHero(onClick: () -> Unit) {
+    val palette = espresso
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 18.dp)
+            .height(210.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .tourAnchor(ir.esmail.espresso.tour.A.HOME_TALK)
+            .clickable(onClick = onClick),
+    ) {
+        Image(
+            painter = painterResource(R.drawable.hero_talk),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        0.42f to Color(0x660C0A10),
+                        1f to Color(0xF20C0A10),
+                    ),
+                ),
+        )
+        Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
+            Text(
+                text = "AI Speaking · آفلاین",
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.mint,
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = "شروع مکالمه",
+                style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                color = Color(0xFFF8F2EC),
+            )
+            Spacer(Modifier.height(3.dp))
+            Text(
+                text = "با نقش‌آفرینی و نمرهٔ تلفظ، همین حالا انگلیسی حرف بزن",
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xCCF8F2EC),
+            )
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(palette.accent)
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Icons.Rounded.Mic, contentDescription = null, tint = palette.accentInk, modifier = Modifier.size(15.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("شروع مکالمه", style = MaterialTheme.typography.labelLarge, color = palette.accentInk)
             }
         }
     }
