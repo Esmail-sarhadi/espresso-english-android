@@ -1,0 +1,132 @@
+{
+  "id": "c2-climate",
+  "title": "Climate Justice in an Unequal World",
+  "titleFa": "عدالت اقلیمی در دنیایی نابرابر",
+  "subtitle": "درس تسلط · محیط زیست",
+  "cefr": "C2",
+  "accent": "us",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مقاله‌ای سطح C2 دربارهٔ نابرابری در بحران اقلیمی و مفهوم «عدالت اقلیمی». واژگان دانشگاهی محیط زیست.",
+  "tags": [
+    "تسلط",
+    "محیط زیست",
+    "جامعه"
+  ],
+  "topics": [
+    "environment",
+    "society"
+  ],
+  "paragraphs": [
+    {
+      "en": "The climate crisis is often described as a problem for humanity as a whole, and in a narrow physical sense that is true: the atmosphere does not recognize passports. Yet the burden of a warming planet is distributed with striking precision along an older fault line, that of wealth. Those who contributed least to the accumulation of greenhouse gases frequently face the severest consequences.",
+      "fa": "بحران اقلیمی اغلب مشکلی برای کل بشریت توصیف می‌شود، و به معنای فیزیکی محدود همین هم درست است: جوّ به پاسپورت توجهی ندارد. اما بار سیارهٔ گرم‌شونده با دقتی چشمگیر در امتداد خط شکست قدیمی‌تری توزیع می‌شود؛ خط ثروت. کسانی که کمترین سهم را در انباشت گازهای گلخانه‌ای داشته‌اند، اغلب شدیدترین پیامدها را می‌بینند."
+    },
+    {
+      "en": "A farmer in the Sahel watches the rains arrive later each year, while a coastal engineer in Miami designs higher sea walls. Both are adapting, but only one of them possesses the capital, infrastructure and political voice to make adaptation meaningful. Resilience, it turns out, is not merely a technical capacity; it is a commodity, and like most commodities it is unevenly priced.",
+      "fa": "کشاورزی در ساحل در حالی باران‌ها را هر سال دیرتر می‌بیند که یک مهندس ساحلی در میامی دیوارهای دریایی بلندتری طراحی می‌کند. هر دو در حال سازگاری‌اند، اما فقط یکی سرمایه، زیرساخت و صدای سیاسی برای معنادار کردن سازگاری را دارد. تاب‌آوری، چنان‌که معلوم می‌شود، صرفاً یک ظرفیت فنی نیست؛ یک کالاست و مثل بیشتر کالاها قیمتش نابرابر است."
+    },
+    {
+      "en": "This asymmetry gives rise to the concept of climate justice, which insists that mitigation and adaptation be evaluated not only by their efficiency but by their fairness. Should a country that industrialized early be entitled to the same carbon budget as one still struggling to electrify its villages? The question is ethical before it is economic, and attempts to answer it with aggregate numbers alone tend to dissolve the very distinction that makes it urgent.",
+      "fa": "این عدم تقارن مفهوم عدالت اقلیمی را می‌آفریند که اصرار دارد کاهش و سازگاری نه فقط با کارایی، بلکه با انصاف سنجیده شوند. آیا کشوری که زود صنعتی شده، به همان بودجهٔ کربنی کشوری مستحق است که هنوز برای برق‌دار کردن روستاهایش می‌جنگد؟ پرسش پیش از آنکه اقتصادی باشد اخلاقی است، و تلاش برای پاسخ دادن فقط با اعداد کلی، معمولاً همان تمایزی را منحل می‌کند که پرسش را فوری می‌کند."
+    },
+    {
+      "en": "Critics worry that framing climate policy through justice will paralyze action, embroiling negotiators in endless disputes over historical blame. There is some truth in this: justice is administratively untidy. But the alternative, treating the crisis as a purely technical optimization problem, has already failed to produce adequate commitments in three decades of summits. Perhaps the problem is not that we talk about fairness too much, but that we have not yet taken it seriously enough.",
+      "fa": " منتقدان نگران‌اند که قاب‌بندی سیاست اقلیمی از دریچهٔ عدالت، اقدام را فلج کند و مذاکره‌کنندگان را در اختلاف‌های بی‌پایان دربارهٔ تقصیر تاریخی درگیر سازد. چیزی از حقیقت در این هست: عدالت از نظر اداری نامرتب است. اما راه جایگزین، یعنی بحران را صرفاً مسئلهٔ بهینه‌سازی فنی دیدن، در سه دههٔ نشست، نتوانسته تعهدات کافی بسازد. شاید مسئله این نیست که زیادی از انصاف حرف می‌زنیم، بلکه این است که هنوز به‌قدر کافی جدی‌اش نگرفته‌ایم."
+    },
+    {
+      "en": "A workable path forward would pair ambition with redistribution: technology transfer, loss-and-damage financing and a genuine voice for the most vulnerable at the table. None of this is charity. In an interconnected climate, the stability of the least resilient region is a precondition for the prosperity of the most.",
+      "fa": "مسیر عملیِ پیشِ رو جاه‌طلبی را با بازتوزیع جفت می‌کند: انتقال فناوری، تأمین مالی خسارت و آسیب، و صدایی واقعی برای آسیب‌پذیرترین‌ها پشت میز. هیچ‌کدام از این‌ها خیریه نیست. در اقلیمی به‌هم‌پیوسته، ثبات کم‌تاب‌آورترین منطقه، پیش‌شرط شکوفایی تاب‌آورترین است."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "fault line",
+      "fa": "خط شکست",
+      "pos": "noun",
+      "en": "A division between groups with different interests.",
+      "example": "The burden follows an older fault line.",
+      "ipa": "/ˈfɔːlt laɪn/"
+    },
+    {
+      "term": "resilience",
+      "fa": "تاب‌آوری",
+      "pos": "noun",
+      "en": "The ability to recover from difficulty.",
+      "example": "Resilience is unevenly priced.",
+      "ipa": "/rɪˈzɪliəns/"
+    },
+    {
+      "term": "asymmetry",
+      "fa": "عدم تقارن",
+      "pos": "noun",
+      "en": "Lack of balance between two sides.",
+      "example": "This asymmetry gives rise to the concept.",
+      "ipa": "/eɪˈsɪmətri/"
+    },
+    {
+      "term": "mitigation",
+      "fa": "کاهش",
+      "pos": "noun",
+      "en": "Action to make a problem less severe.",
+      "example": "Mitigation must be evaluated by fairness.",
+      "ipa": "/ˌmɪtɪˈɡeɪʃn/"
+    },
+    {
+      "term": "aggregate",
+      "fa": "کل",
+      "pos": "adjective",
+      "en": "Combined into a total.",
+      "example": "Aggregate numbers dissolve the distinction.",
+      "ipa": "/ˈæɡrɪɡət/"
+    },
+    {
+      "term": "embroil",
+      "fa": "درگیر کردن",
+      "pos": "verb",
+      "en": "To involve deeply in a conflict.",
+      "example": "It would embroil negotiators in disputes.",
+      "ipa": "/ɪmˈbrɔɪl/"
+    },
+    {
+      "term": "untidy",
+      "fa": "نامرتب",
+      "pos": "adjective",
+      "en": "Not neat or organized.",
+      "example": "Justice is administratively untidy.",
+      "ipa": "/ʌnˈtaɪdi/"
+    },
+    {
+      "term": "precondition",
+      "fa": "پیش‌شرط",
+      "pos": "noun",
+      "en": "Something required before another thing.",
+      "example": "Stability is a precondition for prosperity.",
+      "ipa": "/ˌpriːkənˈdɪʃn/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "give rise to",
+      "fa": "پدید آوردن",
+      "note": "سبب شدن."
+    },
+    {
+      "en": "in a narrow sense",
+      "fa": "به معنای محدود",
+      "note": "فقط از یک دیدگاه خاص."
+    },
+    {
+      "en": "loss and damage",
+      "fa": "خسارت و آسیب",
+      "note": "اصطلاح مذاکرات اقلیمی."
+    },
+    {
+      "en": "a voice at the table",
+      "fa": "صدایی پشت میز",
+      "note": "حق مشارکت در تصمیم‌گیری."
+    }
+  ]
+}

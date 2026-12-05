@@ -1,0 +1,132 @@
+{
+  "id": "c2-ethics",
+  "title": "The Ethics of Thinking Machines",
+  "titleFa": "اخلاق ماشین‌های متفکر",
+  "subtitle": "درس تسلط · فلسفه و فناوری",
+  "cefr": "C2",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مقاله‌ای سطح C2 دربارهٔ مسئولیت، شفافیت و محدودیت‌های سیستم‌های هوشمند. واژگان دانشگاهی و استدلال پیچیده.",
+  "tags": [
+    "تسلط",
+    "فناوری",
+    "فلسفه"
+  ],
+  "topics": [
+    "technology",
+    "ethics"
+  ],
+  "paragraphs": [
+    {
+      "en": "The question is no longer whether machines can think, but whether we are prepared to live with the consequences of pretending that they cannot. Every system that sorts, ranks and recommends is making judgments on our behalf, and judgments, however automated, carry moral weight.",
+      "fa": "پرسش دیگر این نیست که آیا ماشین‌ها می‌توانند فکر کنند، بلکه این است که آیا آماده‌ایم با پیامدهای این ادعا که نمی‌توانند زندگی کنیم. هر سیستمی که دسته‌بندی، رتبه‌بندی و پیشنهاد می‌دهد از سوی ما قضاوت می‌کند، و قضاوت‌ها، هرقدر هم خودکار، وزنی اخلاقی دارند."
+    },
+    {
+      "en": "Consider the deceptively simple case of a loan algorithm. Its proponents praise its impartiality: it cannot be swayed by a charming smile or a prejudiced frown. Yet impartiality is not the same as innocence. A model trained on a decade of biased approvals will reproduce that bias with impeccable confidence, cloaking historical injustice in the respectable language of mathematics.",
+      "fa": "به مورد به‌ظاهر سادهٔ الگوریتم وام توجه کنید. حامیانش بی‌طرفی‌اش را ستایش می‌کنند: با لبخند فریبنده یا ابروی بدگمانی تکان نمی‌خورد. اما بی‌طرفی همان بی‌گناهی نیست. مدلی که با دهه‌ها تصویب سوگیرانه آموزش دیده، آن سوگیری را با اطمینانی بی‌نقص بازتولید می‌کند و بی‌عدالتی تاریخی را در زبان محترمانهٔ ریاضیات می‌پوشاند."
+    },
+    {
+      "en": "This is what philosophers call the problem of delegated responsibility. When a decision goes wrong, the chain of accountability stretches until it snaps: the programmer cites the training data, the curator cites the client, the client cites the market. Somewhere along that chain, a human being is harmed, and no one feels the weight of it.",
+      "fa": "این همان چیزی است که فیلسوفان مسئلهٔ مسئولیت تفویض‌شده می‌نامند. وقتی تصمیمی اشتباه از آب درمی‌آید، زنجیرهٔ پاسخگویی آن‌قدر کش می‌آید تا پاره شود: برنامه‌نویس به داده‌های آموزشی استناد می‌کند، نگهدارندهٔ داده به کارفرما، کارفرما به بازار. جایی در این زنجیره، یک انسان آسیب می‌بیند و هیچ‌کس وزنش را حس نمی‌کند."
+    },
+    {
+      "en": "Transparency, so often proposed as the remedy, is itself a more slippery idea than it appears. A model with billions of parameters cannot be explained the way a recipe can; the most honest account of its reasoning may be statistical rather than narrative. We are therefore compelled to decide how much opacity we will tolerate in exchange for capability, a bargain that each society must negotiate for itself.",
+      "fa": "شفافیت، که اغلب به‌عنوان چاره پیشنهاد می‌شود، خودش اندیشه‌ای لغزنده‌تر از آن است که به نظر می‌رسد. مدلی با میلیاردها پارامتر را نمی‌توان مثل دستور پخت توضیح داد؛ صادقانهٔ روایت از استدلالش ممکن است آماری باشد، نه داستانی. پس ناگزیریم تصمیم بگیریم در ازای توانایی چقدر ابهام را تحمل می‌کنیم؛ معامله‌ای که هر جامعه باید خودش برای خویش مذاکره کند."
+    },
+    {
+      "en": "Perhaps the mature response is neither panic nor worship, but a form of vigilant humility. We should treat these systems as powerful institutions rather than oracles: auditable, contestable and bounded by rules that reflect our values. The machine does not need a conscience. Its creators need the courage to supply one.",
+      "fa": "شاید پاسخ پخته نه وحشت باشد و نه پرستش، بلکه نوعی فروتنی هوشیار. باید با این سیستم‌ها مثل نهادهای قدرتمند رفتار کنیم، نه مثل پیشگویان: قابل رسیدگی، قابل اعتراض و محدود به قوانینی که ارزش‌های ما را بازتاب می‌دهند. ماشین به وجدان نیاز ندارد. آفرینندگانش به شجاعتِ ساختن وجدان نیاز دارند."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "impartiality",
+      "fa": "بی‌طرفی",
+      "pos": "noun",
+      "en": "The quality of not favouring one side.",
+      "example": "The algorithm was praised for its impartiality.",
+      "ipa": "/ɪmˌpɑːʃiˈæləti/"
+    },
+    {
+      "term": "cloak",
+      "fa": "پوشاندن",
+      "pos": "verb",
+      "en": "To hide something under a appearance.",
+      "example": "It cloaks injustice in the language of mathematics.",
+      "ipa": "/kləʊk/"
+    },
+    {
+      "term": "impeccable",
+      "fa": "بی‌نقص",
+      "pos": "adjective",
+      "en": "Perfect; without faults.",
+      "example": "It reproduces bias with impeccable confidence.",
+      "ipa": "/ɪmˈpekəbl/"
+    },
+    {
+      "term": "accountability",
+      "fa": "پاسخگویی",
+      "pos": "noun",
+      "en": "Being responsible for decisions and their effects.",
+      "example": "The chain of accountability snapped.",
+      "ipa": "/əˌkaʊntəˈbɪləti/"
+    },
+    {
+      "term": "opacity",
+      "fa": "ابهام",
+      "pos": "noun",
+      "en": "The state of being hard to understand.",
+      "example": "How much opacity will we tolerate?",
+      "ipa": "/əʊˈpæsəti/"
+    },
+    {
+      "term": "oracle",
+      "fa": "پیشگو",
+      "pos": "noun",
+      "en": "A source of wisdom believed to be infallible.",
+      "example": "We should not treat these systems as oracles.",
+      "ipa": "/ˈɒrəkl/"
+    },
+    {
+      "term": "contestable",
+      "fa": "قابل اعتراض",
+      "pos": "adjective",
+      "en": "Able to be challenged or disputed.",
+      "example": "Decisions must be contestable.",
+      "ipa": "/kənˈtestəbl/"
+    },
+    {
+      "term": "vigilant",
+      "fa": "هوشیار",
+      "pos": "adjective",
+      "en": "Carefully watching for problems.",
+      "example": "We need vigilant humility, not panic.",
+      "ipa": "/ˈvɪdʒɪlənt/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "on our behalf",
+      "fa": "از سوی ما",
+      "note": "به‌جای ما و برای ما."
+    },
+    {
+      "en": "carry moral weight",
+      "fa": "وزن اخلاقی داشتن",
+      "note": "پیامد اخلاقی جدی."
+    },
+    {
+      "en": "the chain of accountability",
+      "fa": "زنجیرهٔ پاسخگویی",
+      "note": "مسیر مسئولیت از تصمیم تا نتیجه."
+    },
+    {
+      "en": "in exchange for",
+      "fa": "در ازای",
+      "note": "معامله و مبادله."
+    }
+  ]
+}

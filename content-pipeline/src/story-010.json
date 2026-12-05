@@ -1,0 +1,115 @@
+{
+  "id": "story-010",
+  "title": "The Little Bakery",
+  "titleFa": "نانوایی کوچک",
+  "subtitle": "داستان کوتاه · شهر",
+  "cefr": "A2-B1",
+  "accent": "us",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "پسرکی در نانوایی محله شاگرد می‌شود و راز نان خوب را یاد می‌گیرد. داستان ساده و گرم سطح A2.",
+  "tags": [
+    "داستان کوتاه",
+    "غذا",
+    "محله"
+  ],
+  "topics": [
+    "story",
+    "food"
+  ],
+  "paragraphs": [
+    {
+      "en": "Every morning before school, Leo walked past the little bakery on Green Street. The smell of warm bread followed him for two blocks. One day, the baker, Ivan, waved him inside. \"You watch my window every day,\" he said. \"Would you like to learn?\"",
+      "fa": "هر روز صبح قبل از مدرسه، لئو از کنار نانوایی کوچک خیابان گرین رد می‌شد. بوی نان گرم تا دو بلوک دنبالش می‌آمد. یک روز، نانوا آقای ایوان با دست او را به داخل خواند. «هر روز به ویترینم نگاه می‌کنی،» گفت. «دوست داری یاد بگیری؟»"
+    },
+    {
+      "en": "Leo started working after school. At first he only swept the floor and washed the trays. But slowly, Ivan showed him how to mix the dough, how to wait for it to rise, and how to know the exact moment to take the bread out of the oven.",
+      "fa": "لئو بعد از مدرسه شروع به کار کرد. اول فقط زمین را جارو می‌زد و سینی‌ها را می‌شست. اما کم‌کم آقای ایوان نشانش داد چطور خمیر را مخلوط کند، چطور صبر کند تا ور بیاید و چطور لحظهٔ دقیق بیرون آوردن نان از فر را بفهمد."
+    },
+    {
+      "en": "\"The secret,\" the old baker said one day, \"is not the recipe. It is the waiting. Bread teaches you patience, and patience makes everything taste better.\" Leo did not understand at first. But weeks later, when his first loaf came out golden and perfect, he understood completely.",
+      "fa": "«راز،» نانوای پیر یک روز گفت، «دستور پخت نیست. صبر کردن است. نان به تو صبوری یاد می‌دهد، و صبوری همه‌چیز را خوشمزه‌تر می‌کند.» لئو اول نفهمید. اما هفته‌ها بعد، وقتی اولین نانش طلایی و بی‌نقص از فر بیرون آمد، کاملاً فهمید."
+    },
+    {
+      "en": "Years later, when Ivan retired, Leo took over the little bakery. And every morning, a new boy stops at the window on his way to school. Leo always waves him inside.",
+      "fa": "سال‌ها بعد، وقتی آقای ایوان بازنشسته شد، لئو نانوایی کوچک را تحویل گرفت. و هر صبح، پسرک تازه‌ای در راه مدرسه پشت ویترین می‌ایستد. لئو همیشه او را به داخل دعوت می‌کند."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "bakery",
+      "fa": "نانوایی",
+      "pos": "noun",
+      "en": "A shop where bread and cakes are made and sold.",
+      "example": "The bakery opens at six.",
+      "ipa": "/ˈbeɪ.kər.i/"
+    },
+    {
+      "term": "dough",
+      "fa": "خمیر",
+      "pos": "noun",
+      "en": "A mix of flour and water before baking.",
+      "example": "The dough is rising.",
+      "ipa": "/dəʊ/"
+    },
+    {
+      "term": "rise",
+      "fa": "ور آمدن",
+      "pos": "verb",
+      "en": "To become bigger; dough grows before baking.",
+      "example": "Let the dough rise for an hour.",
+      "ipa": "/raɪz/"
+    },
+    {
+      "term": "tray",
+      "fa": "سینی",
+      "pos": "noun",
+      "en": "A flat metal plate used in an oven.",
+      "example": "Put the tray in the oven.",
+      "ipa": "/treɪ/"
+    },
+    {
+      "term": "patience",
+      "fa": "صبوری",
+      "pos": "noun",
+      "en": "The ability to wait calmly.",
+      "example": "Baking needs patience.",
+      "ipa": "/ˈpeɪ.ʃəns/"
+    },
+    {
+      "term": "loaf",
+      "fa": "قرص نان",
+      "pos": "noun",
+      "en": "Bread baked in one piece.",
+      "example": "A fresh loaf of bread.",
+      "ipa": "/ləʊf/"
+    },
+    {
+      "term": "retire",
+      "fa": "بازنشسته شدن",
+      "pos": "verb",
+      "en": "To stop working because of age.",
+      "example": "He retired at sixty.",
+      "ipa": "/rɪˈtaɪər/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "wave someone inside",
+      "fa": "کسی را به داخل دعوت کردن",
+      "note": "با حرکت دست کسی را صدا زدن."
+    },
+    {
+      "en": "take over",
+      "fa": "تحویل گرفتن",
+      "note": "مسئولیت چیزی را گرفتن."
+    },
+    {
+      "en": "on his way to school",
+      "fa": "در راه مدرسه",
+      "note": "هنگام رفتن به مدرسه."
+    }
+  ]
+}

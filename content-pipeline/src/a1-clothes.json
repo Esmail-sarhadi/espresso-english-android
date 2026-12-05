@@ -1,0 +1,107 @@
+{
+  "id": "a1-clothes",
+  "title": "Clothes and Colours",
+  "titleFa": "لباس و رنگ‌ها",
+  "subtitle": "درس مقدماتی · خرید",
+  "cefr": "A1-A2",
+  "accent": "us",
+  "category": "vocabulary",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "رنگ‌ها و لباس‌ها با جمله‌های سادهٔ خرید. درس سطح A1.",
+  "tags": [
+    "مقدماتی",
+    "لباس",
+    "رنگ"
+  ],
+  "topics": [
+    "shopping",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "This shirt is blue. That shirt is white. I like the blue shirt. Blue is my favourite colour.",
+      "fa": "این پیراهن آبی است. آن پیراهن سفید است. من پیراهن آبی را دوست دارم. آبی رنگ مورد علاقهٔ من است."
+    },
+    {
+      "en": "I need a new jacket. How much is this jacket? It is forty dollars. That is a good price.",
+      "fa": "من به یک کاپشن تازه نیاز دارم. این کاپشن چند پول است؟ چهل دلار است. قیمت خوبی است."
+    },
+    {
+      "en": "Can I try it on? Yes, the fitting room is over there. Thank you.",
+      "fa": "می‌توانم امتحانش کنم؟ بله، اتاق پرو آن‌طرف است. ممنون."
+    },
+    {
+      "en": "It is too big. Do you have a small one? Yes, here is a small. Perfect! I will take it.",
+      "fa": "خیلی بزرگ است. سایز کوچک دارید؟ بله، این کوچک است. عالی! همین را می‌برم."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "shirt",
+      "fa": "پیراهن",
+      "pos": "noun",
+      "en": "Clothes you wear on the top of your body.",
+      "example": "This shirt is blue.",
+      "ipa": "/ʃɜːt/"
+    },
+    {
+      "term": "jacket",
+      "fa": "کاپشن",
+      "pos": "noun",
+      "en": "A short coat.",
+      "example": "I need a new jacket.",
+      "ipa": "/ˈdʒæk.ɪt/"
+    },
+    {
+      "term": "colour",
+      "fa": "رنگ",
+      "pos": "noun",
+      "en": "Red, blue, green and so on.",
+      "example": "Blue is my favourite colour.",
+      "ipa": "/ˈkʌl.ər/"
+    },
+    {
+      "term": "price",
+      "fa": "قیمت",
+      "pos": "noun",
+      "en": "How much something costs.",
+      "example": "That is a good price.",
+      "ipa": "/praɪs/"
+    },
+    {
+      "term": "try on",
+      "fa": "پرو کردن",
+      "pos": "phrasal verb",
+      "en": "To put on clothes to see if they fit.",
+      "example": "Can I try it on?",
+      "ipa": "/traɪ ɒn/"
+    },
+    {
+      "term": "size",
+      "fa": "سایز",
+      "pos": "noun",
+      "en": "How big or small clothes are.",
+      "example": "Do you have a small size?",
+      "ipa": "/saɪz/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "How much is ...?",
+      "fa": "... چند پول است؟",
+      "note": "پرسیدن قیمت."
+    },
+    {
+      "en": "Can I try it on?",
+      "fa": "می‌توانم امتحانش کنم؟",
+      "note": "درخواست پرو کردن لباس."
+    },
+    {
+      "en": "I will take it",
+      "fa": "همین را می‌برم",
+      "note": "قبول کردن خرید."
+    }
+  ]
+}

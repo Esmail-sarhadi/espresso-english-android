@@ -241,6 +241,10 @@ class UserRepository(
         dao.putSetting(SettingEntity(AppSettings.KEY_REMINDER, value))
     }
 
+    suspend fun setConversationsDone(count: Int) {
+        dao.putSetting(SettingEntity(AppSettings.KEY_CONVERSATIONS_DONE, count.coerceIn(0, 100_000).toString()))
+    }
+
     // ---- phrases --------------------------------------------------------------------------
 
     /** @return true when the phrase is now saved. */

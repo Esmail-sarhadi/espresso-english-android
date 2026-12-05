@@ -1,0 +1,106 @@
+{
+  "id": "a1-weather",
+  "title": "The Weather",
+  "titleFa": "هوا",
+  "subtitle": "درس مقدماتی · آب‌وهوا",
+  "cefr": "A1-A2",
+  "accent": "gb",
+  "category": "vocabulary",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "هوای sunny، rainy، cold و hot با جمله‌های ساده. درس سطح A1.",
+  "tags": [
+    "مقدماتی",
+    "هوا"
+  ],
+  "topics": [
+    "weather",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "What is the weather like today? It is sunny. The sky is blue. It is a beautiful day.",
+      "fa": "امروز هوا چطور است؟ آفتابی است. آسمان آبی است. روز زیبایی است."
+    },
+    {
+      "en": "In winter it is cold. It rains a lot. In summer it is hot. The sun is big and bright.",
+      "fa": "در زمستان سرد است. زیاد باران می‌بارد. در تابستان گرم است. خورشید بزرگ و درخشان است."
+    },
+    {
+      "en": "Take an umbrella today. It is cloudy. I think it will rain. Okay, thank you!",
+      "fa": "امروز چتر بردار. ابری است. فکر می‌کنم باران بیاید. باشه، ممنون!"
+    },
+    {
+      "en": "I love snow. Snow is white and soft. Children play in the snow. They make snowmen.",
+      "fa": "من عاشق برفم. برف سفید و نرم است. بچه‌ها در برف بازی می‌کنند. آن‌ها آدم‌برفی می‌سازند."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "sunny",
+      "fa": "آفتابی",
+      "pos": "adjective",
+      "en": "With a lot of sun.",
+      "example": "It is sunny today.",
+      "ipa": "/ˈsʌn.i/"
+    },
+    {
+      "term": "rain",
+      "fa": "باران",
+      "pos": "noun",
+      "en": "Water that falls from clouds.",
+      "example": "I like the rain.",
+      "ipa": "/reɪn/"
+    },
+    {
+      "term": "cold",
+      "fa": "سرد",
+      "pos": "adjective",
+      "en": "Not hot; a low temperature.",
+      "example": "Winter is cold.",
+      "ipa": "/kəʊld/"
+    },
+    {
+      "term": "hot",
+      "fa": "گرم",
+      "pos": "adjective",
+      "en": "A high temperature.",
+      "example": "Summer is hot.",
+      "ipa": "/hɒt/"
+    },
+    {
+      "term": "cloudy",
+      "fa": "ابری",
+      "pos": "adjective",
+      "en": "With many clouds.",
+      "example": "The sky is cloudy.",
+      "ipa": "/ˈklaʊ.di/"
+    },
+    {
+      "term": "snow",
+      "fa": "برف",
+      "pos": "noun",
+      "en": "White frozen water that falls in winter.",
+      "example": "The snow is white.",
+      "ipa": "/snəʊ/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "What is the weather like?",
+      "fa": "هوا چطور است؟",
+      "note": "پرسیدن دربارهٔ هوا."
+    },
+    {
+      "en": "Take an umbrella",
+      "fa": "چتر بردار",
+      "note": "توصیه در روز بارانی."
+    },
+    {
+      "en": "It will rain",
+      "fa": "باران خواهد آمد",
+      "note": "پیش‌بینی ساده با will."
+    }
+  ]
+}

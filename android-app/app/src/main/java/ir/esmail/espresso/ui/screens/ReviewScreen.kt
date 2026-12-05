@@ -44,8 +44,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ir.esmail.espresso.data.Rating
 import ir.esmail.espresso.data.SavedWordEntity
+import ir.esmail.espresso.R
 import ir.esmail.espresso.ui.AppViewModel
 import ir.esmail.espresso.ui.Fa
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.ui.components.EmptyState
 import ir.esmail.espresso.ui.components.SoftIconButton
 import ir.esmail.espresso.ui.components.ThinProgress
@@ -139,6 +141,16 @@ fun ReviewScreen(
             }
 
             current == null -> {
+                if (cards.isEmpty()) {
+                    SectionArtBanner(
+                        art = R.drawable.art_review,
+                artLight = R.drawable.art_review_light,
+                        title = "مرور فاصله‌دار، حافظهٔ بلندمدت",
+                        subtitle = "واژه‌های تازه را از متن درس‌ها ذخیره کن تا این‌جا مرور شوند",
+                        height = 130,
+                        modifier = Modifier.padding(top = 12.dp),
+                    )
+                }
                 EmptyState(
                     icon = if (cards.isEmpty()) Icons.Rounded.Style else Icons.Rounded.CheckCircle,
                     title = if (cards.isEmpty()) "چیزی برای مرور نیست" else "مرور امروز تمام شد",

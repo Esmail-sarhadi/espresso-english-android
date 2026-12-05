@@ -1,0 +1,115 @@
+{
+  "id": "story-018",
+  "title": "The Bookshop at Midnight",
+  "titleFa": "کتاب‌فروشی نیمه‌شب",
+  "subtitle": "داستان کوتاه · خیال",
+  "cefr": "C1",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مردی بی‌خواب، کتاب‌فروشی‌ای پیدا می‌کند که فقط نیمه‌شب باز است و کتاب‌ها آنجا خواننده‌هایشان را انتخاب می‌کنند. داستان وهم‌آلود سطح C1.",
+  "tags": [
+    "داستان کوتاه",
+    "خیال",
+    "کتاب"
+  ],
+  "topics": [
+    "story",
+    "culture"
+  ],
+  "paragraphs": [
+    {
+      "en": "It was on the third sleepless night that Elias noticed the light. A narrow amber glow leaked from a doorway on Mercer Lane, a street he had walked a hundred times and never seen open after dark. The sign above the door said nothing. The door, however, stood ajar, and the smell of old paper drifted out like a memory he had almost lost.",
+      "fa": "شب سوم بی‌خوابی بود که الیاس نور را دید. درخشش باریک کهربایی‌ای از دری در مرسر لین بیرون می‌زد؛ خیابانی که صد بار قدم زده بود و هرگز بعد از تاریکی باز ندیده بودش. تابلوی بالای در چیزی نمی‌گفت. اما در نیمه‌باز بود و بوی کاغذ کهنه مثل خاطره‌ای که تقریباً گم کرده بود به بیرون می‌خزید."
+    },
+    {
+      "en": "Inside, the shop stretched far deeper than the street allowed. Shelves climbed beyond the reach of light, and a single armchair waited in the centre of the room, as if it had been expecting him. \"We are open only when a reader is lost,\" said a voice. The keeper stood behind a counter of dark wood, polishing a pair of glasses that he was not wearing.",
+      "fa": "داخل، مغازه بسیار عمیق‌تر از آنچه خیابان اجازه می‌داد کشیده شده بود. قفسه‌ها از دسترس نور بالاتر رفته بودند و یک صندلی راحتی تنها در مرکز اتاق منتظر بود، انگار که منتظر او. «ما فقط وقتی بازیم که خواننده‌ای گم شده باشد،» صدایی گفت. کتابدار پشت پیشخوانی از چوب تیره ایستاده بود و عینکی را برق می‌انداخت که به چشم نداشت."
+    },
+    {
+      "en": "\"You do not choose the book,\" the keeper said. \"The book chooses you. Walk until something calls your name.\" Elias thought it was theatre, a charming trick for tourists. But as he walked the aisles, a volume on a high shelf seemed to lean toward him: a small grey book with no title on its spine. When he opened it, he found his own name on the first page, written in a hand he did not recognise.",
+      "fa": "«تو کتاب را انتخاب نمی‌کنی،» کتابدار گفت. «کتاب تو را انتخاب می‌کند. قدم بزن تا چیزی نامت را صدا کند.» الیاس فکر کرد نمایش است؛ حقه‌ای دوست‌داشتنی برای توریست‌ها. اما وقتی در راهروها قدم می‌زد، کتابی در قفسهٔ بالا انگار به سمتش خم شد: کتاب خاکستری کوچکی بی‌عنوان روی عطف. وقتی بازش کرد، اسم خودش را در صفحهٔ اول دید؛ با خطی که نمی‌شناخت."
+    },
+    {
+      "en": "He read until dawn without moving, and the book told him the story of a man who could not sleep, who wandered into a shop on Mercer Lane, and who learned, page by page, that he had forgotten how to want things for himself. When the first light touched the window, the shop was gone. Elias stood on the empty street with the grey book under his arm. That night, for the first time in years, he slept. The book, of course, was still there in the morning. It had been waiting for the moment he would begin again.",
+      "fa": "تا سپیده‌دم بی‌آنکه تکان بخورد خواند، و کتاب داستان مردی را گفت که نمی‌توانست بخوابد، که به مغازه‌ای در مرسر لین پرسه‌زنان قدم گذاشت و صفحه‌به‌صفحه فهمید که یادش رفته چطور برای خودش چیزی بخواهد. وقتی اولین نور به پنجره رسید، مغازه ناپدید شده بود. الیاس در خیابان خالی ایستاده بود و کتاب خاکستری زیر بغلش بود. آن شب، برای اولین بار در سال‌ها، خوابید. کتاب، البته، صبح هنوز آنجا بود. منتظر لحظه‌ای بود که او دوباره شروع کند."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "ajar",
+      "fa": "نیمه‌باز",
+      "pos": "adjective",
+      "en": "Slightly open.",
+      "example": "The door stood ajar.",
+      "ipa": "/əˈdʒɑːr/"
+    },
+    {
+      "term": "drift",
+      "fa": "خزیدن",
+      "pos": "verb",
+      "en": "To move slowly in the air or water.",
+      "example": "Smoke drifted from the door.",
+      "ipa": "/drɪft/"
+    },
+    {
+      "term": "aisle",
+      "fa": "راهروی قفسه‌ها",
+      "pos": "noun",
+      "en": "A passage between shelves.",
+      "example": "She walked down the aisle.",
+      "ipa": "/aɪl/"
+    },
+    {
+      "term": "spine",
+      "fa": "عطف کتاب",
+      "pos": "noun",
+      "en": "The edge of a book where the title is printed.",
+      "example": "There is no title on the spine.",
+      "ipa": "/spaɪn/"
+    },
+    {
+      "term": "lean toward",
+      "fa": "به سمت چیزی خم شدن",
+      "pos": "verb phrase",
+      "en": "To bend in the direction of something.",
+      "example": "The book seemed to lean toward him.",
+      "ipa": "/liːn təˈwɔːd/"
+    },
+    {
+      "term": "wander",
+      "fa": "پرسه زدن",
+      "pos": "verb",
+      "en": "To walk without a clear destination.",
+      "example": "He wandered the streets at night.",
+      "ipa": "/ˈwɒn.dər/"
+    },
+    {
+      "term": "theatre",
+      "fa": "نمایش",
+      "pos": "noun",
+      "en": "Dramatic behaviour meant to impress.",
+      "example": "It was all theatre.",
+      "ipa": "/ˈθɪə.tər/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "page by page",
+      "fa": "صفحه‌به‌صفحه",
+      "note": "به‌تدریج و گام‌به‌گام."
+    },
+    {
+      "en": "beyond the reach of light",
+      "fa": "آن‌سوی دسترس نور",
+      "note": "جایی که نور نمی‌رسد."
+    },
+    {
+      "en": "the first light",
+      "fa": "اولین روشنایی",
+      "note": "طلوع و سپیده‌دم."
+    }
+  ]
+}

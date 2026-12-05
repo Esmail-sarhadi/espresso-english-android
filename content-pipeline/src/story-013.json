@@ -1,0 +1,107 @@
+{
+  "id": "story-013",
+  "title": "Snow in April",
+  "titleFa": "برف در آوریل",
+  "subtitle": "داستان کوتاه · دهکده",
+  "cefr": "A2-B1",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "در دهکده‌ای کوچک، آوریل ناگهان برفی می‌شود و همه چیز تغییر می‌کند. داستان سادهٔ سطح A2 دربارهٔ شگفتی‌های طبیعت.",
+  "tags": [
+    "داستان کوتاه",
+    "طبیعت",
+    "برف"
+  ],
+  "topics": [
+    "story",
+    "weather"
+  ],
+  "paragraphs": [
+    {
+      "en": "In the village of Little Hatch, April always meant flowers. The children opened their windows and waited for the smell of spring. But one April morning, they opened their windows and saw white. Snow was falling, slow and quiet, over the whole village.",
+      "fa": "در دهکدهٔ لیتل هچ، آوریل همیشه یعنی گل. بچه‌ها پنجره‌ها را باز می‌کردند و منتظر بوی بهار می‌ماندند. اما یک صبح آوریل، پنجره‌ها را باز کردند و سفیدی دیدند. برف آرام و بی‌صدا روی تمام دهکده می‌بارید."
+    },
+    {
+      "en": "The school closed. The bus did not come. At first, the people were worried. The trees had small new leaves, and the fields had small new plants. \"The snow will kill them,\" said the farmer. But the snow fell softly, like a blanket, not like a storm.",
+      "fa": "مدرسه تعطیل شد. اتوبوس نیامد. اول مردم نگران شدند. درخت‌ها برگ‌های کوچک تازه داشتند و زمین‌ها گیاهان کوچک تازه. «برف آن‌ها را می‌کشد،» کشاورز گفت. اما برف نرم می‌بارید، مثل یک پتو، نه مثل طوفان."
+    },
+    {
+      "en": "So the village did something wonderful. The people came out with scarves and gloves and made snowmen in April. The children had snowball fights between the flower beds. The old people watched from their doors and laughed. Nobody remembered a happier day.",
+      "fa": "پس دهکده کاری فوق‌العاده کرد. مردم با شال و دستکش بیرون آمدند و در آوریل آدم‌برفی ساختند. بچه‌ها بین باغچه‌های گل گلوله‌برفی بازی کردند. پیرها از پشت درها تماشا می‌کردند و می‌خندیدند. هیچ‌کس روز شادتری به یاد نداشت."
+    },
+    {
+      "en": "The next morning, the sun came back. The snow melted and the flowers were still there, wet and shining. The farmer touched a small leaf. \"It will be fine,\" he said. And it was. The village remembered that year as the April the sky sent a white holiday, and nothing was lost.",
+      "fa": "صبح روز بعد، خورشید برگشت. برف آب شد و گل‌ها هنوز آنجا بودند؛ خیس و درخشان. کشاورز یک برگ کوچک را لمس کرد. «خوب می‌شود،» گفت. و همین شد. دهکده آن سال را به یاد آورد به‌عنوان آوریل‌ای که آسمان تعطیلات سفیدی فرستاد، و هیچ‌چیز از دست نرفت."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "village",
+      "fa": "دهکده",
+      "pos": "noun",
+      "en": "A small town in the countryside.",
+      "example": "The village is quiet.",
+      "ipa": "/ˈvɪl.ɪdʒ/"
+    },
+    {
+      "term": "blanket",
+      "fa": "پتو",
+      "pos": "noun",
+      "en": "A thick cover that keeps you warm.",
+      "example": "Snow fell like a blanket.",
+      "ipa": "/ˈblæŋ.kɪt/"
+    },
+    {
+      "term": "melt",
+      "fa": "آب شدن",
+      "pos": "verb",
+      "en": "To turn from ice into water.",
+      "example": "The snow melted in the sun.",
+      "ipa": "/melt/"
+    },
+    {
+      "term": "scarf",
+      "fa": "شال",
+      "pos": "noun",
+      "en": "A warm cloth worn around the neck.",
+      "example": "She wore a red scarf.",
+      "ipa": "/skɑːf/"
+    },
+    {
+      "term": "field",
+      "fa": "زمین کشاورزی",
+      "pos": "noun",
+      "en": "An open area of land for growing crops.",
+      "example": "The field is full of wheat.",
+      "ipa": "/fiːld/"
+    },
+    {
+      "term": "snowball fight",
+      "fa": "گلوله‌برفی بازی",
+      "pos": "noun",
+      "en": "A game of throwing balls of snow.",
+      "example": "The children had a snowball fight.",
+      "ipa": "/ˈsnəʊ.bɔːl faɪt/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "at first",
+      "fa": "اول",
+      "note": "در ابتدا."
+    },
+    {
+      "en": "nothing was lost",
+      "fa": "هیچ‌چیز از دست نرفت",
+      "note": "پایان خوش."
+    },
+    {
+      "en": "like a blanket",
+      "fa": "مثل یک پتو",
+      "note": "تشبیه برای برف نرم."
+    }
+  ]
+}

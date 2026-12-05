@@ -1,0 +1,123 @@
+{
+  "id": "story-011",
+  "title": "The Chess Player",
+  "titleFa": "شطرنج‌باز",
+  "subtitle": "داستان کوتاه · پارک",
+  "cefr": "B2-C1",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "استادبزرگ بازنشسته‌ای هر روز در پارک با غریبه‌ای بازی می‌کند که هیچ‌وقت حرف نمی‌زند. داستان سطح B2 با پایانی غیرمنتظره.",
+  "tags": [
+    "داستان کوتاه",
+    "شطرنج",
+    "راز"
+  ],
+  "topics": [
+    "story",
+    "hobby"
+  ],
+  "paragraphs": [
+    {
+      "en": "Every afternoon at three, Viktor carried his wooden board to the park and sat at the stone table by the fountain. He had once played for national titles, but now he played only for the pleasure of an old habit. And he played against a stranger who never spoke.",
+      "fa": "هر بعدازظهر ساعت سه، ویکتور صفحهٔ چوبی‌اش را به پارک می‌برد و پشت میز سنگی کنار فواره می‌نشست. زمانی برای قهرمانی ملی بازی کرده بود، اما حالا فقط برای لذت یک عادت قدیمی بازی می‌کرد. و حریفش غریبه‌ای بود که هرگز حرف نمی‌زد."
+    },
+    {
+      "en": "The stranger arrived two minutes later, as always. He was thin and quiet, with the calm hands of a surgeon. They played in silence, game after game. The stranger never won, but Viktor often found himself thinking longer than he had in years. The man's moves were wrong, but wrong in a way that demanded respect.",
+      "fa": "غریبه مثل همیشه دو دقیقه بعد رسید. لاغر و آرام بود، با دستان بی‌حرکت یک جراح. در سکوت بازی کردند؛ بازی پشت بازی. غریبه هیچ‌وقت نمی‌برد، اما ویکتور اغلب خودش را در حال فکرکردنی طولانی‌تر از سال‌های اخیر می‌یافت. حرکت‌های آن مرد اشتباه بود، اما اشتباهی که احترام می‌طلبید."
+    },
+    {
+      "en": "One rainy day, the stranger did not come. Viktor waited until the fountain lights came on, then walked home through the wet streets. The next day was the same, and the next. The park felt emptier without a man who had never spoken a single word.",
+      "fa": "یک روز بارانی، غریبه نیامد. ویکتور تا روشن شدن چراغ‌های فواره منتظر ماند و بعد از میان خیابان‌های خیس به خانه رفت. روز بعد هم همین بود، و روز بعدش. پارک بدون مردی که حتی یک کلمه هم نگفته بود، خالی‌تر شده بود."
+    },
+    {
+      "en": "A week later, a young woman stopped at the table. \"You are Viktor,\" she said. \"My grandfather played with you every day. He passed away on Monday.\" Viktor closed his eyes. \"He was my teacher's oldest friend,\" she continued, placing a worn chess piece on the table. \"He wanted you to have this.\" It was the black king from the set Viktor's own teacher had given him fifty years before, lost on the day of his final tournament.",
+      "fa": "یک هفته بعد، زن جوانی کنار میز ایستاد. «شما ویکتور هستید،» گفت. «پدربزرگم هر روز با شما بازی می‌کرد. دوشنبه فوت کرد.» ویکتور چشم‌هایش را بست. «او قدیمی‌ترین دوست استادم بود،» زن ادامه داد و مهرهٔ کهنه‌ای روی میز گذاشت. «می‌خواست این مال شما باشد.» شاه سیاه از همان سری بود که استاد خود ویکتور پنجاه سال پیش به او داده بود و روز آخرین تورنمنتش گم شده بود."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "grandmaster",
+      "fa": "استادبزرگ",
+      "pos": "noun",
+      "en": "The highest title in chess.",
+      "example": "He became a grandmaster at twenty.",
+      "ipa": "/ˈɡrændˌmɑː.stər/"
+    },
+    {
+      "term": "fountain",
+      "fa": "فواره",
+      "pos": "noun",
+      "en": "A structure that sends water into the air.",
+      "example": "Children play by the fountain.",
+      "ipa": "/ˈfaʊn.tɪn/"
+    },
+    {
+      "term": "habit",
+      "fa": "عادت",
+      "pos": "noun",
+      "en": "Something you do regularly.",
+      "example": "Reading is a good habit.",
+      "ipa": "/ˈhæb.ɪt/"
+    },
+    {
+      "term": "surgeon",
+      "fa": "جراح",
+      "pos": "noun",
+      "en": "A doctor who operates on bodies.",
+      "example": "The surgeon has calm hands.",
+      "ipa": "/ˈsɜː.dʒən/"
+    },
+    {
+      "term": "demand respect",
+      "fa": "احترام طلبیدن",
+      "pos": "verb phrase",
+      "en": "To make people feel respect is deserved.",
+      "example": "His silence demanded respect.",
+      "ipa": "/dɪˈmɑːnd rɪˈspekt/"
+    },
+    {
+      "term": "pass away",
+      "fa": "فوت کردن",
+      "pos": "phrasal verb",
+      "en": "A gentle way to say die.",
+      "example": "Her grandfather passed away.",
+      "ipa": "/pɑːs əˈweɪ/"
+    },
+    {
+      "term": "worn",
+      "fa": "کهنه",
+      "pos": "adjective",
+      "en": "Damaged by long use.",
+      "example": "A worn chess piece.",
+      "ipa": "/wɔːn/"
+    },
+    {
+      "term": "tournament",
+      "fa": "تورنمنت",
+      "pos": "noun",
+      "en": "A competition with many players.",
+      "example": "He won the tournament.",
+      "ipa": "/ˈtʊə.nə.mənt/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "game after game",
+      "fa": "بازی پشت بازی",
+      "note": "تکرار بدون توقف."
+    },
+    {
+      "en": "for the pleasure of",
+      "fa": "برای لذتِ",
+      "note": "انجام کاری فقط به‌خاطر لذتش."
+    },
+    {
+      "en": "a single word",
+      "fa": "حتی یک کلمه",
+      "note": "برای تأکید بر سکوت کامل."
+    }
+  ]
+}

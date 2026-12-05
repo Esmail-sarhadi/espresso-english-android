@@ -60,10 +60,13 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import ir.esmail.espresso.data.PronunciationScorer
 import ir.esmail.espresso.data.PronunciationScore
+import ir.esmail.espresso.R
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.data.Scenario
 import ir.esmail.espresso.data.ScenarioNode
 import ir.esmail.espresso.data.ScenarioOption
 import ir.esmail.espresso.playback.SoundManager
+import ir.esmail.espresso.tour.tourAnchor
 import ir.esmail.espresso.ui.AppViewModel
 import ir.esmail.espresso.ui.Fa
 import ir.esmail.espresso.ui.components.SoftIconButton
@@ -180,7 +183,21 @@ fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
         Spacer(Modifier.height(14.dp))
 
         if (current == null) {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = bottomInset + 20.dp)) {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = bottomInset + 20.dp),
+                modifier = Modifier.tourAnchor(ir.esmail.espresso.tour.A.ROLEPLAY_BUBBLE),
+            ) {
+                item {
+                    SectionArtBanner(
+                        art = R.drawable.art_roleplay,
+                artLight = R.drawable.art_roleplay_light,
+                        title = "نقش‌آفرینی کن، واقعی حرف بزن",
+                        subtitle = "مکالمه‌های شاخه‌دار آفلاین با تشخیص گفتار و بازخورد تلفظ",
+                        height = 140,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                }
                 items(scenarios, key = { it.id }) { sc ->
                     Column(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(palette.surface)
@@ -204,7 +221,10 @@ fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
         if (n != null && !done) {
             LaunchedEffect(n.id) { speak(n.line) }
             // other person's bubble
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.tourAnchor(ir.esmail.espresso.tour.A.ROLEPLAY_BUBBLE),
+            ) {
                 Box(Modifier.size(36.dp).clip(CircleShape).background(palette.lilac.copy(alpha = 0.2f)), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.VolumeUp, null, tint = palette.lilac, modifier = Modifier.size(18.dp))
                 }

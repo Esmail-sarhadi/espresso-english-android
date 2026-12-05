@@ -1,0 +1,107 @@
+{
+  "id": "story-008",
+  "title": "The Last Train Home",
+  "titleFa": "آخرین قطار به خانه",
+  "subtitle": "داستان کوتاه · سفر",
+  "cefr": "B1-B2",
+  "accent": "us",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مایا آخرین قطار را از دست می‌دهد و غریبه‌ای مهربان کمکش می‌کند. داستان سطح B1 با واژه‌های سفر و حمل‌ونقل.",
+  "tags": [
+    "داستان کوتاه",
+    "سفر",
+    "قطار"
+  ],
+  "topics": [
+    "story",
+    "travel"
+  ],
+  "paragraphs": [
+    {
+      "en": "Maya checked her watch for the third time. The meeting had run late, and now she was running through the station, her bag bouncing against her side. The board above her flashed the words she feared: the last train was leaving in two minutes.",
+      "fa": "مایا برای بار سوم به ساعتش نگاه کرد. جلسه دیر تمام شده بود و حالا نفس‌زنان در ایستگاه می‌دوید و کیفش به پهلویش می‌خورد. تابلوی بالای سرش کلمه‌هایی را نشان داد که از آن‌ها می‌ترسید: آخرین قطار تا دو دقیقهٔ دیگر حرکت می‌کرد."
+    },
+    {
+      "en": "She reached the platform just as the doors closed. \"Wait!\" she shouted, but the train did not wait. Maya sat down on a cold bench and put her head in her hands. Home was forty miles away, and the next train was at six in the morning.",
+      "fa": "دقیقاً وقتی به سکو رسید که درها بسته شدند. «صبر کنید!» فریاد زد، اما قطار صبر نکرد. مایا روی نیمکت سردی نشست و سرش را میان دست‌هایش گرفت. خانه شصت کیلومتر دورتر بود و قطار بعدی ساعت شش صبح می‌آمد."
+    },
+    {
+      "en": "\"Long night?\" a voice asked. An older woman in a station uniform sat beside her. \"The night bus to Ashfield leaves in twenty minutes,\" she said. \"It stops near the old mill, ten minutes' walk from your street.\" Maya stared. \"How do you know my street?\"",
+      "fa": "«شب طولانی‌ای؟» صدایی پرسید. زن مسن‌تری با لباس فرم ایستگاه کنارش نشست. «اتوبوس شبانه به اشفیلد بیست دقیقهٔ دیگر می‌رود،» گفت. «نزدیک آسیاب قدیمی می‌ایستد؛ ده دقیقه پیاده تا خیابان شما.» مایا خیره شد. «از کجا خیابان مرا می‌دانید؟»"
+    },
+    {
+      "en": "The woman smiled. \"I have worked here for thirty years. I know every passenger who ever missed a train.\" Maya bought a ticket, and on the quiet night bus, she thought about how a stranger's kindness had turned a disaster into a story she would tell for years.",
+      "fa": "زن لبخند زد. «سی سال است این‌جا کار می‌کنم. هر مسافری را که قطارش را از دست داده می‌شناسم.» مایا بلیت خرید و در اتوبوس ساکت شبانه به این فکر کرد که چطور مهربانی یک غریبه، فاجعه را به خاطره‌ای تبدیل کرده بود که سال‌ها تعریفش خواهد کرد."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "run late",
+      "fa": "دیر تمام شدن",
+      "pos": "verb phrase",
+      "en": "To continue past the planned time.",
+      "example": "The meeting ran late.",
+      "ipa": "/rʌn leɪt/"
+    },
+    {
+      "term": "platform",
+      "fa": "سکو",
+      "pos": "noun",
+      "en": "The place where you wait for a train.",
+      "example": "The train arrives at platform two.",
+      "ipa": "/ˈplæt.fɔːrm/"
+    },
+    {
+      "term": "bench",
+      "fa": "نیمکت",
+      "pos": "noun",
+      "en": "A long seat for two or more people.",
+      "example": "We sat on a bench.",
+      "ipa": "/bentʃ/"
+    },
+    {
+      "term": "uniform",
+      "fa": "لباس فرم",
+      "pos": "noun",
+      "en": "Special clothes for a job.",
+      "example": "She wears a station uniform.",
+      "ipa": "/ˈjuː.nɪ.fɔːrm/"
+    },
+    {
+      "term": "mill",
+      "fa": "آسیاب",
+      "pos": "noun",
+      "en": "A building where grain is made into flour.",
+      "example": "The old mill is closed.",
+      "ipa": "/mɪl/"
+    },
+    {
+      "term": "disaster",
+      "fa": "فاجعه",
+      "pos": "noun",
+      "en": "A very bad event.",
+      "example": "The flood was a disaster.",
+      "ipa": "/dɪˈzæs.tər/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "run through",
+      "fa": "دویدن در",
+      "note": "حرکت سریع از داخل یک مکان."
+    },
+    {
+      "en": "put her head in her hands",
+      "fa": "سرش را میان دست‌هایش گرفت",
+      "note": "حالت ناامیدی."
+    },
+    {
+      "en": "turn into",
+      "fa": "تبدیل شدن به",
+      "note": "نتیجهٔ غیرمنتظره."
+    }
+  ]
+}

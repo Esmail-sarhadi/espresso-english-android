@@ -270,6 +270,11 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { users.setReminderTime(time) }
     }
 
+    /** Conversation drills: monotonic counter of completed exchanges (max = bundled total). */
+    fun setConversationsDone(count: Int) {
+        viewModelScope.launch { users.setConversationsDone(count) }
+    }
+
     /** Persists progress immediately (called from onStop so a kill never loses the last seconds). */
     fun flushProgress() {
         val state = player.state.value

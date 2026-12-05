@@ -1,0 +1,107 @@
+{
+  "id": "a1-food",
+  "title": "Food and Drink",
+  "titleFa": "غذا و نوشیدنی",
+  "subtitle": "درس مقدماتی · رستوران",
+  "cefr": "A1-A2",
+  "accent": "us",
+  "category": "vocabulary",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "واژه‌های غذا و نوشیدنی و جمله‌های سادهٔ سفارش دادن. درس سطح A1.",
+  "tags": [
+    "مقدماتی",
+    "غذا",
+    "رستوران"
+  ],
+  "topics": [
+    "food",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "I like bread and cheese. I like apples and bananas. I drink water and milk. I do not like coffee.",
+      "fa": "من نان و پنیر دوست دارم. سیب و موز دوست دارم. آب و شیر می‌نوشم. قهوه دوست ندارم."
+    },
+    {
+      "en": "In a café, the waiter asks: \"What would you like?\" I say: \"A sandwich and tea, please.\"",
+      "fa": "در کافه، گارسون می‌پرسد: «چه چیزی می‌خواهید؟» می‌گویم: «یک ساندویچ و چای، لطفاً.»"
+    },
+    {
+      "en": "How much is it? It is five dollars. Here you are. Thank you. You are welcome.",
+      "fa": "چند پول است؟ پنج دلار است. بفرمایید. ممنون. خواهش می‌کنم."
+    },
+    {
+      "en": "Breakfast is in the morning. Lunch is at noon. Dinner is in the evening. I eat dinner with my family.",
+      "fa": "صبحانه صبح است. ناهار ظهر است. شام عصر است. من شام را با خانواده‌ام می‌خورم."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "bread",
+      "fa": "نان",
+      "pos": "noun",
+      "en": "A food made from flour.",
+      "example": "I eat bread every day.",
+      "ipa": "/bred/"
+    },
+    {
+      "term": "water",
+      "fa": "آب",
+      "pos": "noun",
+      "en": "A drink with no colour or taste.",
+      "example": "I drink a lot of water.",
+      "ipa": "/ˈwɔː.tər/"
+    },
+    {
+      "term": "sandwich",
+      "fa": "ساندویچ",
+      "pos": "noun",
+      "en": "Food between two pieces of bread.",
+      "example": "I would like a sandwich.",
+      "ipa": "/ˈsæn.wɪdʒ/"
+    },
+    {
+      "term": "waiter",
+      "fa": "گارسون",
+      "pos": "noun",
+      "en": "A person who brings food in a restaurant.",
+      "example": "The waiter is very kind.",
+      "ipa": "/ˈweɪ.tər/"
+    },
+    {
+      "term": "dollar",
+      "fa": "دلار",
+      "pos": "noun",
+      "en": "Money used in the USA.",
+      "example": "It is five dollars.",
+      "ipa": "/ˈdɒl.ər/"
+    },
+    {
+      "term": "breakfast",
+      "fa": "صبحانه",
+      "pos": "noun",
+      "en": "The first meal of the day.",
+      "example": "I have breakfast at seven.",
+      "ipa": "/ˈbrek.fəst/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "I would like ...",
+      "fa": "می‌خواهم ...",
+      "note": "روش مؤدبانهٔ سفارش دادن."
+    },
+    {
+      "en": "How much is it?",
+      "fa": "چند پول است؟",
+      "note": "پرسیدن قیمت."
+    },
+    {
+      "en": "You are welcome",
+      "fa": "خواهش می‌کنم",
+      "note": "جواب مؤدبانه به thank you."
+    }
+  ]
+}

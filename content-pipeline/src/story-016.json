@@ -1,0 +1,107 @@
+{
+  "id": "story-016",
+  "title": "The Old Cinema",
+  "titleFa": "سینمای قدیمی",
+  "subtitle": "داستان کوتاه · شهر",
+  "cefr": "B1-B2",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مردی می‌خواهد آخرین سینمای قدیمی شهر را نجات دهد. داستان سطح B1 دربارهٔ جامعه و خاطره‌های جمعی.",
+  "tags": [
+    "داستان کوتاه",
+    "سینما",
+    "شهر"
+  ],
+  "topics": [
+    "story",
+    "city"
+  ],
+  "paragraphs": [
+    {
+      "en": "The Regal Cinema had stood on the corner of King Street since 1938. Its red seats were worn, its carpet held the smell of a thousand rainy evenings, and its projector still worked, though it coughed sometimes. When the notice appeared, \"Closing for redevelopment\", nobody was surprised. But Daniel was heartbroken.",
+      "fa": "سینمای ریگال از سال ۱۹۳۸ گوشهٔ خیابان کینگ ایستاده بود. صندلی‌های قرمزش کهنه شده بودند، فرشش بوی هزار شب بارانی را نگه داشته بود و پروژکتورش هنوز کار می‌کرد، هرچند گاهی سرفه می‌کرد. وقتی اعلان «تعطیل برای بازسازی» ظاهر شد، هیچ‌کس تعجب نکرد. اما دنیل دلش شکست."
+    },
+    {
+      "en": "Daniel had seen his first film there at age six. He had held his first girlfriend's hand there at sixteen. The Regal was not a building; it was the town's memory, stored in velvet and light. He decided to fight. He made posters, started an online petition, and wrote to every newspaper he could name.",
+      "fa": "دنیل اولین فیلمش را شش‌سالگی آنجا دیده بود. شانزده‌سالگی اولین بار دست اولین دوست‌دخترش را آنجا گرفته بود. ریگال یک ساختمان نبود؛ حافظهٔ شهر بود، ذخیره‌شده در مخمل و نور. تصمیم گرفت بجنگد. پوستر ساخت، یک دادخواست اینترنتی راه انداخت و به هر روزنامه‌ای که می‌شناخت نامه نوشت."
+    },
+    {
+      "en": "The owners were not moved. \"The numbers do not work,\" they said. \"People stay home now.\" So Daniel changed his plan. He rented the Regal for one last night and put a single advertisement in the local paper: \"The final show. Bring your memories. Pay what you can.\" He expected fifty people.",
+      "fa": "مالکان تحت تأثیر قرار نگرفتند. «حساب و کتاب جواب نمی‌دهد،» گفتند. «مردم حالا خانه می‌مانند.» پس دنیل نقشه‌اش را عوض کرد. ریگال را برای یک شب آخر اجاره کرد و فقط یک آگهی در روزنامهٔ محلی داد: «نمایش پایانی. خاطراتت را بیاور. هرچه می‌توانی بده.» انتظار پنجاه نفر را داشت."
+    },
+    {
+      "en": "Four hundred people came. They queued around the block, three generations of a town that had grown up in the dark of that room. The owners stood at the back, watching. A week later, they announced that the Regal would be restored, not demolished. \"It seems,\" they said, \"the numbers do work after all.\" Daniel just smiled and bought two tickets for the reopening.",
+      "fa": "چهارصد نفر آمدند. دور بلوک صف بستند؛ سه نسل از شهری که در تاریکی آن سالن بزرگ شده بودند. مالکان ته سالن ایستاده بودند و تماشا می‌کردند. یک هفته بعد اعلام کردند ریگال بازسازی می‌شود، نه تخریب. «به نظر می‌رسد،» گفتند، «حساب و کتاب بالاخره جواب می‌دهد.» دنیل فقط لبخند زد و دو بلیت برای بازگشایی خرید."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "redevelopment",
+      "fa": "بازسازی",
+      "pos": "noun",
+      "en": "Building new things in place of old ones.",
+      "example": "The area is under redevelopment.",
+      "ipa": "/ˌriː.dɪˈvel.əp.mənt/"
+    },
+    {
+      "term": "petition",
+      "fa": "دادخواست",
+      "pos": "noun",
+      "en": "A request signed by many people.",
+      "example": "The petition has a thousand names.",
+      "ipa": "/pəˈtɪʃ.ən/"
+    },
+    {
+      "term": "velvet",
+      "fa": "مخمل",
+      "pos": "noun",
+      "en": "A soft, thick cloth.",
+      "example": "The seats are covered in velvet.",
+      "ipa": "/ˈvel.vɪt/"
+    },
+    {
+      "term": "queue",
+      "fa": "صف بستن",
+      "pos": "verb",
+      "en": "To stand in a line and wait.",
+      "example": "They queued for tickets.",
+      "ipa": "/kjuː/"
+    },
+    {
+      "term": "demolish",
+      "fa": "تخریب کردن",
+      "pos": "verb",
+      "en": "To destroy a building.",
+      "example": "They will demolish the old hall.",
+      "ipa": "/dɪˈmɒl.ɪʃ/"
+    },
+    {
+      "term": "heartbroken",
+      "fa": "دل‌شکسته",
+      "pos": "adjective",
+      "en": "Extremely sad.",
+      "example": "He was heartbroken by the news.",
+      "ipa": "/ˈhɑːtˌbrəʊ.kən/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "pay what you can",
+      "fa": "هرچه می‌توانی بده",
+      "note": "پرداخت اختیاری."
+    },
+    {
+      "en": "the numbers do not work",
+      "fa": "حساب و کتاب جواب نمی‌دهد",
+      "note": "از نظر مالی به‌صرفه نیست."
+    },
+    {
+      "en": "three generations",
+      "fa": "سه نسل",
+      "note": "پدربزرگ‌ها، پدرها و بچه‌ها."
+    }
+  ]
+}

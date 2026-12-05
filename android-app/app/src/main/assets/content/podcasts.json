@@ -213,5 +213,202 @@
       "اصطلاح"
     ],
     "badge": ""
+  },
+  {
+    "name": "British Council LearnEnglish Podcasts",
+    "host": "British Council",
+    "level": "beginner",
+    "accent": "British",
+    "url": "https://learnenglish.britishcouncil.org/general-english/audio-zone/podcasts",
+    "descriptionFa": "سری پادکست‌های رسمی شورای بریتانیا (Tess, Ravi, Carolina) با دیالوگ‌های روزمره و تمرین‌های شنیداری همراه هر قسمت.",
+    "whyFa": "استاندارد طلایی انگلیسی بریتانیایی برای سطح‌های پایه؛ هر قسمت همراه فایل تمرین و متن کامل در سایت رسمی است.",
+    "tags": [
+      "رسمی",
+      "دیالوگ",
+      "مقدماتی"
+    ],
+    "badge": "پیشنهاد ویژه"
+  },
+  {
+    "name": "Plain English",
+    "host": "Jeff Bzdelik & JR",
+    "level": "intermediate",
+    "accent": "American",
+    "url": "https://plainenglish.com",
+    "descriptionFa": "هر هفته یک موضوع خبری یا فرهنگی با انگلیسی ساده و شمرده؛ نسخهٔ کُند و معمولی هر قسمت جدا ضبط می‌شود.",
+    "whyFa": "همان قسمت را اول آرام و بعد با سرعت واقعی می‌شنوی؛ بهترین پل از انگلیسی آموزشی به انگلیسی واقعی.",
+    "tags": [
+      "خبر",
+      "سرعت دوگانه",
+      "روزمره"
+    ]
+  },
+  {
+    "name": "Speak English with Tiffani",
+    "host": "Tiffani Claiborne",
+    "level": "intermediate",
+    "accent": "American",
+    "url": "https://speakenglishwithtiffani.com",
+    "descriptionFa": "درس‌های پرانرژی دربارهٔ واژگان و جمله‌سازی؛ معلم با حوصله و با مثال‌های واقعی، مهارت صحبت‌کردن را هدف می‌گیرد.",
+    "whyFa": "انرژی بالا و تکرار حساب‌شده؛ برای کسی که می‌خواهد از حالت منفعل بیرون بیاید و واقعاً حرف بزند.",
+    "tags": [
+      "مکالمه",
+      "واژگان",
+      "انگیزشی"
+    ]
+  },
+  {
+    "name": "Happy English Podcast",
+    "host": "Michael DiGiacomo",
+    "level": "intermediate",
+    "accent": "American",
+    "url": "https://www.myhappyenglish.com",
+    "descriptionFa": "قسمت‌های کوتاه دربارهٔ عبارت‌های رایج، گرامر کاربردی و اشتباه‌های متداول، با مثال‌های زیاد و لحن صمیمی.",
+    "whyFa": "هر قسمت یک نکتهٔ مشخص را تا ته باز می‌کند؛ عالی برای پر کردن وقت‌های کوتاه.",
+    "tags": [
+      "کوتاه",
+      "گرامر",
+      "عبارت"
+    ]
+  },
+  {
+    "name": "Zapp! English",
+    "host": "Tom & Katie",
+    "level": "intermediate",
+    "accent": "British",
+    "url": "https://zappenglish.com",
+    "descriptionFa": "مکالمه‌های واقعی و خودمانی بریتانیایی دربارهٔ موضوعات روزمره با فایل‌های تمرین شنیداری همراه.",
+    "whyFa": "مکالمهٔ واقعی نه متنی از قبل نوشته‌شده؛ گوشت به انگلیسی خیابانی و طبیعی عادت می‌کند.",
+    "tags": [
+      "مکالمه واقعی",
+      "بریتیش"
+    ]
+  },
+  {
+    "name": "English Learning for Curious Minds",
+    "host": "Alastair Budge",
+    "level": "intermediate",
+    "accent": "British",
+    "url": "https://www.leonardoenglish.com/podcasts",
+    "descriptionFa": "قسمت‌های ۲۰ دقیقه‌ای دربارهٔ تاریخ، علم و فرهنگ که برای زبان‌آموزان متوسط و بالاتر ساخته شده، با لحن داستان‌گو.",
+    "whyFa": "محتوای جذاب واقعی به زبان قاب‌فهم؛ در عین یادگیری زبان، چیزهای تازه هم یاد می‌گیری.",
+    "tags": [
+      "تاریخ",
+      "علم",
+      "فرهنگ"
+    ]
+  },
+  {
+    "name": "BBC Learning English Drama",
+    "host": "BBC Learning English",
+    "level": "intermediate",
+    "accent": "British",
+    "url": "https://www.bbc.co.uk/learningenglish/english/features/drama",
+    "descriptionFa": "سریال‌های صوتی کوتاه مثل Jamaica Inn و Frankenstein با متن کامل و واژه‌نامهٔ هر قسمت در سایت BBC.",
+    "whyFa": "داستان‌گویی کلاسیک با لهجهٔ بریتانیایی واضح؛ شنیدن را به تفریح تبدیل می‌کند.",
+    "tags": [
+      "داستان",
+      "رسمی",
+      "بریتیش"
+    ],
+    "badge": "پیشنهاد ویژه"
+  },
+  {
+    "name": "The British English Podcast",
+    "host": "Charlie Baxter",
+    "level": "advanced",
+    "accent": "British",
+    "url": "https://thebritishenglishpodcast.com",
+    "descriptionFa": "گفتگوهای عمیق دربارهٔ فرهنگ، زبان و زندگی در بریتانیا با مهمان‌های مختلف و اصطلاحات واقعی.",
+    "whyFa": "برای سطح پیشرفته: سرعت و اصطلاحات واقعی، نه نسخهٔ ساده‌شدهٔ زبان.",
+    "tags": [
+      "فرهنگ بریتانیا",
+      "پیشرفته"
+    ]
+  },
+  {
+    "name": "Rock 'n' Roll English",
+    "host": "Martin Johnston",
+    "level": "intermediate",
+    "accent": "British",
+    "url": "https://rocknrollenglish.com",
+    "descriptionFa": "پادکستی با حال‌وهوای غیررسمی و طنز که زبان واقعی خیابانی بریتانیا را با داستان‌ها و مکالمه‌های راحت یاد می‌دهد.",
+    "whyFa": "ضدِ خشکی کلاس‌ها؛ همان انگلیسی‌ای که مردم واقعاً حرف می‌زنند، با کلی شوخی.",
+    "tags": [
+      "غیررسمی",
+      "طنز",
+      "بریتیش"
+    ]
+  },
+  {
+    "name": "English Across the Pond",
+    "host": "Dan & Jennifer",
+    "level": "intermediate",
+    "accent": "Mixed",
+    "url": "https://www.englishacrossthepond.com",
+    "descriptionFa": "یک معلم آمریکایی و یک معلم بریتانیایی دربارهٔ زبان و تفاوت‌های دو فرهنگ گفتگو می‌کنند.",
+    "whyFa": "هر دو لهجه را در یک گفتگوی طبیعی می‌شنوی و تفاوت واژه‌ها و تلفظ‌ها را همان‌جا می‌فهمی.",
+    "tags": [
+      "دو لهجه",
+      "فرهنگ",
+      "مکالمه"
+    ]
+  },
+  {
+    "name": "Grammar Girl",
+    "host": "Mignon Fogarty",
+    "level": "advanced",
+    "accent": "American",
+    "url": "https://www.quickanddirtytips.com/grammar-girl/",
+    "descriptionFa": "پاسخ‌های کوتاه و دقیق به سؤال‌های گرامری و نگارشی؛ معتبرترین پادکست زبان انگلیسی.",
+    "whyFa": "برای کسی که به جزئیات و درست‌نویسی اهمیت می‌دهد؛ مرجع سریع شبهه‌های گرامری.",
+    "tags": [
+      "گرامر",
+      "نگارش",
+      "کوتاه"
+    ]
+  },
+  {
+    "name": "Business English Pod",
+    "host": "Business English Pod",
+    "level": "advanced",
+    "accent": "Mixed",
+    "url": "https://www.businessenglishpod.com",
+    "descriptionFa": "درس‌های تخصصی انگلیسی تجاری: جلسه، مذاکره، ایمیل و ارائه با دیالوگ‌های واقع‌گرایانه.",
+    "whyFa": "اگر انگلیسی را برای کار می‌خواهی، این پادکست دقیقاً همان سناریوهای محیط کار را پوشش می‌دهد.",
+    "tags": [
+      "تجاری",
+      "کار",
+      "حرفه‌ای"
+    ],
+    "badge": "تجاری"
+  },
+  {
+    "name": "The Level Up English Podcast",
+    "host": "Michael Lavers",
+    "level": "intermediate",
+    "accent": "British",
+    "url": "https://www.levelupenglish.school",
+    "descriptionFa": "قسمت‌های موضوعی دربارهٔ روانشناسی یادگیری زبان، انگیزه و روش مطالعه با انگلیسی واضح و بریتانیایی.",
+    "whyFa": "علاوه بر زبان، روش یادگیری را هم بهتر می‌کند؛ مناسب کسانی که وسط راه کم می‌آورند.",
+    "tags": [
+      "روش یادگیری",
+      "انگیزه",
+      "بریتیش"
+    ]
+  },
+  {
+    "name": "Effortless English",
+    "host": "A.J. Hoge",
+    "level": "beginner",
+    "accent": "American",
+    "url": "https://effortlessenglish.com",
+    "descriptionFa": "روش معروف «بدون تلاش»: گوش دادن عمیق و تکرار جمله‌ها با داستان‌های کوتاه و سؤال‌وجواب.",
+    "whyFa": "برای شروع‌کننده‌ها جذاب است: فشار گرامر ندارد و همه‌چیز با شنیدن و تکرار شکل می‌گیرد.",
+    "tags": [
+      "روش شنیداری",
+      "داستان",
+      "مقدماتی"
+    ]
   }
 ]

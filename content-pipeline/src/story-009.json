@@ -1,0 +1,115 @@
+{
+  "id": "story-009",
+  "title": "A Letter from the Sea",
+  "titleFa": "نامه‌ای از دریا",
+  "subtitle": "داستان کوتاه · دریا",
+  "cefr": "B1-B2",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "ماهیگیر پیری بطری‌ای با یک نامه در تور خود پیدا می‌کند و تصمیم می‌گیرد جواب بدهد. داستان سطح B1 دربارهٔ امید و ارتباط.",
+  "tags": [
+    "داستان کوتاه",
+    "دریا",
+    "نامه"
+  ],
+  "topics": [
+    "story",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "Old Tom had fished the same waters for fifty years. One grey morning, he pulled up his net and found something unusual: a glass bottle, green with age, with a rolled paper inside. His hands, rough from rope and salt, opened it very carefully.",
+      "fa": "تام پیر پنجاه سال بود که در همان آب‌ها ماهیگیری می‌کرد. یک صبح خاکستری، تورش را بالا کشید و چیز غیرعادی‌ای پیدا کرد: یک بطری شیشه‌ای که از گذر زمان سبز شده بود و کاغذ لوله‌شد‌ه‌ای داخلش بود. دستانش که از طناب و نمک زبر شده بودند، آن را با احتیاط باز کرد."
+    },
+    {
+      "en": "The letter was written in a child's handwriting. \"Dear sea, I am seven. My father says you are very big. Please keep my boat safe.\" There was no name and no date. Tom read it three times, then folded it and put it in his coat pocket, next to his heart.",
+      "fa": "نامه با خط کودکی نوشته شده بود. «دریای عزیز، من هفت ساله‌ام. بابا می‌گوید تو خیلی بزرگی. لطفاً قایق مرا امن نگه دار.» نه اسمی بود و نه تاریخی. تام سه بار خواندش، بعد تا کرد و گذاشتش توی جیب پالتویش، کنار قلبش."
+    },
+    {
+      "en": "That evening, Tom sat at his kitchen table and wrote an answer. \"Dear child, I have carried your boat for a long time. The sea is big, but not too big for courage.\" He did not sign it. At dawn, he walked to the harbour and gave the bottle to the tide.",
+      "fa": "آن غروب، تام پشت میز آشپزخانه‌اش نشست و جوابی نوشت. «کودک عزیز، مدت‌هاست قایقت را حمل می‌کنم. دریا بزرگ است، اما برای شجاعت زیادی بزرگ نیست.» امضا نکرد. سحر به بندر رفت و بطری را به موج سپرد."
+    },
+    {
+      "en": "Months passed. Then one morning the net came up heavy with something that was not fish. It was a bottle, and inside, a letter in the same handwriting. \"Dear sea, thank you for answering. I knew you were kind.\" Old Tom laughed until tears ran down his face, and the sea laughed with him, wave after wave.",
+      "fa": "ماه‌ها گذشت. بعد یک صبح تور با چیزی سنگین بالا آمد که ماهی نبود. بطری بود و داخلش نامه‌ای با همان خط. «دریای عزیز، ممنون که جواب دادی. می‌دانستم مهربانی.» تام پیر آن‌قدر خندید که اشک روی صورتش جاری شد، و دریا هم با او خندید؛ موج بعد از موج."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "net",
+      "fa": "تور",
+      "pos": "noun",
+      "en": "A mesh used to catch fish.",
+      "example": "The net was full of fish.",
+      "ipa": "/net/"
+    },
+    {
+      "term": "rolled",
+      "fa": "لوله‌شده",
+      "pos": "adjective",
+      "en": "Made into the shape of a tube.",
+      "example": "A rolled paper was inside.",
+      "ipa": "/rəʊld/"
+    },
+    {
+      "term": "handwriting",
+      "fa": "دست‌خط",
+      "pos": "noun",
+      "en": "The way a person writes by hand.",
+      "example": "Her handwriting is neat.",
+      "ipa": "/ˈhændˌraɪ.tɪŋ/"
+    },
+    {
+      "term": "fold",
+      "fa": "تا کردن",
+      "pos": "verb",
+      "en": "To bend paper over itself.",
+      "example": "He folded the letter.",
+      "ipa": "/fəʊld/"
+    },
+    {
+      "term": "harbour",
+      "fa": "بندر",
+      "pos": "noun",
+      "en": "A safe place where boats stay.",
+      "example": "The boats are in the harbour.",
+      "ipa": "/ˈhɑː.bər/"
+    },
+    {
+      "term": "tide",
+      "fa": "جزر و مد",
+      "pos": "noun",
+      "en": "The rising and falling of the sea.",
+      "example": "The tide carried the bottle away.",
+      "ipa": "/taɪd/"
+    },
+    {
+      "term": "courage",
+      "fa": "شجاعت",
+      "pos": "noun",
+      "en": "The ability to face fear.",
+      "example": "She showed great courage.",
+      "ipa": "/ˈkʌr.ɪdʒ/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "with age",
+      "fa": "از گذر زمان",
+      "note": "تغییری که زمان ایجاد می‌کند."
+    },
+    {
+      "en": "next to his heart",
+      "fa": "کنار قلبش",
+      "note": "چیزی که خیلی برایت عزیز است."
+    },
+    {
+      "en": "wave after wave",
+      "fa": "موج پشت موج",
+      "note": "تکرار پیوسته."
+    }
+  ]
+}

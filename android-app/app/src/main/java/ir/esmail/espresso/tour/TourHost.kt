@@ -44,6 +44,10 @@ fun TourHost(
         onDispose { controller.dispose(); TourBridge.controller = null }
     }
 
+    // The tour is a lock: while it runs, back navigation is swallowed so the spotlight can never
+    // be stranded on a screen the learner left. «بعداً ادامه می‌دهم» in the overlay is the exit.
+    androidx.activity.compose.BackHandler(enabled = controller.active && controller.current != null) { }
+
     LaunchedEffect(Unit) {
         val store = controller.store
         val p = store.current()

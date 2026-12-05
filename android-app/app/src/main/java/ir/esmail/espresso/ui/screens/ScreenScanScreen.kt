@@ -67,11 +67,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ir.esmail.espresso.R
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.capture.ScreenCaptureBus
 import ir.esmail.espresso.capture.FloatingTranslateService
 import ir.esmail.espresso.capture.ScreenCaptureService
 import ir.esmail.espresso.data.ScreenTextRecognizer
 import ir.esmail.espresso.playback.SoundManager
+import ir.esmail.espresso.tour.tourAnchor
 import ir.esmail.espresso.ui.AppViewModel
 import ir.esmail.espresso.ui.components.SoftIconButton
 import ir.esmail.espresso.ui.theme.espresso
@@ -280,8 +283,20 @@ fun ScreenScanScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
             }
         }
 
+        Spacer(Modifier.height(14.dp))
+        SectionArtBanner(
+            art = R.drawable.art_scan,
+                artLight = R.drawable.art_scan_light,
+            title = "هر متنی که می‌بینی، ترجمه کن",
+            subtitle = "از صفحهٔ گوشی عکس بگیر یا ضبط کن؛ متن انگلیسی را آنلاین ترجمه کن",
+            height = 130,
+        )
+
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.fillMaxWidth().tourAnchor(ir.esmail.espresso.tour.A.SCAN_BUTTON),
+        ) {
             SourceButton(
                 icon = Icons.Rounded.DocumentScanner,
                 label = "ضبط صفحه",

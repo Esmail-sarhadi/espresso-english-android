@@ -58,6 +58,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ir.esmail.espresso.data.ContentBundle
 import ir.esmail.espresso.data.PronunciationScorer
 import ir.esmail.espresso.data.PronunciationScore
+import ir.esmail.espresso.R
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.data.VocabItem
 import ir.esmail.espresso.playback.SoundManager
 import ir.esmail.espresso.ui.AppViewModel
@@ -170,6 +172,14 @@ fun SpeakScreen(vm: AppViewModel, bundle: ContentBundle, bottomInset: Dp, onClos
             Modifier.fillMaxSize().background(palette.background).statusBarsPadding().padding(horizontal = 20.dp),
         ) {
             ScreenHeader(title = "تمرین تلفظ", subtitle = "یک واژه یا عبارت انتخاب کن و آن را بگو", onClose = onClose)
+            Spacer(Modifier.height(14.dp))
+            SectionArtBanner(
+                art = R.drawable.art_speak,
+                artLight = R.drawable.art_speak_light,
+                title = "درست بگو، با اعتماد به نفس حرف بزن",
+                subtitle = "بگو، بشنو، مقایسه کن؛ بازخورد واژه‌به‌واژهٔ تلفظ",
+                height = 130,
+            )
             Spacer(Modifier.height(16.dp))
             SearchField(value = query, onValueChange = { query = it }, placeholder = "واژه یا عبارتی جستجو کن…")
             Spacer(Modifier.height(8.dp))

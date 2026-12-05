@@ -1,0 +1,112 @@
+{
+  "id": "a1-greetings",
+  "title": "Hello! First Words",
+  "titleFa": "سلام! اولین کلمه‌ها",
+  "subtitle": "درس مقدماتی · سلام و معرفی",
+  "cefr": "A1-A2",
+  "accent": "us",
+  "category": "conversation",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "ساده‌ترین جمله‌های انگلیسی برای سلام کردن، معرفی کردن و خداحافظی. درس سطح A1 با تلفظ واضح.",
+  "tags": [
+    "مقدماتی",
+    "سلام",
+    "معرفی"
+  ],
+  "topics": [
+    "greetings",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "Hello. My name is Sara. I am from Iran. I am a student. What is your name?",
+      "fa": "سلام. اسم من سارا است. من از ایران هستم. من دانش‌آموزم. اسم تو چیست؟"
+    },
+    {
+      "en": "This is my friend Tom. He is from England. He is a teacher. He is very nice.",
+      "fa": "این دوست من تام است. او از انگلستان است. او معلم است. او خیلی مهربان است."
+    },
+    {
+      "en": "Good morning. How are you? I am fine, thank you. And you? I am fine too.",
+      "fa": "صبح بخیر. حالت چطور است؟ من خوبم، ممنون. و تو؟ من هم خوبم."
+    },
+    {
+      "en": "Goodbye, Tom. See you tomorrow. Have a nice day. Thank you, you too!",
+      "fa": "خداحافظ تام. فردا می‌بینمت. روز خوبی داشته باشی. ممنون، تو هم!"
+    }
+  ],
+  "vocab": [
+    {
+      "term": "hello",
+      "fa": "سلام",
+      "pos": "interjection",
+      "en": "A word you say when you meet someone.",
+      "example": "Hello, I am Sara.",
+      "ipa": "/həˈləʊ/"
+    },
+    {
+      "term": "name",
+      "fa": "اسم",
+      "pos": "noun",
+      "en": "What people call you.",
+      "example": "My name is Tom.",
+      "ipa": "/neɪm/"
+    },
+    {
+      "term": "friend",
+      "fa": "دوست",
+      "pos": "noun",
+      "en": "A person you like and know well.",
+      "example": "This is my friend.",
+      "ipa": "/frend/"
+    },
+    {
+      "term": "teacher",
+      "fa": "معلم",
+      "pos": "noun",
+      "en": "A person who works at a school.",
+      "example": "She is a teacher.",
+      "ipa": "/ˈtiː.tʃər/"
+    },
+    {
+      "term": "fine",
+      "fa": "خوب",
+      "pos": "adjective",
+      "en": "Well; okay.",
+      "example": "I am fine, thank you.",
+      "ipa": "/faɪn/"
+    },
+    {
+      "term": "tomorrow",
+      "fa": "فردا",
+      "pos": "adverb",
+      "en": "The day after today.",
+      "example": "See you tomorrow.",
+      "ipa": "/təˈmɒr.əʊ/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "My name is ...",
+      "fa": "اسم من ... است",
+      "note": "برای معرفی کردن خودت."
+    },
+    {
+      "en": "How are you?",
+      "fa": "حالت چطور است؟",
+      "note": "سؤال دوستانه دربارهٔ حال."
+    },
+    {
+      "en": "See you tomorrow",
+      "fa": "فردا می‌بینمت",
+      "note": "خداحافظی برای امروز."
+    },
+    {
+      "en": "Have a nice day",
+      "fa": "روز خوبی داشته باشی",
+      "note": "آرزوی خوبی برای روز کسی."
+    }
+  ]
+}

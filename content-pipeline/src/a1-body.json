@@ -1,0 +1,107 @@
+{
+  "id": "a1-body",
+  "title": "My Body and Health",
+  "titleFa": "بدن و سلامت",
+  "subtitle": "درس مقدماتی · بدن",
+  "cefr": "A1-A2",
+  "accent": "us",
+  "category": "vocabulary",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "اعضای بدن و جمله‌های سادهٔ «درد می‌کند». درس سطح A1.",
+  "tags": [
+    "مقدماتی",
+    "بدن",
+    "سلامت"
+  ],
+  "topics": [
+    "health",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "I have two eyes. I see with my eyes. I have two ears. I hear with my ears. I have one nose and one mouth.",
+      "fa": "من دو چشم دارم. با چشم‌هایم می‌بینم. من دو گوش دارم. با گوش‌هایم می‌شنوم. من یک بینی و یک دهان دارم."
+    },
+    {
+      "en": "I have two hands and ten fingers. I write with my hands. I have two feet and ten toes. I walk with my feet.",
+      "fa": "من دو دست و ده انگشت دارم. با دست‌هایم می‌نویسم. من دو پا و ده انگشت پا دارم. با پاهایم راه می‌روم."
+    },
+    {
+      "en": "My head hurts today. I have a headache. I need to rest. I will drink water and sleep.",
+      "fa": "امروز سرم درد می‌کند. سردرد دارم. باید استراحت کنم. آب می‌نوشم و می‌خوابم."
+    },
+    {
+      "en": "The doctor says: \"You are fine. Drink water and rest.\" I say: \"Thank you, doctor. I feel better now.\"",
+      "fa": "دکتر می‌گوید: «حالت خوب است. آب بخور و استراحت کن.» می‌گویم: «ممنون دکتر. حالا حالم بهتر است.»"
+    }
+  ],
+  "vocab": [
+    {
+      "term": "eye",
+      "fa": "چشم",
+      "pos": "noun",
+      "en": "You see with these.",
+      "example": "I see with my eyes.",
+      "ipa": "/aɪ/"
+    },
+    {
+      "term": "hand",
+      "fa": "دست",
+      "pos": "noun",
+      "en": "The part of your body at the end of your arm.",
+      "example": "I write with my hand.",
+      "ipa": "/hænd/"
+    },
+    {
+      "term": "head",
+      "fa": "سر",
+      "pos": "noun",
+      "en": "The top part of your body.",
+      "example": "My head hurts.",
+      "ipa": "/hed/"
+    },
+    {
+      "term": "hurt",
+      "fa": "درد کردن",
+      "pos": "verb",
+      "en": "To give pain.",
+      "example": "My foot hurts.",
+      "ipa": "/hɜːt/"
+    },
+    {
+      "term": "headache",
+      "fa": "سردرد",
+      "pos": "noun",
+      "en": "A pain in your head.",
+      "example": "I have a headache.",
+      "ipa": "/ˈhed.eɪk/"
+    },
+    {
+      "term": "rest",
+      "fa": "استراحت",
+      "pos": "noun",
+      "en": "Time when you stop working.",
+      "example": "You need to rest.",
+      "ipa": "/rest/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "I have a headache",
+      "fa": "سردرد دارم",
+      "note": "گفتن درد با have."
+    },
+    {
+      "en": "I need to rest",
+      "fa": "باید استراحت کنم",
+      "note": "نیاز به استراحت."
+    },
+    {
+      "en": "I feel better",
+      "fa": "حالم بهتر است",
+      "note": "بهبود حال."
+    }
+  ]
+}

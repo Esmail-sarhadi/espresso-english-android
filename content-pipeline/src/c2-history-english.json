@@ -1,0 +1,132 @@
+{
+  "id": "c2-history-english",
+  "title": "How English Conquered the World",
+  "titleFa": "چگونه انگلیسی جهان را فتح کرد",
+  "subtitle": "درس تسلط · تاریخ زبان",
+  "cefr": "C2",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مقاله‌ای سطح C2 دربارهٔ تاریخ زبان انگلیسی از یک لهجهٔ جزیره‌ای به زبان جهانی. واژگان تاریخ و زبان‌شناسی.",
+  "tags": [
+    "تسلط",
+    "تاریخ",
+    "زبان"
+  ],
+  "topics": [
+    "history",
+    "language"
+  ],
+  "paragraphs": [
+    {
+      "en": "In the year thirteen hundred, English was the spoken language of perhaps four million people on a rainy island, and the language of power in that same island was French. Had a visitor from another continent been asked to predict which European tongue would one day circle the globe, English would have been among the least plausible candidates.",
+      "fa": "در سال هزار و سیصد، انگلیسی زبان گفتار شاید چهار میلیون نفر در جزیره‌ای بارانی بود، و زبان قدرت در همان جزیره فرانسوی بود. اگر از بازدیدکننده‌ای از قاره‌ای دیگر خواسته می‌شد پیش‌بینی کند کدام زبان اروپایی روزی دور زمین می‌چرخد، انگلیسی یکی از کم‌محتمل‌ترین گزینه‌ها می‌بود."
+    },
+    {
+      "en": "Its rise was not a matter of intrinsic superiority, a myth that Victorians found convenient. Languages do not conquer by grammar. English spread because its speakers did: first through trade, then through empire, and finally through an American century in which the world's entertainment, science and commerce came to be conducted in a single tongue.",
+      "fa": "ظهورش موضوع برتری ذاتی نبود؛ افسانه‌ای که ویکتوریایی‌ها مناسب یافتند. زبان‌ها با گرامر فتح نمی‌کنند. انگلیسی گسترش یافت چون گویشورانش گسترش یافتند: اول با تجارت، بعد با امپراتوری، و در نهایت با قرن آمریکایی‌ای که تفریح، علم و بازرگانی جهان به یک زبان واحد انجام شد."
+    },
+    {
+      "en": "Each phase left sediment in the language itself. The vocabulary of law and cuisine is Norman French; the vocabulary of science and technology is heavily Latin and Greek; the short, blunt words of everyday speech are the survivors of Old English, pushed into the kitchen and the stable for two centuries and then emerging with a democratic vigour that no academic tongue could match.",
+      "fa": "هر مرحله رسوبی در خود زبان گذاشت. واژگان حقوق و آشپزی فرانسوی نرمن است؛ واژگان علم و فناوری به‌شدت لاتین و یونانی‌اند؛ و واژه‌های کوتاه و بی‌پردهٔ گفتار روزمره بازمانده‌های انگلیسی کهن‌اند که دو قرن به آشپزخانه و اصطبل رانده شدند و بعد با شکوهی دموکراتیک بیرون آمدند که هیچ زبان دانشگاهی نمی‌توانست با آن رقابت کند."
+    },
+    {
+      "en": "The result is a language of unusual hybridity, and hybridity has consequences. Because English has borrowed so promiscuously, it offers its learners a paradox: a vocabulary that is often familiar from other languages, attached to a spelling system that seems designed by a committee of enemies. The same history that made the language global made it irregular.",
+      "fa": "نتیجه زبانی با دورگگی غیرعادی است، و دورگگی پیامد دارد. چون انگلیسی این‌قدر بی‌بندوبار وام گرفته، برای زبان‌آموزانش تناقضی می‌سازد: واژگانی که اغلب از زبان‌های دیگر آشناست، وصل به نظام املایی‌ای که انگار توسط کمیته‌ای از دشمنان طراحی شده. همان تاریخ که زبان را جهانی کرد، نامنظمش هم کرد."
+    },
+    {
+      "en": "Today, most conversations in English involve no native speakers at all. The language has slipped its moorings and become something closer to infrastructure, a shared protocol rather than a national possession. What happens to a language when its centre no longer holds is one of the more interesting linguistic experiments of our century, and we are all, knowingly or not, participants in it.",
+      "fa": "امروز بیشتر گفتگوهای انگلیسی هیچ گویشور بومی‌ای ندارند. زبان از لنگرگاهش لغزیده و به چیزی نزدیک به زیرساخت تبدیل شده؛ یک پروتکل مشترک، نه مالکیت یک ملت. آنچه برای زبانی می‌افتد که مرکزش دیگر برقرار نمی‌ماند، یکی از جالب‌ترین آزمایش‌های زبانی قرن ماست، و همهٔ ما، آگاه یا ناآگاه، در آن سهیمیم."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "plausible",
+      "fa": "محتمل",
+      "pos": "adjective",
+      "en": "Seeming reasonable or probable.",
+      "example": "English was among the least plausible candidates.",
+      "ipa": "/ˈplɔːzəbl/"
+    },
+    {
+      "term": "intrinsic",
+      "fa": "ذاتی",
+      "pos": "adjective",
+      "en": "Belonging to something by its nature.",
+      "example": "There was no intrinsic superiority.",
+      "ipa": "/ɪnˈtrɪnsɪk/"
+    },
+    {
+      "term": "sediment",
+      "fa": "رسوب",
+      "pos": "noun",
+      "en": "Matter that settles at the bottom; traces left behind.",
+      "example": "Each phase left sediment in the language.",
+      "ipa": "/ˈsedɪmənt/"
+    },
+    {
+      "term": "blunt",
+      "fa": "بی‌پرده",
+      "pos": "adjective",
+      "en": "Direct; without decoration.",
+      "example": "The blunt words of everyday speech.",
+      "ipa": "/blʌnt/"
+    },
+    {
+      "term": "hybridity",
+      "fa": "دورگگی",
+      "pos": "noun",
+      "en": "The state of being mixed from different sources.",
+      "example": "A language of unusual hybridity.",
+      "ipa": "/ˈhaɪbrɪdəti/"
+    },
+    {
+      "term": "promiscuously",
+      "fa": "بی‌بندوبار",
+      "pos": "adverb",
+      "en": "Without careful selection; indiscriminately.",
+      "example": "It has borrowed so promiscuously.",
+      "ipa": "/prəˈmɪskjuəsli/"
+    },
+    {
+      "term": "paradox",
+      "fa": "تناقض",
+      "pos": "noun",
+      "en": "A statement that seems contradictory but may be true.",
+      "example": "It offers learners a paradox.",
+      "ipa": "/ˈpærədɒks/"
+    },
+    {
+      "term": "protocol",
+      "fa": "پروتکل",
+      "pos": "noun",
+      "en": "A standard procedure shared by a system.",
+      "example": "English has become a shared protocol.",
+      "ipa": "/ˈprəʊtəkɒl/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "a matter of",
+      "fa": "موضوعِ",
+      "note": "دربارهٔ بودن."
+    },
+    {
+      "en": "slip its moorings",
+      "fa": "از لنگرگاه لغزیدن",
+      "note": "استعاره: از خاستگاه جدا شدن."
+    },
+    {
+      "en": "the centre does not hold",
+      "fa": "مرکز برقرار نمی‌ماند",
+      "note": "فروپاشی نظم مرکزی."
+    },
+    {
+      "en": "knowingly or not",
+      "fa": "آگاه یا ناآگاه",
+      "note": "مستقل از آگاهی."
+    }
+  ]
+}

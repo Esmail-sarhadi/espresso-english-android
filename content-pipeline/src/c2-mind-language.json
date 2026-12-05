@@ -1,0 +1,132 @@
+{
+  "id": "c2-mind-language",
+  "title": "Does Language Shape Thought?",
+  "titleFa": "آیا زبان تفکر را شکل می‌دهد؟",
+  "subtitle": "درس تسلط · زبان‌شناسی",
+  "cefr": "C2",
+  "accent": "us",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مقاله‌ای سطح C2 دربارهٔ فرضیهٔ ساپیر-ورف و شواهد جدید. واژگان علمی و زبان‌شناسی.",
+  "tags": [
+    "تسلط",
+    "زبان‌شناسی",
+    "تفکر"
+  ],
+  "topics": [
+    "language",
+    "psychology"
+  ],
+  "paragraphs": [
+    {
+      "en": "The idea that your language determines what you can think is an old and seductive one. In its strong form, known as linguistic determinism, it claims that speakers of different languages inhabit different mental worlds, trapped behind the walls of their grammar. It is a beautiful theory, and like many beautiful theories it turns out to be largely wrong, though wrong in illuminating ways.",
+      "fa": "این ایده که زبان تو تعیین می‌کند چه چیزهایی می‌توانی فکر کنی، ایده‌ای قدیمی و فریبنده است. در شکل قوی‌اش، که جبرگرایی زبانی نام دارد، مدعی است گویشوران زبان‌های مختلف در جهان‌های ذهنی متفاوت ساکن‌اند، پشت دیوارهای گرامرشان گرفتار. نظریهٔ زیبایی است، و مثل بسیاری از نظریه‌های زیبا، معلوم می‌شود که عمدتاً غلط است؛ هرچند به شیوه‌های روشنگرانه غلط."
+    },
+    {
+      "en": "The strong version collapsed under the weight of evidence. Speakers of languages without a future tense still plan for retirement; speakers of languages without separate words for blue and green can still tell the colours apart when asked. Human cognition, it appears, is far too useful to be held hostage by vocabulary.",
+      "fa": "نسخهٔ قوی زیر وزن شواهد فروپاشید. گویشوران زبان‌هایی بدون زمان آینده هنوز برای بازنشستگی برنامه‌ریزی می‌کنند؛ گویشوران زبان‌هایی بدون واژه‌های جداگانهٔ آبی و سبز هنوز وقتی از آن‌ها خواسته می‌شود رنگ‌ها را از هم تشخیص می‌دهند. شناخت انسانی، چنان‌که معلوم می‌شود، زیادی مفید است که گروگان واژگان بماند."
+    },
+    {
+      "en": "But a weaker claim has proven remarkably resilient: that language influences thought, making certain distinctions easier to notice or certain ideas more natural to entertain. Russian speakers, who must mark whether a glass is on or off a table, are faster at noticing changes of position. Speakers of languages that use cardinal directions rather than left and right maintain a near-constant sense of orientation that would astonish most Westerners.",
+      "fa": "اما ادعای ضعیف‌تر به‌طرز چشمگیری تاب‌آور بوده: اینکه زبان بر تفکر تأثیر می‌گذارد و تشخیص بعضی تمایزها یا تصور بعضی ایده‌ها را طبیعی‌تر می‌کند. گویشوران روسی که باید مشخص کنند لیوان روی میز است یا خارج از آن، در تشخیص تغییر موقعیت سریع‌ترند. گویشوران زبان‌هایی که به‌جای چپ و راست از جهت‌های جغرافیایی استفاده می‌کنند، حس جهت‌یابی تقریباً ثابتی دارند که بیشتر غربی‌ها را حیرت‌زده می‌کند."
+    },
+    {
+      "en": "The honest answer to the title's question is therefore neither yes nor no, but a more interesting perhaps. Language is less a prison than a set of habits of attention, a way of training the eye toward certain differences and away from others. Those habits can be overridden, but overriding them costs effort, and we rarely bother unless something important is at stake.",
+      "fa": "پس پاسخ صادقانه به پرسش عنوان، نه بله است و نه نه، بلکه شایدِ جالب‌تری است. زبان کمتر زندان است و بیشتر مجموعه‌ای از عادت‌های توجه؛ روشی برای تمرین چشم به‌سوی تفاوت‌های خاص و دور از بقیه. آن عادت‌ها را می‌توان نادیده گرفت، ولی نادیده گرفتنشان هزینه دارد، و به‌ندرت زحمتش را می‌کشیم مگر اینکه چیز مهمی در خطر باشد."
+    },
+    {
+      "en": "For the language learner, this is quietly liberating news. You do not need a new brain to think in English; you need new habits, and habits are built the way all habits are built, by attention repeated until it becomes involuntary. Fluency, in this light, is not a second soul. It is a second set of things your mind notices without being asked.",
+      "fa": "برای زبان‌آموز، این خبر به‌طرز آرامش‌بخشی رهایی‌بخش است. برای انگلیسی فکر کردن به مغز تازه نیاز نداری؛ به عادت‌های تازه نیاز داری، و عادت‌ها همان‌طور ساخته می‌شوند که همهٔ عادت‌ها: با توجهی که آن‌قدر تکرار شود تا ناخواسته شود. روانی از این منظر روح دوم نیست. مجموعهٔ دومی است از چیزهایی که ذهنت بدون اینکه بخواهی متوجهشان می‌شود."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "seductive",
+      "fa": "فریبنده",
+      "pos": "adjective",
+      "en": "Very attractive in a tempting way.",
+      "example": "The idea is an old and seductive one.",
+      "ipa": "/sɪˈdʌktɪv/"
+    },
+    {
+      "term": "determinism",
+      "fa": "جبرگرایی",
+      "pos": "noun",
+      "en": "The theory that one thing controls another.",
+      "example": "This is known as linguistic determinism.",
+      "ipa": "/dɪˈtɜːmɪnɪzəm/"
+    },
+    {
+      "term": "inhabit",
+      "fa": "ساکن بودن",
+      "pos": "verb",
+      "en": "To live in a place.",
+      "example": "They inhabit different mental worlds.",
+      "ipa": "/ɪnˈhæbɪt/"
+    },
+    {
+      "term": "collapse",
+      "fa": "فروپاشیدن",
+      "pos": "verb",
+      "en": "To fail completely.",
+      "example": "The strong version collapsed under the evidence.",
+      "ipa": "/kəˈlæps/"
+    },
+    {
+      "term": "hostage",
+      "fa": "گروگان",
+      "pos": "noun",
+      "en": "A person held prisoner to force demands.",
+      "example": "Cognition is too useful to be held hostage.",
+      "ipa": "/ˈhɒstɪdʒ/"
+    },
+    {
+      "term": "cardinal directions",
+      "fa": "جهت‌های اصلی",
+      "pos": "noun",
+      "en": "North, south, east and west.",
+      "example": "They use cardinal directions rather than left and right.",
+      "ipa": "/ˈkɑːdɪnəl dəˈrekʃənz/"
+    },
+    {
+      "term": "override",
+      "fa": "نادیده گرفتن",
+      "pos": "verb",
+      "en": "To use authority to ignore a rule or habit.",
+      "example": "Those habits can be overridden.",
+      "ipa": "/ˌəʊvəˈraɪd/"
+    },
+    {
+      "term": "involuntary",
+      "fa": "ناخواسته",
+      "pos": "adjective",
+      "en": "Done without intention.",
+      "example": "Attention becomes involuntary.",
+      "ipa": "/ɪnˈvɒləntri/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "under the weight of",
+      "fa": "زیر وزنِ",
+      "note": "تحت فشار شواهد."
+    },
+    {
+      "en": "tell apart",
+      "fa": "از هم تشخیص دادن",
+      "note": "تمایز قائل شدن."
+    },
+    {
+      "en": "at stake",
+      "fa": "در خطر بودن",
+      "note": "چیز مهمی که ممکن است از دست برود."
+    },
+    {
+      "en": "in this light",
+      "fa": "از این منظر",
+      "note": "با این دید و تفسیر."
+    }
+  ]
+}

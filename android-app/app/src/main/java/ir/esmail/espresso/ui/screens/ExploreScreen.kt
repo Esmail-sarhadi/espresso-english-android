@@ -56,11 +56,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -70,9 +73,11 @@ import ir.esmail.espresso.data.ContentBundle
 import ir.esmail.espresso.data.Episode
 import ir.esmail.espresso.data.ExternalRef
 import ir.esmail.espresso.data.PodcastRef
+import ir.esmail.espresso.R
 import ir.esmail.espresso.tour.A
 import ir.esmail.espresso.tour.tourAnchor
 import ir.esmail.espresso.ui.Fa
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.ui.components.EpisodeCard
 import ir.esmail.espresso.ui.components.LevelBadge
 import ir.esmail.espresso.ui.components.SectionTitle
@@ -95,6 +100,27 @@ internal data class CategoryItem(
     val color: Color,
     val onClick: () -> Unit,
 )
+
+/** Maps a category id to its glossy 3D icon pair (dark, light). */
+internal fun categoryArt(id: String): Pair<Int, Int>? = when (id) {
+    "vocab" -> R.drawable.ic3d_vocab to R.drawable.ic3d_vocab_light
+    "podcasts", "podcast" -> R.drawable.ic3d_podcasts to R.drawable.ic3d_podcasts_light
+    "phrases" -> R.drawable.ic3d_phrases to R.drawable.ic3d_phrases_light
+    "grammar" -> R.drawable.ic3d_grammar to R.drawable.ic3d_grammar_light
+    "speaking", "talk" -> R.drawable.ic3d_conversation to R.drawable.ic3d_conversation_light
+    "stories" -> R.drawable.ic3d_stories to R.drawable.ic3d_stories_light
+    "pronunciation" -> R.drawable.ic3d_mic to R.drawable.ic3d_mic_light
+    "music" -> R.drawable.ic3d_music to R.drawable.ic3d_music_light
+    "film" -> R.drawable.ic3d_film to R.drawable.ic3d_film_light
+    "animation" -> R.drawable.ic3d_animation to R.drawable.ic3d_animation_light
+    "documentary" -> R.drawable.ic3d_documentary to R.drawable.ic3d_documentary_light
+    "kids" -> R.drawable.ic3d_kids to R.drawable.ic3d_kids_light
+    "exam" -> R.drawable.ic3d_exam to R.drawable.ic3d_exam_light
+    "business" -> R.drawable.ic3d_business to R.drawable.ic3d_business_light
+    "books" -> R.drawable.ic3d_books to R.drawable.ic3d_books_light
+    "all" -> R.drawable.ic3d_explore to R.drawable.ic3d_explore_light
+    else -> null
+}
 
 private val LEVELS = listOf(
     LevelInfo("A1", "مبتدی", "Beginner", Color(0xFF57C785)),
@@ -120,6 +146,7 @@ fun ExploreScreen(
     onOpenSearch: () -> Unit,
     onOpenPodcasts: () -> Unit,
     onOpenRoleplay: () -> Unit,
+    onOpenConversations: () -> Unit = {},
     onOpenSongs: () -> Unit,
     onOpenSpeak: () -> Unit,
     onOpenEpisode: (Episode) -> Unit,
@@ -140,7 +167,7 @@ fun ExploreScreen(
         CategoryItem("grammar", "گرامر", "${Fa.num(bundle.episodes.count { it.category == "grammar" })} درس کاربردی", Icons.Rounded.School, palette.accent) {
             onOpenLibraryFilter("category", "grammar")
         },
-        CategoryItem("speaking", "تمرین مکالمه", "۴ سناریو با تشخیص گفتار", Icons.Rounded.Forum, palette.mint, onOpenRoleplay),
+        CategoryItem("speaking", "تمرین مکالمه", "۴۰۰ تمرین کوتاه با بازخورد", Icons.Rounded.Forum, palette.mint, onOpenConversations),
         CategoryItem("stories", "داستان و کتاب", "${Fa.num(stories.size)} داستان سطح‌بندی‌شده", Icons.Rounded.AutoStories, palette.mint) {
             onOpenLibraryFilter("collection", "stories")
         },
@@ -182,6 +209,17 @@ fun ExploreScreen(
                     tint = palette.accent,
                 )
             }
+        }
+
+        item {
+            SectionArtBanner(
+                art = R.drawable.art_explore,
+                artLight = R.drawable.art_explore_light,
+                title = "از هر سطحی که هستی، از همین‌جا شروع کن",
+                subtitle = "درس، داستان، مکالمه و پادکست؛ همه با سطح واقعی CEFR",
+                modifier = Modifier.padding(horizontal = 18.dp),
+                height = 132,
+            )
         }
 
         item {
@@ -243,6 +281,16 @@ fun ExploreScreen(
                             icon = Icons.Rounded.Forum,
                             color = palette.coral,
                             onClick = onOpenRoleplay,
+                        )
+                    }
+                    item {
+                        CourseCard(
+                            title = "۴۰۰ تمرین مکالمه",
+                            subtitle = "تمرین کوتاه با بازخورد واژه‌به‌واژه",
+                            meta = "${Fa.num(bundle.conversations.size)} تمرین · A1 تا C2",
+                            icon = Icons.Rounded.RecordVoiceOver,
+                            color = palette.sky,
+                            onClick = onOpenConversations,
                         )
                     }
                     item {
@@ -439,6 +487,23 @@ private fun LevelTile(level: LevelInfo, count: Int, modifier: Modifier = Modifie
                 color = if (available) ink else palette.textTertiary,
             )
             Spacer(Modifier.weight(1f))
+            val levelArt: Pair<Int, Int>? = when (level.cefr) {
+                "A1" -> R.drawable.ic3d_vocab to R.drawable.ic3d_vocab_light
+                "A2" -> R.drawable.ic3d_stories to R.drawable.ic3d_stories_light
+                "B1" -> R.drawable.ic3d_conversation to R.drawable.ic3d_conversation_light
+                "B2" -> R.drawable.ic3d_podcasts to R.drawable.ic3d_podcasts_light
+                "C1" -> R.drawable.ic3d_grammar to R.drawable.ic3d_grammar_light
+                "C2" -> R.drawable.ic3d_exam to R.drawable.ic3d_exam_light
+                else -> null
+            }
+            if (levelArt != null && available) {
+                Image(
+                    painter = painterResource(if (palette.isDark) levelArt.first else levelArt.second),
+                    contentDescription = null,
+                    modifier = Modifier.size(30.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+            }
             Text(
                 text = level.en,
                 style = MaterialTheme.typography.labelSmall,
@@ -490,12 +555,28 @@ private fun CourseCard(
                     ),
                 ),
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.size(38.dp).align(Alignment.CenterStart).padding(start = 16.dp),
-            )
+            val courseArt: Pair<Int, Int>? = when (title) {
+                "قصه‌های کوتاه" -> R.drawable.ic3d_stories to R.drawable.ic3d_stories_light
+                "مکالمه و نقش‌آفرینی" -> R.drawable.ic3d_conversation to R.drawable.ic3d_conversation_light
+                "۴۰۰ تمرین مکالمه" -> R.drawable.ic3d_mic to R.drawable.ic3d_mic_light
+                "واژگان در بافت" -> R.drawable.ic3d_vocab to R.drawable.ic3d_vocab_light
+                "گرامر کاربردی" -> R.drawable.ic3d_grammar to R.drawable.ic3d_grammar_light
+                else -> null
+            }
+            if (courseArt != null) {
+                Image(
+                    painter = painterResource(if (palette.isDark) courseArt.first else courseArt.second),
+                    contentDescription = null,
+                    modifier = Modifier.size(56.dp).align(Alignment.CenterStart).padding(start = 14.dp),
+                )
+            } else {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = color,
+                    modifier = Modifier.size(38.dp).align(Alignment.CenterStart).padding(start = 16.dp),
+                )
+            }
             Box(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -549,7 +630,16 @@ internal fun PopularCategoryTile(item: CategoryItem, modifier: Modifier = Modifi
                 .background(Brush.linearGradient(listOf(item.color, item.color.copy(alpha = 0.65f)))),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(item.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(21.dp))
+            val art = categoryArt(item.id)
+            if (art != null) {
+                Image(
+                    painter = painterResource(if (palette.isDark) art.first else art.second),
+                    contentDescription = null,
+                    modifier = Modifier.size(32.dp),
+                )
+            } else {
+                Icon(item.icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(21.dp))
+            }
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {

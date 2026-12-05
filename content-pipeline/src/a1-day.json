@@ -1,0 +1,107 @@
+{
+  "id": "a1-day",
+  "title": "My Daily Routine",
+  "titleFa": "روزشم من",
+  "subtitle": "درس مقدماتی · زندگی روزمره",
+  "cefr": "A1-A2",
+  "accent": "gb",
+  "category": "conversation",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "یک روز ساده از صبح تا شب با فعل‌های پایه. درس سطح A1.",
+  "tags": [
+    "مقدماتی",
+    "روزشم",
+    "فعل"
+  ],
+  "topics": [
+    "daily",
+    "routine"
+  ],
+  "paragraphs": [
+    {
+      "en": "I wake up at seven o'clock. I get up and wash my face. I eat breakfast at half past seven.",
+      "fa": "ساعت هفت بیدار می‌شوم. بلند می‌شوم و صورتم را می‌شویم. ساعت هفت و نیم صبحانه می‌خورم."
+    },
+    {
+      "en": "I go to work at eight. I start work at nine. I work until five o'clock.",
+      "fa": "ساعت هشت به کار می‌روم. ساعت نه کارم را شروع می‌کنم. تا ساعت پنج کار می‌کنم."
+    },
+    {
+      "en": "I come home at six. I cook dinner. I eat dinner with my family at seven.",
+      "fa": "ساعت شش به خانه می‌آیم. شام می‌پزم. ساعت هفت شام را با خانواده‌ام می‌خورم."
+    },
+    {
+      "en": "In the evening I watch TV or read a book. I go to bed at eleven. I sleep for eight hours.",
+      "fa": "عصر تلویزیون می‌بینم یا کتاب می‌خوانم. ساعت یازده می‌خوابم. هشت ساعت می‌خوابم."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "wake up",
+      "fa": "بیدار شدن",
+      "pos": "phrasal verb",
+      "en": "To stop sleeping.",
+      "example": "I wake up at seven.",
+      "ipa": "/weɪk ʌp/"
+    },
+    {
+      "term": "get up",
+      "fa": "بلند شدن",
+      "pos": "phrasal verb",
+      "en": "To stand up after sleeping.",
+      "example": "I get up early.",
+      "ipa": "/ɡet ʌp/"
+    },
+    {
+      "term": "go to work",
+      "fa": "به کار رفتن",
+      "pos": "verb phrase",
+      "en": "To leave home for your job.",
+      "example": "I go to work by bus.",
+      "ipa": "/ɡəʊ tə wɜːk/"
+    },
+    {
+      "term": "cook",
+      "fa": "آشپزی کردن",
+      "pos": "verb",
+      "en": "To make food with heat.",
+      "example": "I cook dinner.",
+      "ipa": "/kʊk/"
+    },
+    {
+      "term": "come home",
+      "fa": "به خانه آمدن",
+      "pos": "verb phrase",
+      "en": "To return to your house.",
+      "example": "I come home at six.",
+      "ipa": "/kʌm həʊm/"
+    },
+    {
+      "term": "go to bed",
+      "fa": "به رختخواب رفتن",
+      "pos": "verb phrase",
+      "en": "To get into bed to sleep.",
+      "example": "I go to bed at eleven.",
+      "ipa": "/ɡəʊ tə bed/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "wake up / get up",
+      "fa": "بیدار شدن / بلند شدن",
+      "note": "اول بیدار می‌شوی، بعد بلند می‌شوی."
+    },
+    {
+      "en": "half past seven",
+      "fa": "هفت و نیم",
+      "note": "سی دقیقه بعد از ساعت."
+    },
+    {
+      "en": "go to bed",
+      "fa": "به رختخواب رفتن",
+      "note": "برای خواب."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "story-017",
+  "title": "The Mountain Call",
+  "titleFa": "صدای کوه",
+  "subtitle": "داستان کوتاه · کوهستان",
+  "cefr": "B2-C1",
+  "accent": "us",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "کوهنوردی تنها صدای کمک ضعیفی می‌شنود و باید تصمیم سختی بگیرد. داستان مهیج سطح B2 دربارهٔ شجاعت در طبیعت.",
+  "tags": [
+    "داستان کوتاه",
+    "کوهستان",
+    "شجاعت"
+  ],
+  "topics": [
+    "story",
+    "nature"
+  ],
+  "paragraphs": [
+    {
+      "en": "The trail to Eagle Ridge was supposed to be empty in late October. Amir had chosen it for exactly that reason. He wanted silence, the clean cold air, and the company of his own thoughts. By noon he was above the tree line, and that was when he heard it: a sound that did not belong to the mountain.",
+      "fa": "مسیر عقاب‌ریج در اواخر اکتبر باید خلوت می‌بود. امیر دقیقاً به همین دلیل انتخابش کرده بود. سکوت، هوای سرد تمیز و هم‌نشینی افکار خودش را می‌خواست. تا ظهر بالای خط درختان بود، و همان‌جا بود که صدایی شنید: صدایی که به کوه تعلق نداشت."
+    },
+    {
+      "en": "It came again, thin as paper: a voice, calling for help. Amir stopped. The sensible thing was to go back down and call the rescue team. But the voice was weak, and the sun was already sliding behind the ridge. If he left now, the voice might not last until morning.",
+      "fa": "دوباره آمد، نازک مثل کاغذ: صدایی که کمک می‌خواست. امیر ایستاد. کار عاقلانه این بود که برگردد پایین و به تیم نجات خبر بدهد. اما صدا ضعیف بود و خورشید داشت پشت خط‌الرأس می‌لغزید. اگر الان می‌رفت، شاید صدا تا صبح دوام نمی‌آورد."
+    },
+    {
+      "en": "He followed the sound along a narrow ledge, marking his way with stones. Twenty minutes later he found the source: a young climber, pinned under a fallen rock shelf, her leg trapped, her lips blue with cold. She had been there since dawn.",
+      "fa": "صدا را در امتداد یک طاقچهٔ باریک دنبال کرد و مسیر را با سنگ نشانه گذاشت. بیست دقیقه بعد سرچشمهٔ صدا را یافت: کوهنورد جوانی که زیر یک تخته‌سنگ افتاده گیر کرده بود؛ پایش محبوس بود و لب‌هایش از سرما کبود شده بود. از سپیده‌دم آنجا بود."
+    },
+    {
+      "en": "Amir could not move the rock alone. So he did what he could: he covered her with his jacket, built a small wind wall, and talked to her for six hours, telling stories about cities and sea, keeping her awake. The rescue team reached them at midnight. In the hospital, the doctor said the two things that saved her were the shelter and the voice. \"You were lucky to find her,\" they told Amir. \"No,\" he said. \"I was lucky to listen.\"",
+      "fa": "امیر به‌تنهایی نمی‌توانست سنگ را حرکت بدهد. پس هر کاری از دستش برمی‌آمد کرد: او را با کاپشنش پوشاند، دیوار بادگیر کوچکی ساخت و شش ساعت برایش حرف زد؛ قصه‌های شهرها و دریا را گفت و بیدار نگهش داشت. تیم نجات نیمه‌شب رسیدند. در بیمارستان، دکتر گفت دو چیز نجاتش داده: پناهگاه و صدا. «شانس آوردی پیدایش کردی،» به امیر گفتند. «نه،» گفت. «شانس آوردم که گوش دادم.»"
+    }
+  ],
+  "vocab": [
+    {
+      "term": "trail",
+      "fa": "مسیر پیاده‌روی",
+      "pos": "noun",
+      "en": "A path through the countryside.",
+      "example": "The trail goes up the mountain.",
+      "ipa": "/treɪl/"
+    },
+    {
+      "term": "tree line",
+      "fa": "خط درختان",
+      "pos": "noun",
+      "en": "The height above which trees cannot grow.",
+      "example": "We camped above the tree line.",
+      "ipa": "/ˈtriː laɪn/"
+    },
+    {
+      "term": "ledge",
+      "fa": "طاقچهٔ سنگی",
+      "pos": "noun",
+      "en": "A narrow shelf of rock on a mountain.",
+      "example": "He stood on a narrow ledge.",
+      "ipa": "/ledʒ/"
+    },
+    {
+      "term": "pinned",
+      "fa": "گیرکرده",
+      "pos": "adjective",
+      "en": "Held down so that movement is impossible.",
+      "example": "Her leg was pinned under the rock.",
+      "ipa": "/pɪnd/"
+    },
+    {
+      "term": "rescue team",
+      "fa": "تیم نجات",
+      "pos": "noun",
+      "en": "People trained to save others.",
+      "example": "The rescue team arrived at night.",
+      "ipa": "/ˈres.kjuː tiːm/"
+    },
+    {
+      "term": "shelter",
+      "fa": "پناهگاه",
+      "pos": "noun",
+      "en": "A place that protects from weather.",
+      "example": "They built a small shelter.",
+      "ipa": "/ˈʃel.tər/"
+    },
+    {
+      "term": "mark the way",
+      "fa": "مسیر را نشانه‌گذاری کردن",
+      "pos": "verb phrase",
+      "en": "To leave signs so you can find the way back.",
+      "example": "He marked the way with stones.",
+      "ipa": "/mɑːk ðə weɪ/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "thin as paper",
+      "fa": "نازک مثل کاغذ",
+      "note": "تشبیه برای صدای ضعیف."
+    },
+    {
+      "en": "did what he could",
+      "fa": "هر کاری از دستش برمی‌آمد کرد",
+      "note": "تلاش در حد توان."
+    },
+    {
+      "en": "keeping her awake",
+      "fa": "بیدار نگه‌داشتن او",
+      "note": "جلوگیری از خوابیدن در سرما."
+    }
+  ]
+}

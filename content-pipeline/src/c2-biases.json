@@ -1,0 +1,132 @@
+{
+  "id": "c2-biases",
+  "title": "The Hidden Architecture of Bias",
+  "titleFa": "معماری پنهان سوگیری",
+  "subtitle": "درس تسلط · روانشناسی",
+  "cefr": "C2",
+  "accent": "us",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مقاله‌ای سطح C2 دربارهٔ سوگیری‌های شناختی و اینکه چرا ذهن ما راه‌بندها را دوست دارد. واژگان روانشناسی و استدلال.",
+  "tags": [
+    "تسلط",
+    "روانشناسی",
+    "تفکر"
+  ],
+  "topics": [
+    "psychology",
+    "thinking"
+  ],
+  "paragraphs": [
+    {
+      "en": "The mind is not a camera. It is a builder, and like all builders it works from blueprints it never shows the client. Those blueprints, which psychologists call heuristics, are the hidden architecture of thought: the shortcuts that let us decide in seconds what would otherwise take a lifetime of analysis.",
+      "fa": "ذهن دوربین نیست. سازنده است، و مثل همهٔ سازنده‌ها از نقشه‌هایی کار می‌کند که هرگز به کارفرما نشان نمی‌دهد. آن نقشه‌ها، که روانشناسان اکتشافی می‌نامیدندشان، معماری پنهان تفکرند: میان‌برهایی که به ما اجازه می‌دهند در چند ثانیه تصمیمی بگیریم که تحلیلش یک عمر طول می‌کشید."
+    },
+    {
+      "en": "For most of human history this was an excellent bargain. A hunter who hesitated to decide whether a rustle in the grass was wind or predator did not remain in the gene pool. Speed mattered more than precision, and the system that optimized for speed bequeathed to us a set of instincts that are superbly adapted to the savanna and chronically miscalibrated for the modern world.",
+      "fa": "برای بیشتر تاریخ بشر این معاملهٔ عالی بود. شکارچی‌ای که در تصمیم دربارهٔ اینکه خش‌خش علف باد است یا شکارگر تردید می‌کرد، در استخالهٔ ژنی باقی نمی‌ماند. سرعت مهم‌تر از دقت بود، و سیستمی که برای سرعت بهینه شده بود، مجموعه‌ای غریزه به ما رسید که فوق‌العاده با ساوان سازگار و به‌طور مزمن برای دنیای مدرن بدتنظیم است."
+    },
+    {
+      "en": "Consider confirmation bias, the tendency to embrace evidence that flatters our existing beliefs and to interrogate evidence that threatens them with a skepticism we never apply to our own side. It is not a failure of intelligence; brilliant people are often brilliantly biased, precisely because they possess the rhetorical resources to defend the conclusions they started with.",
+      "fa": "به سوگیری تأیید توجه کنید؛ گرایش به در آغوش گرفتن شواهدی که باورهای موجودمان را می‌ستایند و بازجویی شواهدی که تهدیدشان می‌کنند با شکاکیتی که هرگز به طرف خودمان اعمال نمی‌کنیم. این شکست هوش نیست؛ آدم‌های درخشان اغلب درخشانانه سوگیرند، دقیقاً چون منابع بلاغی برای دفاع از نتیجه‌ای که از اول با آن شروع کرده بودند دارند."
+    },
+    {
+      "en": "What makes these biases so durable is that they feel like perception rather than reasoning. We do not experience ourselves as deciding to trust a familiar face; we simply find it trustworthy. The shortcut is invisible, and an invisible process cannot be inspected by the very mind it inhabits. This is why introspection, however sincere, is such an unreliable guide to our own motives.",
+      "fa": "آنچه این سوگیری‌ها را این‌قدر ماندگار می‌کند این است که مثل ادراک حس می‌شوند، نه استدلال. خودمان را در حال تصمیم به اعتماد به چهره‌ای آشنا تجربه نمی‌کنیم؛ صرفاً آن را قابل اعتماد می‌یابیم. میان‌بر نامرئی است، و فرایندی نامرئی را همان ذهنی که در آن ساکن است نمی‌تواند بازرسی کند. به همین دلیل درون‌نگری، هرقدر هم صمیمانه، راهنمای غیرقابل اعتمادی برای انگیزه‌های خودمان است."
+    },
+    {
+      "en": "The remedy is not to abolish heuristics, which would be like abolishing gravity, but to design environments in which our biases are less consequential. Checklists, blind auditions, preregistered trials and adversarial review are all architectures of humility: they accept that the builder cannot be trusted and so they constrain the blueprint instead.",
+      "fa": "چارهٔ کار حذف اکتشافی‌ها نیست، که مثل حذف جاذبه است، بلکه طراحی محیط‌هایی است که در آن‌ها سوگیری‌های ما پیامد کمتری دارند. چک‌لیست‌ها، آزمون‌های کور، کارآزمایی‌های پیش‌ثبت‌شده و بازبینی خصمانه همگی معماری‌های فروتنی‌اند: می‌پذیرند که به سازنده نمی‌توان اعتماد کرد، پس به‌جایش نقشه را محدود می‌کنند."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "blueprint",
+      "fa": "نقشه",
+      "pos": "noun",
+      "en": "A detailed plan for building something.",
+      "example": "The mind works from hidden blueprints.",
+      "ipa": "/ˈbluːprɪnt/"
+    },
+    {
+      "term": "heuristic",
+      "fa": "اکتشافی",
+      "pos": "noun",
+      "en": "A mental shortcut for fast decisions.",
+      "example": "Psychologists call these shortcuts heuristics.",
+      "ipa": "/jʊəˈrɪstɪk/"
+    },
+    {
+      "term": "bequeath",
+      "fa": "به ارث گذاشتن",
+      "pos": "verb",
+      "en": "To pass on to those who come after.",
+      "example": "It bequeathed to us a set of instincts.",
+      "ipa": "/bɪˈkwiːð/"
+    },
+    {
+      "term": "miscalibrated",
+      "fa": "بدتنظیم",
+      "pos": "adjective",
+      "en": "Adjusted incorrectly for the situation.",
+      "example": "Our instincts are miscalibrated for the modern world.",
+      "ipa": "/ˌmɪsˈkælɪbreɪtɪd/"
+    },
+    {
+      "term": "skepticism",
+      "fa": "شکاکیت",
+      "pos": "noun",
+      "en": "An attitude of doubting claims.",
+      "example": "We apply skepticism only to the other side.",
+      "ipa": "/ˈskeptɪsɪzəm/"
+    },
+    {
+      "term": "durable",
+      "fa": "ماندگار",
+      "pos": "adjective",
+      "en": "Lasting a long time.",
+      "example": "These biases are remarkably durable.",
+      "ipa": "/ˈdjʊərəbl/"
+    },
+    {
+      "term": "introspection",
+      "fa": "درون‌نگری",
+      "pos": "noun",
+      "en": "Examining your own thoughts and feelings.",
+      "example": "Introspection is an unreliable guide.",
+      "ipa": "/ˌɪntrəˈspekʃn/"
+    },
+    {
+      "term": "adversarial",
+      "fa": "خصمانه",
+      "pos": "adjective",
+      "en": "Involving opposition or challenge.",
+      "example": "Adversarial review exposes weak reasoning.",
+      "ipa": "/ˌædvəˈseəriəl/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "the gene pool",
+      "fa": "استخالهٔ ژنی",
+      "note": "کل ژن‌های یک جمعیت."
+    },
+    {
+      "en": "optimize for",
+      "fa": "بهینه کردن برای",
+      "note": "طراحی برای بهترین نتیجه در یک معیار."
+    },
+    {
+      "en": "flatter our beliefs",
+      "fa": "باورهایمان را ستودن",
+      "note": "شواهد موافق که به ما حس خوب می‌دهند."
+    },
+    {
+      "en": "constrain",
+      "fa": "محدود کردن",
+      "note": "اعمال محدودیت."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": "c2-translation",
+  "title": "The Impossible Art of Translation",
+  "titleFa": "هنر ناممکن ترجمه",
+  "subtitle": "درس تسلط · زبان",
+  "cefr": "C2",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "مقاله‌ای سطح C2 دربارهٔ اینکه چرا ترجمهٔ کامل ممکن نیست و چرا باز هم ارزشش را دارد. واژگان ادبی و زبان‌شناسی.",
+  "tags": [
+    "تسلط",
+    "زبان",
+    "ادبیات"
+  ],
+  "topics": [
+    "language",
+    "culture"
+  ],
+  "paragraphs": [
+    {
+      "en": "Every act of translation begins with an admission of defeat. The translator confronts a sentence that has grown in one soil and is asked to transplant it into another, knowing that some part of its meaning lives in the roots and will not survive the journey. What we celebrate as fidelity is, more often, a skilful negotiation of loss.",
+      "fa": "هر عمل ترجمه با اعترافی به شکست آغاز می‌شود. مترجم با جمله‌ای روبه‌رو می‌شود که در خاکی روییده و از او خواسته شده به خاکی دیگر جابه‌جااش کند، در حالی که می‌داند بخشی از معنایش در ریشه‌ها زندگی می‌کند و از این سفر جان به در نمی‌برد. آنچه ما به آن وفاداری می‌گوییم، بیشتر اوقات مذاکرهٔ ماهرانه‌ای با از دست دادن است."
+    },
+    {
+      "en": "Consider the English word home. A dictionary offers casa, maison, dom, yet each of these carries a different constellation of associations. Dom in Polish whispers of family lineage; home in English smuggles in a peculiar Anglophone sentimentality about hearth and privacy. The translator must choose which layer of the word to preserve and, inevitably, which to sacrifice.",
+      "fa": "به واژهٔ انگلیسی home توجه کنید. فرهنگ لغت casa، maison و dom پیشنهاد می‌دهد، اما هر کدام صورت‌فلکی متفاوتی از تداعی‌ها حمل می‌کند. dom در لهستانی از تبار خانوادگی نجوا می‌کند؛ home در انگلیسی احساسات خاص انگلیسی‌زبانانه‌ای دربارهٔ اجاق و حریم خصوصی قاچاق می‌کند. مترجم باید انتخاب کند کدام لایهٔ واژه را نگه دارد و ناگزیر، کدام را قربانی کند."
+    },
+    {
+      "en": "Humor compounds the difficulty. A pun is a collision of two meanings within a single sound; translate the sound and you lose the second meaning, translate the meaning and you lose the collision. Subtitlers of comedy speak of a ratio of despair: for every joke that lands in the target language, three die quietly on the cutting-room floor.",
+      "fa": "طنز دشواری را چند برابر می‌کند. بازی زبانی برخورد دو معنا در یک صدا است؛ صدا را ترجمه کنی معنای دوم را از دست می‌دهی، معنا را ترجمه کنی برخورد را. زیرنویس‌نویسان کمدی از نسبت ناامیدی حرف می‌زنند: برای هر شوخی که در زبان مقصد بنشیند، سه تا بی‌صدا روی کف اتاق تدوین می‌میرند."
+    },
+    {
+      "en": "And yet the impossibility is precisely what makes the art noble. Because meaning cannot be moved intact, the translator is forced to decide what a text is actually about, a question the original author may never have answered explicitly. In this sense, translation is the closest reading a text can receive, an act of criticism performed under extreme pressure.",
+      "fa": "با این حال، همین ناممکنی است که هنر را والا می‌کند. چون معنا را نمی‌توان سالم جابه‌جا کرد، مترجم ناچار می‌شود تصمیم بگیرد یک متن واقعاً دربارهٔ چیست؛ پرسشی که ممکن است نویسندهٔ اصلی هرگز صریح به آن پاسخ نداده باشد. به این معنا، ترجمه نزدیک‌ترین خوانشی است که یک متن می‌تواند دریافت کند؛ عملی از نقد که زیر فشار شدید اجرا می‌شود."
+    },
+    {
+      "en": "Perhaps we should stop asking whether a translation is faithful and ask instead whether it is alive. A version that transmits the rhythm, wit and emotional temperature of the original may wander from the letter of the text and yet remain truer to its spirit than any word-for-word rendering. The best translations are not mirrors. They are good arguments about what mattered.",
+      "fa": "شاید باید دست از پرسیدنِ وفاداریِ ترجمه برداریم و به‌جایش بپرسیم زنده است یا نه. نسخه‌ای که ریتم، شوخ‌طبعی و دمای عاطفی اصل را منتقل کند ممکن است از حرفِ متن بگردد و با این حال از هر ترجمهٔ واژه‌به‌واژه به روحش وفادارتر بماند. بهترین ترجمه‌ها آینه نیستند. استدلال‌های خوبی‌اند دربارهٔ اینکه چه چیزی اهمیت داشت."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "fidelity",
+      "fa": "وفاداری",
+      "pos": "noun",
+      "en": "Being true to the original.",
+      "example": "What we call fidelity is a negotiation of loss.",
+      "ipa": "/fɪˈdeləti/"
+    },
+    {
+      "term": "transplant",
+      "fa": "جابه‌جا کردن",
+      "pos": "verb",
+      "en": "To move something to another place.",
+      "example": "You transplant a sentence into another language.",
+      "ipa": "/trænsˈplɑːnt/"
+    },
+    {
+      "term": "constellation",
+      "fa": "صورت‌فلکی",
+      "pos": "noun",
+      "en": "A group of related things.",
+      "example": "A constellation of associations.",
+      "ipa": "/ˌkɒnstəˈleɪʃn/"
+    },
+    {
+      "term": "sentimentality",
+      "fa": "احساساتی بودن",
+      "pos": "noun",
+      "en": "Excessive tender emotion.",
+      "example": "A peculiar sentimentality about hearth and home.",
+      "ipa": "/ˌsentɪmenˈtæləti/"
+    },
+    {
+      "term": "pun",
+      "fa": "بازی زبانی",
+      "pos": "noun",
+      "en": "A joke based on two meanings of a word.",
+      "example": "A pun cannot be translated literally.",
+      "ipa": "/pʌn/"
+    },
+    {
+      "term": "compound",
+      "fa": "پیچیده‌تر کردن",
+      "pos": "verb",
+      "en": "To make a problem worse.",
+      "example": "Humor compounds the difficulty.",
+      "ipa": "/kəmˈpaʊnd/"
+    },
+    {
+      "term": "intact",
+      "fa": "سالم",
+      "pos": "adjective",
+      "en": "Not damaged or changed.",
+      "example": "Meaning cannot be moved intact.",
+      "ipa": "/ɪnˈtækt/"
+    },
+    {
+      "term": "rendering",
+      "fa": "بازآفرینی",
+      "pos": "noun",
+      "en": "A particular way of translating.",
+      "example": "A word-for-word rendering.",
+      "ipa": "/ˈrendərɪŋ/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "an admission of defeat",
+      "fa": "اعتراف به شکست",
+      "note": "پذیرفتن اینکه کامل موفق نمی‌شوی."
+    },
+    {
+      "en": "smuggle in",
+      "fa": "قاچاق کردن",
+      "note": "به‌طور پنهان وارد کردن."
+    },
+    {
+      "en": "the cutting-room floor",
+      "fa": "کف اتاق تدوین",
+      "note": "جای چیزهایی که حذف می‌شوند."
+    },
+    {
+      "en": "word-for-word",
+      "fa": "واژه‌به‌واژه",
+      "note": "ترجمهٔ تحت‌اللفظی."
+    }
+  ]
+}

@@ -5,6 +5,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -50,16 +52,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
+import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -68,8 +76,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import ir.esmail.espresso.R
 import ir.esmail.espresso.data.ContentBundle
+import ir.esmail.espresso.tour.TourBridge
 import ir.esmail.espresso.ui.components.CoverArt
 import ir.esmail.espresso.ui.components.MiniPlayer
+import ir.esmail.espresso.ui.screens.ConversationsScreen
 import ir.esmail.espresso.ui.screens.HomeScreen
 import ir.esmail.espresso.ui.screens.LibraryScreen
 import ir.esmail.espresso.ui.screens.NotebookScreen
@@ -104,15 +114,16 @@ private const val ROUTE_SCAN = "scan"
 private const val ROUTE_SEARCH = "search"
 private const val ROUTE_SPEAK = "speak"
 private const val ROUTE_STATS = "stats"
+private const val ROUTE_CONVERSATIONS = "conversations"
 
-private data class Tab(val route: String, val label: String, val icon: ImageVector)
+private data class Tab(val route: String, val label: String, val icon: ImageVector, val art: Int, val artLight: Int)
 
 private val TABS = listOf(
-    Tab(ROUTE_HOME, "خانه", Icons.Rounded.Home),
-    Tab(ROUTE_EXPLORE, "کاوش", Icons.Rounded.Explore),
-    Tab(ROUTE_LIBRARY, "کتابخانه", Icons.Rounded.LibraryBooks),
-    Tab(ROUTE_REVIEW, "مرور", Icons.Rounded.Style),
-    Tab(ROUTE_NOTEBOOK, "دفترچه", Icons.Rounded.Bookmarks),
+    Tab(ROUTE_HOME, "خانه", Icons.Rounded.Home, R.drawable.ic3d_home, R.drawable.ic3d_home_light),
+    Tab(ROUTE_EXPLORE, "کاوش", Icons.Rounded.Explore, R.drawable.ic3d_explore, R.drawable.ic3d_explore_light),
+    Tab(ROUTE_LIBRARY, "کتابخانه", Icons.Rounded.LibraryBooks, R.drawable.ic3d_library, R.drawable.ic3d_library_light),
+    Tab(ROUTE_REVIEW, "مرور", Icons.Rounded.Style, R.drawable.ic3d_review, R.drawable.ic3d_review_light),
+    Tab(ROUTE_NOTEBOOK, "دفترچه", Icons.Rounded.Bookmarks, R.drawable.ic3d_notebook, R.drawable.ic3d_notebook_light),
 )
 
 @Composable
@@ -147,7 +158,7 @@ private fun SplashScreen() {
                 color = palette.textPrimary,
             )
             Spacer(Modifier.height(20.dp))
-            // A plain ring avoids the heavyweight Material progress animation on cold start.
+            // A plain ring avoids the heavyweight Material animation progress on cold start.
             Box(
                 modifier = Modifier
                     .size(26.dp)
@@ -200,6 +211,43 @@ private fun ErrorScreen(message: String, onRetry: () -> Unit) {
     }
 }
 
+/** True while the tour is actively running: forward navigation and back are locked. */
+private fun tourLocked(): Boolean {
+    val c = TourBridge.controller ?: return false
+    return c.active && c.current != null
+}
+
+/**
+ * Guarded navigation: while the tour runs, only the route the tour itself requested may open,
+ * so the spotlight can never be left behind on a screen the learner wandered away from.
+ */
+private fun NavHostController.navigateSafe(route: String, builder: NavOptionsBuilder.() -> Unit = {}) {
+    val c = TourBridge.controller
+    if (c != null && c.active && c.current != null && route != c.requestedRoute) return
+    navigate(route, builder)
+}
+
+private fun NavHostController.popSafe() {
+    if (!tourLocked()) popBackStack()
+}
+
+private fun NavHostController.navigateTopLevel(route: String) {
+    navigateSafe(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
+/** Top-level navigation for the tour itself: never blocked by the guard. */
+private fun NavHostController.navigateTopLevelRaw(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 @Composable
 private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
     val palette = espresso
@@ -232,7 +280,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (showChrome) {
-                Column(Modifier.background(palette.background)) {
+                Column {
                     if (currentEpisode != null) {
                         MiniPlayer(
                             state = playerState,
@@ -248,7 +296,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                                     showArcs = false,
                                 )
                             },
-                            onOpen = { navController.navigate("$ROUTE_PLAYER/${currentEpisode.id}") },
+                            onOpen = { navController.navigateSafe("$ROUTE_PLAYER/${currentEpisode.id}") },
                             onToggle = { vm.player.toggle() },
                             onClose = { vm.player.stopAndClear() },
                         )
@@ -273,20 +321,21 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         vm = vm,
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
-                        onOpenEpisode = { navController.navigate("$ROUTE_PLAYER/${it.id}") },
-                        onOpenSettings = { navController.navigate(ROUTE_SETTINGS) },
+                        onOpenEpisode = { navController.navigateSafe("$ROUTE_PLAYER/${it.id}") },
+                        onOpenSettings = { navController.navigateSafe(ROUTE_SETTINGS) },
                         onOpenReview = { navController.navigateTopLevel(ROUTE_REVIEW) },
-                        onOpenPodcasts = { navController.navigate(ROUTE_PODCASTS) },
+                        onOpenPodcasts = { navController.navigateSafe(ROUTE_PODCASTS) },
                         onOpenLibrary = { navController.navigateTopLevel(ROUTE_LIBRARY) },
-                        onOpenTranslate = { navController.navigate(ROUTE_TRANSLATE) },
-                        onOpenSongs = { navController.navigate(ROUTE_SONG) },
-                        onOpenScan = { navController.navigate(ROUTE_SCAN) },
-                        onOpenSearch = { navController.navigate(ROUTE_SEARCH) },
-                        onOpenSpeak = { navController.navigate(ROUTE_SPEAK) },
-                        onOpenStats = { navController.navigate(ROUTE_STATS) },
+                        onOpenTranslate = { navController.navigateSafe(ROUTE_TRANSLATE) },
+                        onOpenSongs = { navController.navigateSafe(ROUTE_SONG) },
+                        onOpenScan = { navController.navigateSafe(ROUTE_SCAN) },
+                        onOpenSearch = { navController.navigateSafe(ROUTE_SEARCH) },
+                        onOpenSpeak = { navController.navigateSafe(ROUTE_SPEAK) },
+                        onOpenStats = { navController.navigateSafe(ROUTE_STATS) },
                         onOpenExplore = { navController.navigateTopLevel(ROUTE_EXPLORE) },
                         onOpenLibraryFilter = { key, value -> openLibraryFilter(navController, key, value) },
-                        onOpenRoleplay = { navController.navigate(ROUTE_ROLEPLAY) },
+                        onOpenRoleplay = { navController.navigateSafe(ROUTE_ROLEPLAY) },
+                        onOpenConversations = { navController.navigateSafe(ROUTE_CONVERSATIONS) },
                     )
                 }
 
@@ -299,7 +348,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         vm = vm,
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
-                        onOpenEpisode = { navController.navigate("$ROUTE_PLAYER/${it.id}") },
+                        onOpenEpisode = { navController.navigateSafe("$ROUTE_PLAYER/${it.id}") },
                         initialFilter = entry.arguments?.getString("filter"),
                     )
                 }
@@ -314,7 +363,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     ir.esmail.espresso.ui.screens.RoleplayScreen(
                         vm = vm,
                         bottomInset = LocalBottomInset.current,
-                        onClose = { navController.popBackStack() },
+                        onClose = { navController.popSafe() },
                     )
                 }
 
@@ -323,12 +372,13 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
                         onOpenLibraryFilter = { key, value -> openLibraryFilter(navController, key, value) },
-                        onOpenSearch = { navController.navigate(ROUTE_SEARCH) },
-                        onOpenPodcasts = { navController.navigate(ROUTE_PODCASTS) },
-                        onOpenRoleplay = { navController.navigate(ROUTE_ROLEPLAY) },
-                        onOpenSongs = { navController.navigate(ROUTE_SONG) },
-                        onOpenSpeak = { navController.navigate(ROUTE_SPEAK) },
-                        onOpenEpisode = { navController.navigate("$ROUTE_PLAYER/${it.id}") },
+                        onOpenSearch = { navController.navigateSafe(ROUTE_SEARCH) },
+                        onOpenPodcasts = { navController.navigateSafe(ROUTE_PODCASTS) },
+                        onOpenRoleplay = { navController.navigateSafe(ROUTE_ROLEPLAY) },
+                        onOpenConversations = { navController.navigateSafe(ROUTE_CONVERSATIONS) },
+                        onOpenSongs = { navController.navigateSafe(ROUTE_SONG) },
+                        onOpenSpeak = { navController.navigateSafe(ROUTE_SPEAK) },
+                        onOpenEpisode = { navController.navigateSafe("$ROUTE_PLAYER/${it.id}") },
                     )
                 }
 
@@ -359,7 +409,22 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     PodcastsScreen(
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
-                        onClose = { navController.popBackStack() },
+                        onClose = { navController.popSafe() },
+                    )
+                }
+
+                composable(
+                    route = ROUTE_CONVERSATIONS,
+                    enterTransition = { slideInVertically(tween(260)) { it } },
+                    exitTransition = { fadeOut(tween(140)) },
+                    popEnterTransition = { fadeIn(tween(140)) },
+                    popExitTransition = { slideOutVertically(tween(220)) { it } },
+                ) {
+                    ConversationsScreen(
+                        vm = vm,
+                        bundle = bundle,
+                        bottomInset = LocalBottomInset.current,
+                        onClose = { navController.popSafe() },
                     )
                 }
 
@@ -377,7 +442,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     TranslateScreen(
                         vm = vm,
                         bottomInset = LocalBottomInset.current,
-                        onClose = { navController.popBackStack() },
+                        onClose = { navController.popSafe() },
                     )
                 }
 
@@ -391,9 +456,9 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     SearchScreen(
                         vm = vm,
                         bottomInset = LocalBottomInset.current,
-                        onClose = { navController.popBackStack() },
+                        onClose = { navController.popSafe() },
                         onOpen = { episodeId, segmentId ->
-                            navController.navigate("$ROUTE_PLAYER/$episodeId?segment=${java.net.URLEncoder.encode(segmentId, "UTF-8")}")
+                            navController.navigateSafe("$ROUTE_PLAYER/$episodeId?segment=${java.net.URLEncoder.encode(segmentId, "UTF-8")}")
                         },
                     )
                 }
@@ -409,7 +474,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         vm = vm,
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
-                        onClose = { navController.popBackStack() },
+                        onClose = { navController.popSafe() },
                     )
                 }
 
@@ -424,7 +489,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         vm = vm,
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
-                        onClose = { navController.popBackStack() },
+                        onClose = { navController.popSafe() },
                     )
                 }
 
@@ -438,7 +503,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     SongLyricsScreen(
                         vm = vm,
                         bottomInset = LocalBottomInset.current,
-                        onClose = { navController.popBackStack() },
+                        onClose = { navController.popSafe() },
                     )
                 }
 
@@ -452,7 +517,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     ScreenScanScreen(
                         vm = vm,
                         bottomInset = LocalBottomInset.current,
-                        onClose = { navController.popBackStack() },
+                        onClose = { navController.popSafe() },
                     )
                 }
 
@@ -476,8 +541,8 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                             episode = episode,
                             bundle = bundle,
                             targetSegmentId = entry.arguments?.getString("segment"),
-                            onClose = { navController.popBackStack() },
-                            onOpenQuiz = { navController.navigate("$ROUTE_QUIZ/${episode.id}") },
+                            onClose = { navController.popSafe() },
+                            onOpenQuiz = { navController.navigateSafe("$ROUTE_QUIZ/${episode.id}") },
                         )
                     }
                 }
@@ -498,7 +563,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                             vm = vm,
                             episode = episode,
                             bundle = bundle,
-                            onClose = { navController.popBackStack() },
+                            onClose = { navController.popSafe() },
                         )
                     }
                 }
@@ -511,8 +576,12 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                     when {
                         target == ir.esmail.espresso.tour.R_LESSON_FIRST ->
                             navController.navigate("$ROUTE_PLAYER/${bundle.episodes.firstOrNull()?.id.orEmpty()}")
+                        target == ir.esmail.espresso.tour.R_SONG -> navController.navigate(ROUTE_SONG)
+                        target == ir.esmail.espresso.tour.R_SCAN -> navController.navigate(ROUTE_SCAN)
+                        target == ir.esmail.espresso.tour.R_ROLEPLAY -> navController.navigate(ROUTE_ROLEPLAY)
+                        target == ir.esmail.espresso.tour.R_CONVERSATIONS -> navController.navigate(ROUTE_CONVERSATIONS)
                         target == ROUTE_SETTINGS -> navController.navigate(ROUTE_SETTINGS)
-                        TABS.any { it.route == target } -> navController.navigateTopLevel(target)
+                        TABS.any { it.route == target } -> navController.navigateTopLevelRaw(target)
                     }
                 },
             )
@@ -523,59 +592,93 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
 
 private fun openLibraryFilter(nav: NavHostController, key: String, value: String) {
     nav.navigateTopLevel(ROUTE_LIBRARY)
-    nav.navigate("$ROUTE_LIBRARY?filter=$key=$value")
+    nav.navigateSafe("$ROUTE_LIBRARY?filter=$key=$value")
 }
 
-private fun NavHostController.navigateTopLevel(route: String) {
-    navigate(route) {
-        popUpTo(graph.findStartDestination().id) { saveState = true }
-        launchSingleTop = true
-        restoreState = true
-    }
-}
-
+/**
+ * Floating glass pill — the signature bottom navigation: translucent dark glass, a soft amber
+ * glow behind the active tab and an animated label/icon colour.
+ */
 @Composable
 private fun BottomBar(current: String, onNavigate: (String) -> Unit) {
     val palette = espresso
-    Row(
+    Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(palette.surface)
+            .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 10.dp)
             .navigationBarsPadding()
-            .padding(horizontal = 6.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically,
+            .shadow(
+                elevation = 18.dp,
+                shape = RoundedCornerShape(30.dp),
+                ambientColor = Color.Black.copy(alpha = 0.55f),
+                spotColor = Color.Black.copy(alpha = 0.55f),
+            )
+            .clip(RoundedCornerShape(30.dp))
+            .background(
+                Brush.verticalGradient(
+                    0f to palette.surfaceHigh.copy(alpha = 0.94f),
+                    1f to palette.surface.copy(alpha = 0.88f),
+                ),
+            )
+            .border(
+                1.dp,
+                Color.White.copy(alpha = if (palette.isDark) 0.07f else 0.6f),
+                RoundedCornerShape(30.dp),
+            ),
     ) {
-        TABS.forEach { tab ->
-            val active = current == tab.route
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(14.dp))
-                    .clickable { onNavigate(tab.route) }
-                    .padding(vertical = 4.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Box(
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 7.dp),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TABS.forEach { tab ->
+                val active = current == tab.route
+                val tint by animateColorAsState(
+                    if (active) palette.accent else palette.textTertiary,
+                    animationSpec = tween(220),
+                    label = "tabTint",
+                )
+                val glow by animateFloatAsState(if (active) 1f else 0f, animationSpec = tween(260), label = "tabGlow")
+                Column(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (active) palette.accentSoft else androidx.compose.ui.graphics.Color.Transparent)
-                        .padding(horizontal = 14.dp, vertical = 5.dp),
+                        .weight(1f)
+                        .clip(RoundedCornerShape(18.dp))
+                        .clickable { onNavigate(tab.route) }
+                        .padding(vertical = 4.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Icon(
-                        imageVector = tab.icon,
-                        contentDescription = tab.label,
-                        tint = if (active) palette.accent else palette.textTertiary,
-                        modifier = Modifier.size(21.dp),
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(42.dp)
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(
+                                Brush.radialGradient(
+                                    colors = listOf(
+                                        palette.accent.copy(alpha = 0.34f * glow),
+                                        palette.accent.copy(alpha = 0.10f * glow),
+                                        Color.Transparent,
+                                    ),
+                                ),
+                            ),
+                    ) {
+                        Image(
+                            painter = painterResource(if (palette.isDark) tab.art else tab.artLight),
+                            contentDescription = tab.label,
+                            modifier = Modifier
+                                .size(if (active) 30.dp else 26.dp)
+                                .alpha(if (active) 1f else 0.62f),
+                        )
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = tab.label,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = tint,
+                        fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+                        maxLines = 1,
                     )
                 }
-                Spacer(Modifier.height(3.dp))
-                Text(
-                    text = tab.label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (active) palette.accent else palette.textTertiary,
-                    maxLines = 1,
-                )
             }
         }
     }

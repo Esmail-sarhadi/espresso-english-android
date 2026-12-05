@@ -75,7 +75,7 @@ def build(src):
         "titleFa": src["titleFa"],
         "subtitle": src.get("subtitle", "داستان کوتاه"),
         "category": src.get("category", "listening"),
-        "level": {"A2-B1": "beginner", "B1-B2": "intermediate", "B2-C1": "upper", "C1": "advanced"}[src["cefr"]],
+        "level": {"A1-A2": "beginner", "A2-B1": "beginner", "B1-B2": "intermediate", "B2-C1": "upper", "C1": "advanced", "C2": "advanced"}[src["cefr"]],
         "duration": duration,
         "audio": "",
         "peaks": [40] * PEAKS,

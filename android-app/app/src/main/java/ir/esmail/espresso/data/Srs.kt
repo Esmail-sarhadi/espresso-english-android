@@ -76,6 +76,8 @@ data class AppSettings(
     val topics: String = "",
     /** 5.5.0: daily review reminder, "HH:mm" in device local time; blank = off. */
     val reminderTime: String = "",
+    /** 5.7.0: conversation drills completed (out of the bundled 400). */
+    val conversationsDone: Int = 0,
 ) {
     companion object {
         const val KEY_THEME = "theme"
@@ -90,6 +92,7 @@ data class AppSettings(
         const val KEY_ACCENT = "accent"
         const val KEY_TOPICS = "topics"
         const val KEY_REMINDER = "reminder_time"
+        const val KEY_CONVERSATIONS_DONE = "conversations_done"
 
         fun from(rows: List<SettingEntity>): AppSettings {
             val map = rows.associate { it.key to it.value }
@@ -106,6 +109,7 @@ data class AppSettings(
                 accent = map[KEY_ACCENT].orEmpty(),
                 topics = map[KEY_TOPICS].orEmpty(),
                 reminderTime = map[KEY_REMINDER]?.takeIf { isValidReminderTime(it) }.orEmpty(),
+                conversationsDone = map[KEY_CONVERSATIONS_DONE]?.toIntOrNull()?.coerceIn(0, 100_000) ?: 0,
             )
         }
 

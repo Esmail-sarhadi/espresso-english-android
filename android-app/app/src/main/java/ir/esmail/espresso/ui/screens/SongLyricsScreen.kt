@@ -79,9 +79,12 @@ import ir.esmail.espresso.data.LyricsRepository
 import ir.esmail.espresso.data.NowPlaying
 import ir.esmail.espresso.data.NowPlayingDetector
 import ir.esmail.espresso.data.ProviderReport
+import ir.esmail.espresso.R
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.data.Reach
 import ir.esmail.espresso.data.TrackHit
 import ir.esmail.espresso.playback.SoundManager
+import ir.esmail.espresso.tour.tourAnchor
 import ir.esmail.espresso.ui.AppViewModel
 import ir.esmail.espresso.ui.Fa
 import ir.esmail.espresso.ui.components.SoftIconButton
@@ -244,6 +247,15 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
             }
         }
 
+        Spacer(Modifier.height(14.dp))
+        SectionArtBanner(
+            art = R.drawable.art_song,
+                artLight = R.drawable.art_song_light,
+            title = "با آهنگ یاد بگیر، با ترانه حفظ کن",
+            subtitle = "ترانهٔ آهنگ مورد علاقه‌ات را همگام با موسیقی دنبال کن",
+            height = 130,
+        )
+
         Spacer(Modifier.height(16.dp))
         nowPlaying?.let { song ->
             Box(
@@ -295,7 +307,7 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
             onValueChange = { query = it },
             label = { Text("نام آهنگ یا خواننده") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().tourAnchor(ir.esmail.espresso.tour.A.SONG_CARD),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = palette.accent,
                 unfocusedBorderColor = palette.outline,

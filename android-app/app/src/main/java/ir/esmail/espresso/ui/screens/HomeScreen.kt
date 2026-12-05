@@ -101,6 +101,7 @@ fun HomeScreen(
     onOpenExplore: () -> Unit = {},
     onOpenLibraryFilter: (filterKey: String, filterValue: String) -> Unit = { _, _ -> },
     onOpenRoleplay: () -> Unit = {},
+    onOpenConversations: () -> Unit = {},
 ) {
     val palette = espresso
     val progress by vm.progress.collectAsStateWithLifecycle()
@@ -150,8 +151,8 @@ fun HomeScreen(
                 Spacer(Modifier.height(12.dp))
                 val cats = listOf(
                     CategoryItem(
-                        "talk", "تمرین مکالمه", "نقش‌آفرینی با تشخیص گفتار",
-                        Icons.Rounded.Forum, palette.mint, onOpenRoleplay,
+                        "talk", "تمرین مکالمه", "۴۰۰ تمرین کوتاه با بازخورد تلفظ",
+                        Icons.Rounded.Forum, palette.mint, onOpenConversations,
                     ),
                     CategoryItem(
                         "vocab", "واژگان", "${Fa.num(bundle.episodes.count { it.category == "vocabulary" })} درس در بافت",
@@ -305,7 +306,7 @@ private fun TalkHero(onClick: () -> Unit) {
             .clickable(onClick = onClick),
     ) {
         Image(
-            painter = painterResource(R.drawable.hero_talk),
+            painter = painterResource(if (palette.isDark) R.drawable.hero_talk else R.drawable.hero_talk_light),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
@@ -316,8 +317,8 @@ private fun TalkHero(onClick: () -> Unit) {
                 .background(
                     Brush.verticalGradient(
                         0f to Color.Transparent,
-                        0.42f to Color(0x660C0A10),
-                        1f to Color(0xF20C0A10),
+                        0.42f to palette.background.copy(alpha = 0.40f),
+                        1f to palette.background.copy(alpha = 0.95f),
                     ),
                 ),
         )
@@ -331,13 +332,13 @@ private fun TalkHero(onClick: () -> Unit) {
             Text(
                 text = "شروع مکالمه",
                 style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                color = Color(0xFFF8F2EC),
+                color = palette.textPrimary,
             )
             Spacer(Modifier.height(3.dp))
             Text(
                 text = "با نقش‌آفرینی و نمرهٔ تلفظ، همین حالا انگلیسی حرف بزن",
                 style = MaterialTheme.typography.bodySmall,
-                color = Color(0xCCF8F2EC),
+                color = palette.textSecondary,
             )
             Spacer(Modifier.height(10.dp))
             Row(
@@ -380,7 +381,24 @@ private fun ToolCard(
                     .background(palette.accentSoft),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(icon, contentDescription = null, tint = palette.accent, modifier = Modifier.size(21.dp))
+                val toolArt: Pair<Int, Int>? = when (title) {
+                    "تشخیص آهنگ" -> R.drawable.ic3d_waveform to R.drawable.ic3d_waveform_light
+                    "اسکن صفحه" -> R.drawable.ic3d_scan to R.drawable.ic3d_scan_light
+                    "جستجوی واژهها" -> R.drawable.ic3d_search to R.drawable.ic3d_search_light
+                    "تمرین تلفظ" -> R.drawable.ic3d_mic to R.drawable.ic3d_mic_light
+                    "تمرین مکالمه" -> R.drawable.ic3d_conversation to R.drawable.ic3d_conversation_light
+                    "آمار پیشرفت" -> R.drawable.ic3d_stats to R.drawable.ic3d_stats_light
+                    else -> null
+                }
+                if (toolArt != null) {
+                    Image(
+                        painter = painterResource(if (palette.isDark) toolArt.first else toolArt.second),
+                        contentDescription = null,
+                        modifier = Modifier.size(30.dp),
+                    )
+                } else {
+                    Icon(icon, contentDescription = null, tint = palette.accent, modifier = Modifier.size(21.dp))
+                }
             }
             Spacer(Modifier.height(10.dp))
             Text(title, style = MaterialTheme.typography.titleSmall, color = palette.textPrimary)

@@ -46,11 +46,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ir.esmail.espresso.R
 import ir.esmail.espresso.data.ContentBundle
 import ir.esmail.espresso.data.Episode
 import ir.esmail.espresso.data.ProgressEntity
 import ir.esmail.espresso.ui.AppViewModel
 import ir.esmail.espresso.ui.Fa
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.ui.components.EpisodeRow
 import ir.esmail.espresso.ui.components.FilterPill
 import ir.esmail.espresso.ui.theme.espresso
@@ -125,6 +127,14 @@ fun LibraryScreen(
                 Box(Modifier.tourAnchor(ir.esmail.espresso.tour.A.LIB_SEARCH)) {
                     SearchField(value = query, onValueChange = { query = it })
                 }
+                Spacer(Modifier.height(12.dp))
+                SectionArtBanner(
+                    art = R.drawable.art_library,
+                artLight = R.drawable.art_library_light,
+                    title = "کتابخانهٔ تو، مسیر یادگیری تو",
+                    subtitle = "از داستان‌های کوتاه تا درس‌های پیشرفته؛ همه با متن همگام و آزمون",
+                    height = 130,
+                )
                 Spacer(Modifier.height(12.dp))
             }
         }

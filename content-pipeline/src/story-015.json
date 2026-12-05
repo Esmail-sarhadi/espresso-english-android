@@ -1,0 +1,107 @@
+{
+  "id": "story-015",
+  "title": "The Missing Key",
+  "titleFa": "کلید گم‌شده",
+  "subtitle": "داستان کوتاه · خانه",
+  "cefr": "A2-B1",
+  "accent": "us",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "لیلا کلید خانه را گم می‌کند و کل محله دنبالش می‌گردند. داستان بامزهٔ سطح A2 با واژه‌های خانه و وسایل.",
+  "tags": [
+    "داستان کوتاه",
+    "خانه",
+    "طنز"
+  ],
+  "topics": [
+    "story",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "Leila put her hand in her pocket and felt nothing. No key. She checked her bag, her jacket, and every corner of the hallway. \"My key is gone!\" she said. Her little brother looked up from his game. \"Again?\" he asked. It was the third time this month.",
+      "fa": "لیلا دستش را توی جیبش کرد و چیزی حس نکرد. کلیدی نبود. کیفش، کاپشنش و هر گوشهٔ راهرو را گشت. «کلیدم گم شده!» گفت. برادر کوچکش از بازی سرش را بلند کرد. «باز هم؟» پرسید. این سومین بار در این ماه بود."
+    },
+    {
+      "en": "The whole family joined the search. They looked under the sofa, behind the fridge, and inside every shoe. The neighbour from next door came over with a flashlight. Even the cat walked in circles, as if it wanted to help.",
+      "fa": "تمام خانواده به جست‌وجو پیوستند. زیر مبل، پشت یخچال و داخل همهٔ کفش‌ها را گشتند. همسایهٔ بغلی با چراغ‌قوه آمد. حتی گربه هم دور خودش می‌چرخید، انگار می‌خواست کمک کند."
+    },
+    {
+      "en": "After an hour, everyone sat in the kitchen, tired. \"Let's think,\" said Dad. \"Where did you have it last?\" Leila closed her eyes and tried to remember. \"I opened the door this morning, and then I heard the ice cream truck.\" She stopped. Slowly, she put her hand in the pocket of her other jacket. There it was. The key, warm and safe, in the jacket she had changed out of.",
+      "fa": "بعد از یک ساعت همه خسته در آشپزخانه نشستند. «بیایید فکر کنیم،» بابا گفت. «آخرین بار کجا داشتیش؟» لیلا چشم‌هایش را بست و سعی کرد یادش بیاید. «امروز صبح در را باز کردم و بعد صدای ماشین بستنی آمد.» ایستاد. آرام دستش را در جیب کاپشن دیگرش کرد. همان‌جا بود. کلید، گرم و امن، در کاپشنی که عوض کرده بود."
+    },
+    {
+      "en": "The room was quiet. Then everyone started to laugh, even the neighbour, even the cat, in its own quiet way. \"Next time,\" said her brother, \"we check the other jacket first.\" And they did, every single time after that.",
+      "fa": "اتاق ساکت شد. بعد همه شروع کردند به خندیدن، حتی همسایه، حتی گربه، به شیوهٔ آرام خودش. «دفعهٔ بعد،» برادرش گفت، «اول کاپشن دیگر را می‌گردیم.» و از آن پس واقعاً همین کار را کردند، هر بار."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "pocket",
+      "fa": "جیب",
+      "pos": "noun",
+      "en": "A small bag sewn into clothes.",
+      "example": "The key is in my pocket.",
+      "ipa": "/ˈpɒk.ɪt/"
+    },
+    {
+      "term": "search",
+      "fa": "جست‌وجو",
+      "pos": "noun",
+      "en": "The act of looking for something.",
+      "example": "The search took an hour.",
+      "ipa": "/sɜːtʃ/"
+    },
+    {
+      "term": "flashlight",
+      "fa": "چراغ‌قوه",
+      "pos": "noun",
+      "en": "A small lamp you hold in your hand.",
+      "example": "We need a flashlight.",
+      "ipa": "/ˈflæʃ.laɪt/"
+    },
+    {
+      "term": "change out of",
+      "fa": "عوض کردن لباس",
+      "pos": "phrasal verb",
+      "en": "To take off clothes and put on others.",
+      "example": "She changed out of her jacket.",
+      "ipa": "/tʃeɪndʒ aʊt əv/"
+    },
+    {
+      "term": "hallway",
+      "fa": "راهرو",
+      "pos": "noun",
+      "en": "The passage inside a house entrance.",
+      "example": "The shoes are in the hallway.",
+      "ipa": "/ˈhɔːl.weɪ/"
+    },
+    {
+      "term": "in circles",
+      "fa": "دور خودش",
+      "pos": "adverb phrase",
+      "en": "Moving around and around.",
+      "example": "The cat walked in circles.",
+      "ipa": "/ɪn ˈsɜː.kəlz/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "join the search",
+      "fa": "به جست‌وجو پیوستن",
+      "note": "کمک کردن در جست‌وجو."
+    },
+    {
+      "en": "let's think",
+      "fa": "بیایید فکر کنیم",
+      "note": "پیشنهاد توقف و تأمل."
+    },
+    {
+      "en": "every single time",
+      "fa": "تک‌تک دفعه‌ها",
+      "note": "تأکید بر همهٔ موارد."
+    }
+  ]
+}

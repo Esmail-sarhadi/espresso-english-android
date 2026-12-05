@@ -44,7 +44,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ir.esmail.espresso.data.ContentBundle
 import ir.esmail.espresso.data.PodcastRef
+import ir.esmail.espresso.R
 import ir.esmail.espresso.ui.Fa
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.ui.components.FilterPill
 import ir.esmail.espresso.ui.components.LevelBadge
 import ir.esmail.espresso.ui.components.SoftIconButton
@@ -139,6 +141,18 @@ fun PodcastsScreen(
                     }
                 }
             }
+        }
+
+        item {
+            SectionArtBanner(
+                art = R.drawable.art_podcasts,
+                artLight = R.drawable.art_podcasts_light,
+                title = "با پادکست، گوش انگلیسی‌ات را قوی کن",
+                subtitle = "لهجه و سطح واقعی هر پادکست؛ گوش بده، یاد بگیر، لذت ببر",
+                height = 140,
+                modifier = Modifier.padding(horizontal = 18.dp),
+            )
+            Spacer(Modifier.height(14.dp))
         }
 
         podcastShelf("آمریکایی", "American English", american)

@@ -1,0 +1,106 @@
+{
+  "id": "a1-family",
+  "title": "My Family",
+  "titleFa": "خانوادهٔ من",
+  "subtitle": "درس مقدماتی · خانواده",
+  "cefr": "A1-A2",
+  "accent": "gb",
+  "category": "vocabulary",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "واژه‌های خانواده و جمله‌های سادهٔ «این پدر من است». درس سطح A1.",
+  "tags": [
+    "مقدماتی",
+    "خانواده"
+  ],
+  "topics": [
+    "family",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "This is my family. This is my father. His name is Reza. This is my mother. Her name is Maryam.",
+      "fa": "این خانوادهٔ من است. این پدر من است. اسم او رضاست. این مادر من است. اسم او مریم است."
+    },
+    {
+      "en": "I have one brother and one sister. My brother is tall. My sister is small. We are a happy family.",
+      "fa": "من یک برادر و یک خواهر دارم. برادرم بلند است. خواهرم کوچک است. ما یک خانوادهٔ خوشبختیم."
+    },
+    {
+      "en": "My grandmother lives with us. She is eighty years old. She makes the best rice in the world.",
+      "fa": "مادربزرگم با ما زندگی می‌کند. او هشتاد ساله است. بهترین برنج دنیا را او می‌پزد."
+    },
+    {
+      "en": "On Fridays we visit my uncle. My uncle has a big garden. We drink tea and talk for hours.",
+      "fa": "جمعه‌ها به عمویم سر می‌زنیم. عمویم باغ بزرگی دارد. چای می‌نوشیم و ساعت‌ها حرف می‌زنیم."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "father",
+      "fa": "پدر",
+      "pos": "noun",
+      "en": "Your male parent.",
+      "example": "My father is a doctor.",
+      "ipa": "/ˈfɑː.ðər/"
+    },
+    {
+      "term": "mother",
+      "fa": "مادر",
+      "pos": "noun",
+      "en": "Your female parent.",
+      "example": "My mother is very kind.",
+      "ipa": "/ˈmʌð.ər/"
+    },
+    {
+      "term": "brother",
+      "fa": "برادر",
+      "pos": "noun",
+      "en": "A boy with the same parents as you.",
+      "example": "My brother is tall.",
+      "ipa": "/ˈbrʌð.ər/"
+    },
+    {
+      "term": "grandmother",
+      "fa": "مادربزرگ",
+      "pos": "noun",
+      "en": "The mother of your father or mother.",
+      "example": "My grandmother is eighty.",
+      "ipa": "/ˈɡrænˌmʌð.ər/"
+    },
+    {
+      "term": "uncle",
+      "fa": "عمو",
+      "pos": "noun",
+      "en": "The brother of your father or mother.",
+      "example": "We visit my uncle.",
+      "ipa": "/ˈʌŋ.kəl/"
+    },
+    {
+      "term": "live",
+      "fa": "زندگی کردن",
+      "pos": "verb",
+      "en": "To have your home somewhere.",
+      "example": "She lives with us.",
+      "ipa": "/lɪv/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "I have ...",
+      "fa": "من ... دارم",
+      "note": "برای گفتن تعداد اعضای خانواده."
+    },
+    {
+      "en": "His name is ...",
+      "fa": "اسم او ... است",
+      "note": "برای مردها؛ برای زن‌ها Her name is."
+    },
+    {
+      "en": "We are a happy family",
+      "fa": "ما یک خانوادهٔ خوشبختیم",
+      "note": "توصیف خانواده."
+    }
+  ]
+}

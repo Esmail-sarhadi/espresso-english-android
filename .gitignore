@@ -38,3 +38,9 @@ _sync_test.sh
 _shots/
 _work/
 _bulk/
+
+# ---- Python / Kotlin caches ----
+__pycache__/
+*.pyc
+android-app/.kotlin/
+.kotlin/

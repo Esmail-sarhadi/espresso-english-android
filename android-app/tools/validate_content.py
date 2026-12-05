@@ -27,7 +27,7 @@ PROFANITY = re.compile(r"\b(n-?word|nigg(er|a)|fuck|shit|bitch|cunt|asshole|bast
 PROMO = re.compile(r"\b(black ?friday|cyber monday|sale|discount|coupon|community update|welcome to|"
                    r"a message from|special invitation|try our new|million downloads|giveaway)\b", re.I)
 LATIN_WORD = re.compile(r"^[A-Za-z][A-Za-z'’\-]*$")
-ALLOWED_CEFR = {"A2-B1", "B1-B2", "B2-C1", "C1"}
+ALLOWED_CEFR = {"A1-A2", "A2-B1", "B1-B2", "B2-C1", "C1", "C2"}
 ALLOWED_ACCENT = {"us", "gb", "mixed"}
 ALLOWED_ORIGIN = {"ai", "public-domain", "cc", "licensed-podcast"}
 

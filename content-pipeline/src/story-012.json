@@ -1,0 +1,107 @@
+{
+  "id": "story-012",
+  "title": "The Photograph",
+  "titleFa": "عکس",
+  "subtitle": "داستان کوتاه · کتاب دست دوم",
+  "cefr": "B1-B2",
+  "accent": "us",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "عکسی قدیمی لای کتابی دست‌دوم پیدا می‌شود و زنی تصمیم می‌گیرد صاحبش را پیدا کند. داستان سطح B1 دربارهٔ خاطره و جست‌وجو.",
+  "tags": [
+    "داستان کوتاه",
+    "خاطره",
+    "جست‌وجو"
+  ],
+  "topics": [
+    "story",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "Nora bought the book for one dollar at a yard sale. It was a thick novel with a broken spine, the kind of book that had been loved too much. That night, when she opened it, a photograph fell out: a black-and-white picture of two young women laughing in front of an old cinema.",
+      "fa": "نورا کتاب را در یک حراج خانگی یک دلار خرید. رمان قطوری بود با عطف شکسته؛ از آن کتاب‌هایی که زیادی دوست داشته شده‌اند. آن شب وقتی کتاب را باز کرد، عکسی از لای صفحات افتاد بیرون: عکس سیاه‌وسفیدی از دو زن جوان که جلوی یک سینمای قدیمی می‌خندیدند."
+    },
+    {
+      "en": "On the back, in faded pencil, someone had written, \"June 1962, the best day.\" Nora turned the photo over and over. She did not know these women, but their laughter felt familiar. She decided, almost without thinking, to find them.",
+      "fa": "پشت عکس، با مداد کم‌رنگ نوشته شده بود: «ژوئن ۱۹۶۲، بهترین روز.» نورا عکس را بارها چرخاند. این زن‌ها را نمی‌شناخت، اما خنده‌شان آشنا بود. تقریباً بدون فکر تصمیم گرفت پیدایشان کند."
+    },
+    {
+      "en": "The cinema sign in the photo said \"The Rialto\". She found it online: it had closed in 1985. But the local newspaper had a column called \"Ask the Readers\". Nora wrote a short letter and attached the photo. \"Do you know these two?\" she asked. \"I think they left this behind on purpose.\"",
+      "fa": "تابلوی سینمای عکس «ریالتو» بود. در اینترنت پیدایش کرد: سال ۱۹۸۵ بسته شده بود. اما روزنامهٔ محلی ستونی به نام «از خوانندگان بپرس» داشت. نورا نامهٔ کوتاهی نوشت و عکس را پیوست کرد. «این دو نفر را می‌شناسید؟» پرسید. «فکر می‌کنم عمداً جا گذاشته‌اندش.»"
+    },
+    {
+      "en": "Three weeks later, an answer arrived. \"Dear Nora, I am the woman on the left. My sister is gone now, but your letter brought that day back to me. The cinema was our refuge when the world felt too big. Thank you for carrying our laughter all the way to me.\" Nora framed the photo and hung it in her hallway. Some stories, she decided, find their way home without a map.",
+      "fa": "سه هفته بعد جوابی رسید. «نورای عزیز، من همان زن سمت چپم. خواهرم دیگر نیست، اما نامهٔ تو آن روز را برایم برگرداند. سینما پناهگاه ما بود وقتی دنیا زیادی بزرگ بود. ممنون که خندهٔ ما را تا این‌جا رساندی.» نورا عکس را قاب کرد و به دیوار راهرو زد. بعضی داستان‌ها، تصمیم گرفت، بدون نقشه راه خانه را پیدا می‌کنند."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "yard sale",
+      "fa": "حراج خانگی",
+      "pos": "noun",
+      "en": "Selling used things from your home or yard.",
+      "example": "I found this at a yard sale.",
+      "ipa": "/jɑːrd seɪl/"
+    },
+    {
+      "term": "spine",
+      "fa": "عطف کتاب",
+      "pos": "noun",
+      "en": "The edge of a book where pages are held.",
+      "example": "The spine is broken.",
+      "ipa": "/spaɪn/"
+    },
+    {
+      "term": "faded",
+      "fa": "کم‌رنگ",
+      "pos": "adjective",
+      "en": "Having lost colour over time.",
+      "example": "Faded pencil marks.",
+      "ipa": "/ˈfeɪ.dɪd/"
+    },
+    {
+      "term": "refuge",
+      "fa": "پناهگاه",
+      "pos": "noun",
+      "en": "A safe place away from trouble.",
+      "example": "The library was her refuge.",
+      "ipa": "/ˈref.juːdʒ/"
+    },
+    {
+      "term": "attach",
+      "fa": "پیوست کردن",
+      "pos": "verb",
+      "en": "To add or connect something.",
+      "example": "She attached the photo.",
+      "ipa": "/əˈtætʃ/"
+    },
+    {
+      "term": "frame",
+      "fa": "قاب کردن",
+      "pos": "verb",
+      "en": "To put a picture in a frame.",
+      "example": "He framed the photo.",
+      "ipa": "/freɪm/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "fall out",
+      "fa": "افتادن بیرون",
+      "note": "چیزی از داخل چیزی بیرون بیفتد."
+    },
+    {
+      "en": "on purpose",
+      "fa": "عمداً",
+      "note": "با قصد و نیت."
+    },
+    {
+      "en": "find its way home",
+      "fa": "راه خانه را پیدا کردن",
+      "note": "استعاره برای رسیدن به جای درست."
+    }
+  ]
+}

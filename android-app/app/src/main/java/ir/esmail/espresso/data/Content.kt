@@ -119,12 +119,34 @@ data class ExternalRef(
     val badge: String = "",
 )
 
+/**
+ * One short conversation drill (architecture 3, offline): the other person's line is shown and
+ * spoken on-device; the learner replies aloud, the reply is scored word by word against the
+ * authored model answer, and a Persian tip explains the natural phrasing.
+ */
+@Serializable
+data class ConversationDrill(
+    val id: String,
+    val topic: String,
+    val topicFa: String,
+    val titleFa: String,
+    val cefr: String,
+    val accent: String = "us",
+    val settingFa: String = "",
+    val line: String,
+    val lineFa: String = "",
+    val reply: String,
+    val replyFa: String = "",
+    val tipFa: String = "",
+)
+
 /** Everything the UI needs, resolved once. */
 class ContentBundle(
     val episodes: List<Episode>,
     val glossary: Map<String, GlossaryEntry>,
     val podcasts: List<PodcastRef>,
     val externals: List<ExternalRef> = emptyList(),
+    val conversations: List<ConversationDrill> = emptyList(),
 ) {
     val byId: Map<String, Episode> = episodes.associateBy { it.id }
 
@@ -235,6 +257,10 @@ class ContentRepository(private val context: Context) {
             json.decodeFromString<List<ExternalRef>>(read("content/extras.json"))
         }.onFailure { Log.e(TAG, "extras.json could not be parsed", it) }.getOrElse { emptyList() }
 
+        val conversations = runCatching {
+            json.decodeFromString<List<ConversationDrill>>(read("content/conversations.json"))
+        }.onFailure { Log.e(TAG, "conversations.json could not be parsed", it) }.getOrElse { emptyList() }
+
         // Beginners first, then by length: the library reads as a course, and the lesson
         // numbers printed on the cover art stay in sync with the order shown in the app.
         val levelRank = mapOf("beginner" to 0, "intermediate" to 1, "advanced" to 2)
@@ -245,6 +271,7 @@ class ContentRepository(private val context: Context) {
             glossary = glossary,
             podcasts = podcasts,
             externals = externals,
+            conversations = conversations,
         )
     }
 

@@ -3,6 +3,59 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [5.7.0] — 2026-12-05
+
+### Added — content
+- **400 conversation drills** (new «تمرین مکالمه» screen, `content/conversations.json`, ids
+  `cv-001…cv-400`): 40 everyday and professional topics × 10 exchanges, spread A1 → C2
+  (A1 20, A2 60, B1 110, B2 100, C1 60, C2 50). Each drill plays the partner's line on-device,
+  listens to the learner's reply, scores it word by word against the model answer and shows the
+  Persian translation plus a phrasing tip. Level and topic filters; progress counter persisted.
+- **426 new lessons** → 628 total, every CEFR bucket well populated (A1 58 · A2 146 · B1 209 ·
+  B2 107 · C1 102 · C2 6):
+  - 12 original short stories (`story-007…018`, A2 → C1): The Umbrella Man, The Last Train
+    Home, A Letter from the Sea, The Little Bakery, The Chess Player, The Photograph, Snow in
+    April, The Night Bus Driver, The Missing Key, The Old Cinema, The Mountain Call, The
+    Bookshop at Midnight.
+  - 8 beginner A1 lessons: greetings, numbers & time, food, family, clothes & colours, weather,
+    body & health, daily routine.
+  - 6 C2 mastery essays: ethics of thinking machines, climate justice, the art of translation,
+  cognitive bias, how English went global, does language shape thought.
+  - 400 graded micro-lessons (`bl-001…400`) generated from authored topic packs: 100 A1-A2
+    daily-life, 100 B1-B2 intermediate, 100 B2-C1 upper-intermediate, 100 C1-C2 advanced essays
+    on thinking, work, ethics, psychology and language. Each has Persian translation, vocab with
+    IPA and phrases.
+- **14 more podcasts** → 29 total, each with host, level, accent, official link and a Persian
+  why/for-whom note: British Council LearnEnglish, Plain English, Speak English with Tiffani,
+  Happy English, Zapp! English, English Learning for Curious Minds, BBC Learning English Drama,
+  The British English Podcast, Rock 'n' Roll English, English Across the Pond, Grammar Girl,
+  Business English Pod, The Level Up English Podcast, Effortless English.
+
+### Added — design
+- **New 3D logo**: AI-rendered espresso cup with sound-wave steam over an open book; replaces
+  the monogram in the adaptive launcher icon, all legacy mipmaps and the in-app brand mark.
+- **3D section art for every area** (original AI renders): explore, conversations, library,
+  podcasts, song, scan, roleplay, review, notebook, stats, speak — wired through a shared
+  `SectionArtBanner`.
+- **Two-theme art**: every banner and the home hero now has a dark render AND a daylight
+  (warm cream) render; the app picks the matching one from the active theme, so light mode no
+  longer shows dark artwork.
+- **Redesigned banners**: the copy now sits on the card surface beside the art in its own
+  glowing frame — text never overlaps the busy image, so it stays readable in both themes.
+
+### Changed — tour
+- **The tour is now a lock.** While a tour is running, tab switches, screen navigation and the
+  system back button are all blocked except for the step the tour itself opens; nothing can get
+  stranded on the wrong page anymore. «بعداً ادامه میدهم» still exits cleanly.
+- **4 new tour steps** (tour version 4): the song section, the screen-scan button, the role-play
+  chat bubble and the 400-drill conversations list.
+- **Glass bottom navigation bar**: floating pill with a soft shadow, frosted gradient, hairline
+  border, an amber radial glow behind the active tab and animated tint/label.
+
+### Fixed
+- Tour spotlight could be left behind when the user switched pages mid-tour (now impossible).
+- Lesson pipeline accepts `A1-A2` and `C2` CEFR bands (previously only A2–C1).
+
 ## [5.6.0] — 2026-12-05
 
 ### Added — a real discovery structure, not a menu reskin

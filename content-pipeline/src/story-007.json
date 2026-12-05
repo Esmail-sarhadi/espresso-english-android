@@ -1,0 +1,107 @@
+{
+  "id": "story-007",
+  "title": "The Umbrella Man",
+  "titleFa": "مرد چترها",
+  "subtitle": "داستان کوتاه · محله",
+  "cefr": "A2-B1",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "در شهر ما سه‌شنبه‌ها همیشه باران می‌بارد، اما یک مرد هیچ‌وقت خیس نمی‌شود. داستان کوتاه سطح A2 دربارهٔ مهربانی‌های کوچک.",
+  "tags": [
+    "داستان کوتاه",
+    "مهربانی",
+    "باران"
+  ],
+  "topics": [
+    "story",
+    "daily"
+  ],
+  "paragraphs": [
+    {
+      "en": "It always rains on Tuesday in our town. Nobody knows why. On Tuesday morning, people run from the station with newspapers over their heads. But there is one man who never gets wet. He carries three umbrellas under his arm.",
+      "fa": "در شهر ما سه‌شنبه‌ها همیشه باران می‌بارد. هیچ‌کس نمی‌داند چرا. صبح سه‌شنبه، مردم با روزنامه روی سر از ایستگاه می‌دوند. اما یک مرد هست که هیچ‌وقت خیس نمی‌شود. او سه چتر زیر بغلش دارد."
+    },
+    {
+      "en": "\"Why do you carry three umbrellas?\" I asked him once. He smiled and said, \"One for me, one for a stranger, and one for someone who has lost hope.\" I laughed, but he did not.",
+      "fa": "«چرا سه چتر حمل می‌کنی؟» یک بار از او پرسیدم. لبخند زد و گفت: «یکی برای خودم، یکی برای یک غریبه، و یکی برای کسی که امیدش را از دست داده.» من خندیدم، اما او نخندید."
+    },
+    {
+      "en": "Last Tuesday the rain was very heavy. An old woman stood near the bus stop with no umbrella. The man walked over and gave her one without a word. She opened it and smiled for the first time that morning.",
+      "fa": "سه‌شنبهٔ گذشته باران خیلی شدید بود. پیرزنی بدون چتر کنار ایستگاه اتوبوس ایستاده بود. مرد رفت و بی‌هیچ حرفی یکی از چترها را به او داد. زن چتر را باز کرد و برای اولین بار آن صبح لبخند زد."
+    },
+    {
+      "en": "Now I understand. In our town, the umbrella man gives away hope, one rainy Tuesday at a time. And somehow, since he started, the town feels warmer, even when it rains.",
+      "fa": "حالا می‌فهمم. در شهر ما، مرد چترها امید هدیه می‌دهد؛ هر سه‌شنبهٔ بارانی یک امید. و از وقتی شروع کرده، شهر به نحوی گرم‌تر شده، حتی وقتی باران می‌بارد."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "umbrella",
+      "fa": "چتر",
+      "pos": "noun",
+      "en": "A thing you hold over your head in the rain.",
+      "example": "Take an umbrella, it is raining.",
+      "ipa": "/ʌmˈbrel.ə/"
+    },
+    {
+      "term": "wet",
+      "fa": "خیس",
+      "pos": "adjective",
+      "en": "Covered with water.",
+      "example": "My shoes are wet.",
+      "ipa": "/wet/"
+    },
+    {
+      "term": "stranger",
+      "fa": "غریبه",
+      "pos": "noun",
+      "en": "A person you do not know.",
+      "example": "A stranger smiled at me.",
+      "ipa": "/ˈstreɪn.dʒər/"
+    },
+    {
+      "term": "heavy",
+      "fa": "شدید",
+      "pos": "adjective",
+      "en": "Large in amount; strong.",
+      "example": "The rain is heavy today.",
+      "ipa": "/ˈhev.i/"
+    },
+    {
+      "term": "hope",
+      "fa": "امید",
+      "pos": "noun",
+      "en": "The feeling that good things will happen.",
+      "example": "Never lose hope.",
+      "ipa": "/həʊp/"
+    },
+    {
+      "term": "give away",
+      "fa": "بخشیدن",
+      "pos": "phrasal verb",
+      "en": "To give something for free.",
+      "example": "He gives away umbrellas.",
+      "ipa": "/ɡɪv əˈweɪ/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "get wet",
+      "fa": "خیس شدن",
+      "note": "با get برای تغییر حالت استفاده می‌شود."
+    },
+    {
+      "en": "without a word",
+      "fa": "بدون هیچ حرفی",
+      "note": "یعنی بی‌آنکه چیزی بگویی."
+    },
+    {
+      "en": "one ... at a time",
+      "fa": "یکی‌یکی",
+      "note": "برای کارهای قدم‌به‌قدم."
+    }
+  ]
+}

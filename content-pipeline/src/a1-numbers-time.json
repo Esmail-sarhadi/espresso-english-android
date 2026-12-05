@@ -1,0 +1,107 @@
+{
+  "id": "a1-numbers-time",
+  "title": "Numbers and Time",
+  "titleFa": "عددها و زمان",
+  "subtitle": "درس مقدماتی · عدد و ساعت",
+  "cefr": "A1-A2",
+  "accent": "gb",
+  "category": "vocabulary",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "عددهای یک تا بیست، ساعت و روزهای هفته به انگلیسی ساده. درس سطح A1.",
+  "tags": [
+    "مقدماتی",
+    "عدد",
+    "زمان"
+  ],
+  "topics": [
+    "numbers",
+    "time"
+  ],
+  "paragraphs": [
+    {
+      "en": "One, two, three, four, five. Six, seven, eight, nine, ten. I count every day. Counting is easy.",
+      "fa": "یک، دو، سه، چهار، پنج. شش، هفت، هشت، نه، ده. من هر روز می‌شمارم. شمردن آسان است."
+    },
+    {
+      "en": "What time is it? It is three o'clock. It is nine o'clock. The film is at six o'clock.",
+      "fa": "ساعت چند است؟ ساعت سه است. ساعت نه است. فیلم ساعت شش است."
+    },
+    {
+      "en": "There are seven days in a week. Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. My favourite day is Friday.",
+      "fa": "هفت روز در هفته هست. دوشنبه، سه‌شنبه، چهارشنبه، پنج‌شنبه، جمعه، شنبه، یکشنبه. روز مورد علاقهٔ من جمعه است."
+    },
+    {
+      "en": "Today is Monday. Tomorrow is Tuesday. I have English class on Tuesday at ten o'clock.",
+      "fa": "امروز دوشنبه است. فردا سه‌شنبه است. من سه‌شنبه ساعت ده کلاس انگلیسی دارم."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "number",
+      "fa": "عدد",
+      "pos": "noun",
+      "en": "A word like one, two, three.",
+      "example": "Seven is my lucky number.",
+      "ipa": "/ˈnʌm.bər/"
+    },
+    {
+      "term": "count",
+      "fa": "شمردن",
+      "pos": "verb",
+      "en": "To say numbers in order.",
+      "example": "I count to ten.",
+      "ipa": "/kaʊnt/"
+    },
+    {
+      "term": "o'clock",
+      "fa": "ساعتِ",
+      "pos": "adverb",
+      "en": "Used to say the exact hour.",
+      "example": "It is five o'clock.",
+      "ipa": "/əˈklɒk/"
+    },
+    {
+      "term": "week",
+      "fa": "هفته",
+      "pos": "noun",
+      "en": "Seven days.",
+      "example": "There are seven days in a week.",
+      "ipa": "/wiːk/"
+    },
+    {
+      "term": "today",
+      "fa": "امروز",
+      "pos": "adverb",
+      "en": "This day.",
+      "example": "Today is Monday.",
+      "ipa": "/təˈdeɪ/"
+    },
+    {
+      "term": "favourite",
+      "fa": "مورد علاقه",
+      "pos": "adjective",
+      "en": "Liked more than all others.",
+      "example": "Friday is my favourite day.",
+      "ipa": "/ˈfeɪ.vər.ɪt/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "What time is it?",
+      "fa": "ساعت چند است؟",
+      "note": "پرسیدن ساعت."
+    },
+    {
+      "en": "It is ... o'clock",
+      "fa": "ساعت ... است",
+      "note": "گفتن ساعت کامل."
+    },
+    {
+      "en": "days of the week",
+      "fa": "روزهای هفته",
+      "note": "نام هفت روز هفته."
+    }
+  ]
+}

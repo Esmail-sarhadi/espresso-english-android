@@ -21,6 +21,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import ir.esmail.espresso.tour.tourAnchor
+import ir.esmail.espresso.R
+import ir.esmail.espresso.ui.SectionArtBanner
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -133,6 +135,14 @@ fun NotebookScreen(
                 Spacer(Modifier.height(16.dp))
                 SearchField(value = query, onValueChange = { query = it }, placeholder = "جست‌وجو در واژه‌ها…")
                 Spacer(Modifier.height(12.dp))
+                SectionArtBanner(
+                    art = R.drawable.art_notebook,
+                artLight = R.drawable.art_notebook_light,
+                    title = "واژه‌ها را همین‌جا جمع کن",
+                    subtitle = "هر واژهٔ تازه‌ای که در درس‌ها ذخیره می‌کنی، این‌جا منتظر مرورت است",
+                    height = 130,
+                )
+                Spacer(Modifier.height(6.dp))
             }
         }
 

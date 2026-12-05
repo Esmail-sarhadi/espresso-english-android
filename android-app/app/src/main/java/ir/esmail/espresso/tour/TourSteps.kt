@@ -23,6 +23,10 @@ object A {
     const val NAV_NOTEBOOK = "nav.notebook"
     const val NAV_LIBRARY = "nav.library"
     const val NAV_PODCASTS = "nav.podcasts"
+    const val SONG_CARD = "song.card"
+    const val SCAN_BUTTON = "scan.button"
+    const val ROLEPLAY_BUBBLE = "roleplay.bubble"
+    const val CONVOS_LIST = "convos.list"
 }
 
 const val R_HOME = "home"
@@ -33,6 +37,10 @@ const val R_NOTEBOOK = "notebook"
 const val R_PODCASTS = "podcasts"
 const val R_SETTINGS = "settings"
 const val R_LESSON_FIRST = "lesson:first"
+const val R_SONG = "song"
+const val R_SCAN = "scan"
+const val R_ROLEPLAY = "roleplay"
+const val R_CONVERSATIONS = "conversations"
 
 /**
  * The whole tour, in order. Every feature named in the product brief has a step; steps that need a
@@ -63,6 +71,12 @@ fun tourSteps(): List<TourStep> = listOf(
 
     // --- added in a later release: shown to existing users only ---
     TourStep("v2.translate", R_HOME, "ترجمهٔ آنلاین (جدید)", "هر جمله‌ای را سریع انگلیسی↔فارسی ترجمه کن و به دفترچه اضافه کن.", A.HOME_TOOLS, TourAction.NONE, "بعدی", 2),
+
+    TourStep("v4.song", R_SONG, "آهنگ برای یادگیری", "نام آهنگی که دوست داری را جست‌وجو کن؛ ترانه همگام با موسیقی جلو می‌آید و خط‌به‌خط ترجمه می‌شود.", A.SONG_CARD, TourAction.NONE, "بعدی", 4),
+    TourStep("v4.scan", R_SCAN, "عکس و اسکن صفحه", "از هر صفحهٔ انگلیسی عکس بگیر یا اسکرین‌شات را اسکن کن تا متنش خوانده و ترجمه شود.", A.SCAN_BUTTON, TourAction.NONE, "بعدی", 4),
+    TourStep("v4.bubble", R_ROLEPLAY, "حباب گفت‌وگو", "اینجا مکالمهٔ واقعی است: طرف مقابل حرف می‌زند، تو با صدا یا با ضربه جواب می‌دهی و تلفظت واژه‌به‌واژه نمره می‌گیرد.", A.ROLEPLAY_BUBBLE, TourAction.NONE, "بعدی", 4),
+    TourStep("v4.convos", R_CONVERSATIONS, "۴۰۰ تمرین مکالمه", "صدها تمرین کوتاه مکالمه بر اساس موضوع و سطح؛ هر بار یک جمله می‌شنوی، جواب می‌دهی و بازخورد می‌گیری.", A.CONVOS_LIST, TourAction.NONE, "بعدی", 4),
+
     TourStep("settings.backup", R_SETTINGS, "پشتیبان و یادآوری", "از داده‌هایت پشتیبان بگیر، روی گوشی جدید وارد کن، و یادآوری روزانهٔ مرور را روشن کن.", A.SETTINGS_BACKUP, TourAction.NONE, "تمام شد", 3),
 
 )

@@ -1,0 +1,107 @@
+{
+  "id": "story-014",
+  "title": "The Night Bus Driver",
+  "titleFa": "رانندهٔ اتوبوس شب",
+  "subtitle": "داستان کوتاه · شهر شب",
+  "cefr": "B2-C1",
+  "accent": "gb",
+  "category": "listening",
+  "origin": "ai",
+  "reviewed": true,
+  "sourceUrl": "",
+  "descriptionFa": "رانندهٔ اتوبوس شبانه همهٔ مسافرانش را می‌شناسد؛ شبی، دختر ساکتی سوار می‌شود که مسیر همیشگی را تغییر می‌دهد. داستان سطح B2.",
+  "tags": [
+    "داستان کوتاه",
+    "شب",
+    "شهر"
+  ],
+  "topics": [
+    "story",
+    "city"
+  ],
+  "paragraphs": [
+    {
+      "en": "George had driven the number nine night bus for twenty-two years. He knew the city the way a sailor knows the sea: by its lights, its silences, and its tired people. Every night he carried nurses, cleaners, insomniacs and dreamers from one side of the city to the other, and he never missed a stop.",
+      "fa": "جرج بیست‌ودو سال بود که اتوبوس شبانهٔ خط نه را می‌راند. شهر را همان‌طور می‌شناخت که یک ملوان دریا را: با چراغ‌ها، سکوت‌ها و آدم‌های خسته‌اش. هر شب پرستارها، نظافت‌چی‌ها، بی‌خواب‌ها و خیال‌پردازها را از یک سر شهر به سر دیگر می‌برد و هرگز ایستگاهی را جا نمی‌انداخت."
+    },
+    {
+      "en": "At 2:40 in the morning, a girl got on at Saint Mary's Hospital. She was seventeen, maybe eighteen, and she sat at the back with her hands deep in her coat pockets. George watched her in the mirror. Something in the way she held herself reminded him of his own daughter, years ago, on a night he preferred not to remember.",
+      "fa": "ساعت ۲:۴۰ بامداد، دختری در بیمارستان سنت مری سوار شد. هفده، شاید هجده ساله بود و ته اتوبوس نشست با دست‌هایی فرو رفته در جیب پالتویش. جرج در آینه نگاهش کرد. حالتی که به خودش گرفته بود، دختر خودش را سال‌ها پیش به یادش آورد؛ شبی که ترجیح می‌داد به یاد نیاورد."
+    },
+    {
+      "en": "The girl did not get off at any of the usual stops. At the end of the line, when the bus was empty except for her, George turned around. \"Last stop,\" he said gently. She looked up with red eyes. \"I missed my stop,\" she whispered. \"I was afraid to get off. My father is waiting, and I have failed everything.\"",
+      "fa": "دختر در هیچ‌کدام از ایستگاه‌های معمول پیاده نشد. آخر خط، وقتی اتوبوس جز او خالی بود، جرج برگشت. «آخر خط،» آرام گفت. دختر با چشم‌های قرمز بالا را نگاه کرد. «ایستگاهم را رد کردم،» زمزمه کرد. «می‌ترسیدم پیاده شوم. پدرم منتظر است و من همه‌چیز را خراب کرده‌ام.»"
+    },
+    {
+      "en": "George switched off the engine and sat down across from her. \"Let me tell you something,\" he said. \"Twenty-two years ago, my daughter ran away from home. A night bus driver found her at the last stop, just like this, and drove her back to my door. I have been returning that favour one passenger at a time ever since.\" The girl wiped her eyes. \"Take me home,\" she said. And George did.",
+      "fa": "جرج موتور را خاموش کرد و روبه‌رویش نشست. «بگذار چیزی بگویم،» گفت. «بیست‌ودو سال پیش دخترم از خانه فرار کرد. یک رانندهٔ اتوبوس شب او را آخر خط پیدا کرد، درست مثل این‌جا، و تا در خانه‌مان رساندش. از آن روز من این لطف را مسافر به مسافر جبران می‌کنم.» دختر چشم‌هایش را پاک کرد. «مرا به خانه ببر،» گفت. و جرج برد."
+    }
+  ],
+  "vocab": [
+    {
+      "term": "insomniac",
+      "fa": "بی‌خواب",
+      "pos": "noun",
+      "en": "A person who cannot sleep.",
+      "example": "He is an insomniac.",
+      "ipa": "/ɪnˈsɒm.ni.æk/"
+    },
+    {
+      "term": "miss a stop",
+      "fa": "ایستگاه را رد کردن",
+      "pos": "verb phrase",
+      "en": "To fail to get off at your stop.",
+      "example": "She missed her stop.",
+      "ipa": "/mɪs ə stɒp/"
+    },
+    {
+      "term": "whisper",
+      "fa": "زمزمه کردن",
+      "pos": "verb",
+      "en": "To speak very quietly.",
+      "example": "She whispered a secret.",
+      "ipa": "/ˈwɪs.pər/"
+    },
+    {
+      "term": "return a favour",
+      "fa": "لطفی را جبران کردن",
+      "pos": "verb phrase",
+      "en": "To do something kind for someone who was kind to you.",
+      "example": "He returned the favour.",
+      "ipa": "/rɪˈtɜːn ə ˈfeɪ.vər/"
+    },
+    {
+      "term": "gently",
+      "fa": "آرام",
+      "pos": "adverb",
+      "en": "In a soft and careful way.",
+      "example": "He spoke gently.",
+      "ipa": "/ˈdʒent.li/"
+    },
+    {
+      "term": "hold oneself",
+      "fa": "حالت گرفتن",
+      "pos": "verb phrase",
+      "en": "The way someone stands or sits.",
+      "example": "She holds herself like a dancer.",
+      "ipa": "/həʊld wʌnˈself/"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "deep in her pockets",
+      "fa": "فرو رفته در جیب‌ها",
+      "note": "دست‌ها را عمیق در جیب کردن."
+    },
+    {
+      "en": "one passenger at a time",
+      "fa": "مسافر به مسافر",
+      "note": "قدم‌به‌قدم و آرام."
+    },
+    {
+      "en": "the way a sailor knows the sea",
+      "fa": "آن‌طور که ملوان دریا را می‌شناسد",
+      "note": "تشبیه برای شناخت عمیق."
+    }
+  ]
+}

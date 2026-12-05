@@ -44,6 +44,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import ir.esmail.espresso.data.ContentBundle
 import ir.esmail.espresso.data.Dates
+import ir.esmail.espresso.R
+import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.data.DailyListenEntity
 import ir.esmail.espresso.data.LearnerStats
 import ir.esmail.espresso.data.QuizResultEntity
@@ -82,6 +84,14 @@ fun StatsScreen(
                 Text("روند یادگیری تو در یک نگاه", style = MaterialTheme.typography.bodySmall, color = palette.textTertiary)
             }
         }
+        Spacer(Modifier.height(14.dp))
+        SectionArtBanner(
+            art = R.drawable.art_stats,
+                artLight = R.drawable.art_stats_light,
+            title = "مسیر یادگیری‌ات را ببین",
+            subtitle = "هر دقیقه‌ای که گوش می‌دهی، این‌جا تبدیل به پیشرفت می‌شود",
+            height = 130,
+        )
         Spacer(Modifier.height(18.dp))
 
         // Daily goal ring
