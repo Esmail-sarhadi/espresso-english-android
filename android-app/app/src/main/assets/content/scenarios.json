@@ -1,0 +1,230 @@
+[
+  {
+    "id": "rp-coffee",
+    "title": "Ordering a Coffee",
+    "titleFa": "سفارش قهوه",
+    "settingFa": "یک کافهٔ شلوغ در لندن. نوبت توست و باریستا منتظر است.",
+    "goalFa": "سفارش بدهی، اندازه و شیر را مشخص کنی و مودبانه پاسخ بدهی.",
+    "cefr": "A2-B1",
+    "accent": "gb",
+    "topics": ["daily", "travel"],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Hi there! What can I get for you?",
+        "lineFa": "سلام! چه چیزی برایتان بیاورم؟",
+        "hintFa": "برای سفارش از «Can I have …» یا «I'd like …» استفاده کن.",
+        "options": [
+          {"id": "a", "say": "Can I have a latte, please?", "sayFa": "یک لاته لطفاً", "correct": true, "feedbackFa": "کامل و مؤدبانه: Can I have + اسم + please.", "next": "n2"},
+          {"id": "b", "say": "You, latte.", "sayFa": "تو، لاته.", "correct": false, "feedbackFa": "خیلی مستقیم و بی‌ادب است. «Can I have a latte, please?» بهتر است.", "next": "n1"},
+          {"id": "c", "say": "I am a latte.", "sayFa": "من یک لاته هستم.", "correct": false, "feedbackFa": "یعنی «من لاته هستم»! برای خواستن: «I'd like a latte».", "next": "n1"}
+        ]
+      },
+      {
+        "id": "n2",
+        "line": "Sure. What size would you like — small, medium or large?",
+        "lineFa": "حتماً. چه اندازه‌ای — کوچک، متوسط یا بزرگ؟",
+        "hintFa": "اندازه را با «a …, please» بگو.",
+        "options": [
+          {"id": "a", "say": "A medium, please.", "sayFa": "یک متوسط، لطفاً.", "correct": true, "feedbackFa": "درست و طبیعی. حرف تعریف a را فراموش نکن.", "next": "n3"},
+          {"id": "b", "say": "Medium size yes.", "sayFa": "اندازهٔ متوسط بله.", "correct": false, "feedbackFa": "معنا می‌رسد ولی نامرتب است. «A medium, please.» کامل‌تر است.", "next": "n2"},
+          {"id": "c", "say": "I don't know.", "sayFa": "نمی‌دانم.", "correct": false, "feedbackFa": "اگر مطمئن نیستی می‌توانی بپرسی: «What's in a medium?» — ولی اینجا یک اندازه انتخاب کن.", "next": "n2"}
+        ]
+      },
+      {
+        "id": "n3",
+        "line": "Great. Would you like any milk with that — regular, oat or none?",
+        "lineFa": "عالی. شیر می‌خواهید — معمولی، جو دوسر یا بدون شیر؟",
+        "hintFa": "با «Regular, please» یا «No milk, thanks» جواب بده.",
+        "options": [
+          {"id": "a", "say": "Regular milk, please.", "sayFa": "شیر معمولی، لطفاً.", "correct": true, "feedbackFa": "عالی. برای رد کردن: «No milk, thanks».", "next": "n4"},
+          {"id": "b", "say": "Yes.", "sayFa": "بله.", "correct": false, "feedbackFa": "بله کدام؟ باید نوع شیر را بگویی: «Oat milk, please».", "next": "n3"},
+          {"id": "c", "say": "Milk is good.", "sayFa": "شیر خوب است.", "correct": false, "feedbackFa": "نامشخص است. نوع را بگو: regular یا oat.", "next": "n3"}
+        ]
+      },
+      {
+        "id": "n4",
+        "line": "Perfect. That's three pounds forty. Take a seat and I'll bring it over.",
+        "lineFa": "عالی. سه پوند و چهل پنس می‌شود. بنشینید، می‌آورم.",
+        "hintFa": "با «Thank you» یا «Thanks a lot» تمام کن.",
+        "options": [
+          {"id": "a", "say": "Thank you very much.", "sayFa": "خیلی ممنون.", "correct": true, "feedbackFa": "پایان مؤدبانه. «Cheers» هم در بریتانیا رایج است.", "next": "end"},
+          {"id": "b", "say": "Nothing.", "sayFa": "هیچی.", "correct": false, "feedbackFa": "در انگلیسی جواب دادن با سکوت یا «nothing» بی‌ادب است. «Thanks» کافی است.", "next": "n4"},
+          {"id": "c", "say": "Give me.", "sayFa": "بده.", "correct": false, "feedbackFa": "بعد از پرداخت لازم نیست چیزی بخواهی؛ فقط تشکر کن.", "next": "n4"}
+        ],
+        "endFa": "آفرین! سفارش دادی، اندازه و شیر را گفتی و مؤدبانه تمام کردی."
+      }
+    ]
+  },
+  {
+    "id": "rp-doctor",
+    "title": "At the Doctor's",
+    "titleFa": "مطب دکتر",
+    "settingFa": "یک مطب در نیویورک. دکتر دربارهٔ علائم می‌پرسد.",
+    "goalFa": "علائم را توصیف کنی، مدت و شدت را بگویی و سؤال دکتر را بفهمی.",
+    "cefr": "B1-B2",
+    "accent": "us",
+    "topics": ["daily"],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Come on in. What brings you in today?",
+        "lineFa": "بیایید داخل. امروز چه مشکلی دارید؟",
+        "hintFa": "برای علامت: «I've had a … for two days».",
+        "options": [
+          {"id": "a", "say": "I've had a sore throat and a headache for two days.", "sayFa": "دو روز است گلودرد و سردرد دارم.", "correct": true, "feedbackFa": "کامل: علائم + مدت با present perfect (I've had).", "next": "n2"},
+          {"id": "b", "say": "I am sick.", "sayFa": "مریضم.", "correct": false, "feedbackFa": "کلی است. دکتر به جزئیات نیاز دارد: چه علامتی و از چه زمانی.", "next": "n1"},
+          {"id": "c", "say": "You tell me.", "sayFa": "شما بگویید.", "correct": false, "feedbackFa": "این جواب مناسب نیست؛ دکتر نمی‌تواند حدس بزند.", "next": "n1"}
+        ]
+      },
+      {
+        "id": "n2",
+        "line": "I see. On a scale of one to ten, how bad is the headache?",
+        "lineFa": "متوجه شدم. از یک تا ده، سردرد چقدر بد است؟",
+        "hintFa": "عدد بگو و مقایسه کن: «About a six. It's worse in the morning.»",
+        "options": [
+          {"id": "a", "say": "About a six. It's worse in the morning.", "sayFa": "حدود شش. صبح‌ها بدتر است.", "correct": true, "feedbackFa": "عالی: عدد + زمانی که بدتر است.", "next": "n3"},
+          {"id": "b", "say": "Bad.", "sayFa": "بد.", "correct": false, "feedbackFa": "دکتر عدد خواسته. «About a six» جواب درست است.", "next": "n2"},
+          {"id": "c", "say": "Ten! Ten!", "sayFa": "ده! ده!", "correct": false, "feedbackFa": "اگر واقعاً ده است اشکال ندارد، ولی اگر اغراق کنی درمان درست نمی‌شود. صادقانه: «About a six».", "next": "n2"}
+        ]
+      },
+      {
+        "id": "n3",
+        "line": "Any fever? And are you taking anything for it?",
+        "lineFa": "تب دارید؟ و دارویی مصرف می‌کنید؟",
+        "hintFa": "دو سؤال است؛ به هر دو جواب بده: «No fever. I took …»",
+        "options": [
+          {"id": "a", "say": "No fever. I took some painkillers, but they didn't help much.", "sayFa": "تب ندارم. مسکن خوردم ولی زیاد کمک نکرد.", "correct": true, "feedbackFa": "کامل و دقیق: didn't help = کمک نکرد.", "next": "n4"},
+          {"id": "b", "say": "Yes.", "sayFa": "بله.", "correct": false, "feedbackFa": "به کدام سؤال؟ دو سؤال بود. بگو: «No fever, and I took a painkiller».", "next": "n3"},
+          {"id": "c", "say": "I don't like medicine.", "sayFa": "دارو دوست ندارم.", "correct": false, "feedbackFa": "سؤال این نبود که دوست داری یا نه؛ پرسید مصرف کردی یا نه.", "next": "n3"}
+        ]
+      },
+      {
+        "id": "n4",
+        "line": "Okay. It sounds like a mild infection. I'll prescribe something — take it twice a day after meals. Any questions?",
+        "lineFa": "باشه. به نظر عفونت خفیف است. دارویی تجویز می‌کنم — روزی دو بار بعد از غذا. سؤالی داری؟",
+        "hintFa": "اگر سؤال داری بپرس؛ وگرنه تشکر کن. «How long should I take it?»",
+        "options": [
+          {"id": "a", "say": "How long should I take it? And thank you.", "sayFa": "چند روز مصرف کنم؟ و ممنون.", "correct": true, "feedbackFa": "سؤال خوب و مؤدبانه. How long + should I?", "next": "end"},
+          {"id": "b", "say": "No. Bye.", "sayFa": "نه. خداحافظ.", "correct": false, "feedbackFa": "کمی بریده و بی‌ادب است. «No, thank you» بهتر است.", "next": "n4"},
+          {"id": "c", "say": "What is twice?", "sayFa": "twice یعنی چی؟", "correct": false, "feedbackFa": "سؤالت درست است ولی این‌طور بپرس: «Sorry, twice a day — does that mean morning and night?»", "next": "n4"}
+        ],
+        "endFa": "عالی! علائم را دقیق گفتی و سؤال روشن‌کننده پرسیدی."
+      }
+    ]
+  },
+  {
+    "id": "rp-checkin",
+    "title": "Hotel Check-in",
+    "titleFa": "تحویل گرفتن اتاق هتل",
+    "settingFa": "پذیرش یک هتل در سیدنی. کارمند پذیرش مهمان را ثبت می‌کند.",
+    "goalFa": "رزرو را تأیید کنی، مدت اقامت بگویی و دربارهٔ صبحانه و وای‌فای بپرسی.",
+    "cefr": "A2-B1",
+    "accent": "mixed",
+    "topics": ["travel"],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Good afternoon! Do you have a reservation with us?",
+        "lineFa": "عصر بخیر! رزرو دارید؟",
+        "hintFa": "«Yes, under the name …» برای رزرو به اسم کسی.",
+        "options": [
+          {"id": "a", "say": "Yes, under the name Sara Mohammadi.", "sayFa": "بله، به نام سارا محمدی.", "correct": true, "feedbackFa": "عالی. under the name = به نام.", "next": "n2"},
+          {"id": "b", "say": "Maybe.", "sayFa": "شاید.", "correct": false, "feedbackFa": "مطمئن باش! «Yes, I have a reservation» یا «No, I don't».", "next": "n1"},
+          {"id": "c", "say": "I want room.", "sayFa": "اتاق می‌خواهم.", "correct": false, "feedbackFa": "اول باید به سؤال جواب بدهی: رزرو داری یا نه.", "next": "n1"}
+        ]
+      },
+      {
+        "id": "n2",
+        "line": "Found it. How many nights will you be staying?",
+        "lineFa": "پیدا شد. چند شب می‌مانید؟",
+        "hintFa": "«For three nights» یا «Three nights».",
+        "options": [
+          {"id": "a", "say": "For three nights, until Friday.", "sayFa": "سه شب، تا جمعه.", "correct": true, "feedbackFa": "کامل: مدت + تا چه زمانی.", "next": "n3"},
+          {"id": "b", "say": "Long time.", "sayFa": "زمان زیاد.", "correct": false, "feedbackFa": "دقیق بگو: «Three nights».", "next": "n2"},
+          {"id": "c", "say": "Friday.", "sayFa": "جمعه.", "correct": false, "feedbackFa": "نصف جواب است. «Until Friday — three nights» کامل است.", "next": "n2"}
+        ]
+      },
+      {
+        "id": "n3",
+        "line": "Great. Breakfast is from seven to ten. Would you like a room on a higher floor?",
+        "lineFa": "عالی. صبحانه از هفت تا ده است. اتاق در طبقهٔ بالاتر می‌خواهید؟",
+        "hintFa": "ترجیح بگو: «Yes, please» یا «I'd prefer a lower floor».",
+        "options": [
+          {"id": "a", "say": "Yes, a higher floor, please. And is the Wi-Fi free?", "sayFa": "بله، طبقهٔ بالاتر لطفاً. و وای‌فای رایگان است؟", "correct": true, "feedbackFa": "پاسخ + سؤال مؤدبانه. عالی.", "next": "n4"},
+          {"id": "b", "say": "Wi-Fi?", "sayFa": "وای‌فای؟", "correct": false, "feedbackFa": "سؤال کامل بپرس: «Is the Wi-Fi free?».", "next": "n3"},
+          {"id": "c", "say": "Don't care.", "sayFa": "اهمیت نمی‌دهم.", "correct": false, "feedbackFa": "بی‌ادب است. «Either is fine, thanks» بگو.", "next": "n3"}
+        ]
+      },
+      {
+        "id": "n4",
+        "line": "The Wi-Fi is free, and here's your key card. Breakfast vouchers are inside. Enjoy your stay!",
+        "lineFa": "وای‌فای رایگان است و این کارت کلید شما. کوپن‌های صبحانه داخلش است. اقامت خوبی داشته باشید!",
+        "hintFa": "با «Thank you, you too» یا «Thanks very much» تمام کن.",
+        "options": [
+          {"id": "a", "say": "Thank you very much. Have a good evening!", "sayFa": "خیلی ممنون. عصر بخیر!", "correct": true, "feedbackFa": "پایان کامل و دوستانه.", "next": "end"},
+          {"id": "b", "say": "OK.", "sayFa": "باشه.", "correct": false, "feedbackFa": "کمی سرد است. «Thanks, you too» کافی و گرم است.", "next": "n4"},
+          {"id": "c", "say": "Where is my room?", "sayFa": "اتاقم کجاست؟", "correct": false, "feedbackFa": "سؤال خوبی است ولی اول تشکر کن، بعد بپرس: «Thanks! Which floor is the room on?»", "next": "n4"}
+        ],
+        "endFa": "احسنت! رزروت را تأیید کردی، مدت گفتی و دو سؤال کاربردی پرسیدی."
+      }
+    ]
+  },
+  {
+    "id": "rp-meeting",
+    "title": "Disagreeing Politely in a Meeting",
+    "titleFa": "مخالفت مؤدبانه در جلسه",
+    "settingFa": "جلسهٔ تیم. همکارت پیشنهادی می‌دهد که به نظرت عملی نیست.",
+    "goalFa": "با احترام مخالفت کنی، دلیل بگویی و جایگزین پیشنهاد بدهی.",
+    "cefr": "B2-C1",
+    "accent": "us",
+    "topics": ["work"],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "So I think we should move the launch up to next Friday. Everyone on board?",
+        "lineFa": "پس فکر می‌کنم راه‌اندازی را به جمعهٔ هفتهٔ آینده بیاوریم. همه موافق‌اند؟",
+        "hintFa": "اول نظر را تصدیق کن، بعد مخالفت: «I see your point, but …»",
+        "options": [
+          {"id": "a", "say": "I see your point, but I'm not sure next Friday gives us enough time to test.", "sayFa": "حرفت را می‌فهمم، ولی مطمئن نیستم جمعهٔ هفتهٔ آینده وقت کافی برای تست بدهد.", "correct": true, "feedbackFa": "ساختار کامل: تصدیق + but + دلیل مشخص.", "next": "n2"},
+          {"id": "b", "say": "No, that's a bad idea.", "sayFa": "نه، ایدهٔ بدی است.", "correct": false, "feedbackFa": "مستقیم و تند است. با «I see your point, but …» شروع کن.", "next": "n1"},
+          {"id": "c", "say": "Yes, fine.", "sayFa": "بله، باشه.", "correct": false, "feedbackFa": "اگر مخالفی، گفتن «fine» مشکل را به بعد می‌اندازد. مؤدبانه مخالفت کن.", "next": "n1"}
+        ]
+      },
+      {
+        "id": "n2",
+        "line": "Fair enough. What would you suggest instead?",
+        "lineFa": "منصفانه است. به‌جایش چه پیشنهاد داری؟",
+        "hintFa": "جایگزین مشخص: «What if we …?» یا «How about …?»",
+        "options": [
+          {"id": "a", "say": "What if we launch the Friday after, and use this week only for testing?", "sayFa": "اگر جمعهٔ بعدش راه‌اندازی کنیم و این هفته را فقط برای تست بگذاریم؟", "correct": true, "feedbackFa": "پیشنهاد مشخص و قابل‌اجرا. What if + گذشتهٔ ساده برای پیشنهاد.", "next": "n3"},
+          {"id": "b", "say": "I don't know. Something else.", "sayFa": "نمی‌دانم. چیز دیگری.", "correct": false, "feedbackFa": "مخالفت بدون جایگزین کم‌ارزش است. یک زمان مشخص پیشنهاد بده.", "next": "n2"},
+          {"id": "c", "say": "You decide.", "sayFa": "شما تصمیم بگیر.", "correct": false, "feedbackFa": "در جلسه باید نظر بدهی؛ «What if we …» بگو.", "next": "n2"}
+        ]
+      },
+      {
+        "id": "n3",
+        "line": "That could work. But the client is pushing hard for the earlier date. How do we handle that?",
+        "lineFa": "می‌تواند جواب بدهد. ولی مشتری روی تاریخ زودتر اصرار دارد. چطور مدیریتش کنیم؟",
+        "hintFa": "راه‌حل میانی: «We could explain that … and offer …»",
+        "options": [
+          {"id": "a", "say": "We could explain that a week of testing prevents bigger delays, and offer a preview on Friday.", "sayFa": "می‌توانیم توضیح بدهیم که یک هفته تست از تأخیرهای بزرگ‌تر جلوگیری می‌کند و یک پیش‌نمایش جمعه پیشنهاد بدهیم.", "correct": true, "feedbackFa": "دلیل + پیشنهاد میانی. prevents + اسم/gerund.", "next": "n4"},
+          {"id": "b", "say": "The client is wrong.", "sayFa": "مشتری اشتباه می‌کند.", "correct": false, "feedbackFa": "دربارهٔ مشتری این‌طور حرف نزن. روی ریسک و راه‌حل تمرکز کن.", "next": "n3"},
+          {"id": "c", "say": "Let's just do what they want.", "sayFa": "هرچه می‌خواهند همان را بکنیم.", "correct": false, "feedbackFa": "دادن امتیاز بی‌دلیل اعتبار فنی تیم را پایین می‌آورد. یک پیشنهاد میانی بده.", "next": "n3"}
+        ]
+      },
+      {
+        "id": "n4",
+        "line": "Good thinking. Let's go with the preview plan. Thanks for pushing back on this.",
+        "lineFa": "فکر خوبی است. با طرح پیش‌نمایش جلو می‌رویم. ممنون که مخالفت کردی.",
+        "hintFa": "پاسخ کوتاه و حرفه‌ای بده.",
+        "options": [
+          {"id": "a", "say": "Happy to help — I think it'll save us a lot of stress later.", "sayFa": "خوشحال می‌کنم — فکر می‌کنم بعداً از خیلی استرس نجاتمان می‌دهد.", "correct": true, "feedbackFa": "طبیعی و حرفه‌ای. Happy to help.", "next": "end"},
+          {"id": "b", "say": "I told you so.", "sayFa": "بهت گفتم.", "correct": false, "feedbackFa": "پیروزی را نشان نده؛ «Glad we found a middle ground» بهتر است.", "next": "n4"},
+          {"id": "c", "say": "Nothing.", "sayFa": "هیچی.", "correct": false, "feedbackFa": "سکوت بعد از تشکر سرد است؛ یک جمله بگو.", "next": "n4"}
+        ],
+        "endFa": "عالی! مؤدبانه مخالفت کردی، دلیل داشتی و راه‌حل میانی پیشنهاد دادی."
+      }
+    ]
+  }
+]

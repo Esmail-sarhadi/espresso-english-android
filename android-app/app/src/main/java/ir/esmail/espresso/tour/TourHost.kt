@@ -91,7 +91,11 @@ fun TourHost(
     }
 
     val step = controller.current
-    if (controller.active && step != null) {
+    // Hide the spotlight while the learner has navigated somewhere else (e.g. opened a tool from a
+    // highlighted card): a tooltip for the Library makes no sense on top of the Role-play screen.
+    // The tour stays active and re-appears when they come back to the step's route.
+    val onStepRoute = step?.route == currentRoute || (step?.route == R_LESSON_FIRST && currentRoute == "player")
+    if (controller.active && step != null && onStepRoute) {
         val bounds = step.anchor?.let { controller.registry.rect(it) }
         TourOverlay(
             frame = TourFrame(

@@ -78,6 +78,8 @@ class AppViewModel(private val container: AppContainer) : ViewModel() {
     val screenText = container.screenText
     val nowPlaying = container.nowPlaying
 
+    val scenarios = container.scenarios
+
     init {
         loadContent()
         viewModelScope.launch {

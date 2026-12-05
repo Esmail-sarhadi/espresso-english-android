@@ -94,6 +94,7 @@ private const val ROUTE_REVIEW = "review"
 private const val ROUTE_NOTEBOOK = "notebook"
 private const val ROUTE_PODCASTS = "podcasts"
 private const val ROUTE_CATEGORIES = "categories"
+private const val ROUTE_ROLEPLAY = "roleplay"
 private const val ROUTE_SETTINGS = "settings"
 private const val ROUTE_PLAYER = "player"
 private const val ROUTE_QUIZ = "quiz"
@@ -285,6 +286,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         onOpenSpeak = { navController.navigate(ROUTE_SPEAK) },
                         onOpenStats = { navController.navigate(ROUTE_STATS) },
                         onOpenCategories = { navController.navigate(ROUTE_CATEGORIES) },
+                        onOpenRoleplay = { navController.navigate(ROUTE_ROLEPLAY) },
                     )
                 }
 
@@ -299,6 +301,20 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         bottomInset = LocalBottomInset.current,
                         onOpenEpisode = { navController.navigate("$ROUTE_PLAYER/${it.id}") },
                         initialFilter = entry.arguments?.getString("filter"),
+                    )
+                }
+
+                composable(
+                    route = ROUTE_ROLEPLAY,
+                    enterTransition = { slideInVertically(tween(260)) { it } },
+                    exitTransition = { fadeOut(tween(140)) },
+                    popEnterTransition = { fadeIn(tween(140)) },
+                    popExitTransition = { slideOutVertically(tween(220)) { it } },
+                ) {
+                    ir.esmail.espresso.ui.screens.RoleplayScreen(
+                        vm = vm,
+                        bottomInset = LocalBottomInset.current,
+                        onClose = { navController.popBackStack() },
                     )
                 }
 

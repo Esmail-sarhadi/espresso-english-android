@@ -37,6 +37,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.ChevronLeft
+import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Style
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Icon
@@ -93,6 +94,7 @@ fun HomeScreen(
     onOpenSpeak: () -> Unit,
     onOpenStats: () -> Unit,
     onOpenCategories: () -> Unit = {},
+    onOpenRoleplay: () -> Unit = {},
 ) {
     val palette = espresso
     val progress by vm.progress.collectAsStateWithLifecycle()
@@ -191,6 +193,13 @@ fun HomeScreen(
                 }
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ToolCard(
+                        title = "تمرین مکالمه",
+                        subtitle = "نقش‌آفرینی با گفتار",
+                        icon = Icons.Rounded.Forum,
+                        modifier = Modifier.weight(1f),
+                        onClick = onOpenRoleplay,
+                    )
                     ToolCard(
                         title = "آمار پیشرفت",
                         subtitle = "زنجیرهٔ روزها و اهداف",

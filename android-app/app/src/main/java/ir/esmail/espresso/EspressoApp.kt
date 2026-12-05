@@ -64,6 +64,8 @@ class AppContainer(context: Context) {
     val screenText: ScreenTextRecognizer by lazy { ScreenTextRecognizer() }
 
     val nowPlaying: NowPlayingDetector by lazy { NowPlayingDetector(appContext) }
+
+    val scenarios: ir.esmail.espresso.data.ScenarioRepository by lazy { ir.esmail.espresso.data.ScenarioRepository(appContext) }
 }
 
 class EspressoApp : Application() {

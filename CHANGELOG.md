@@ -5,6 +5,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [5.5.0] — 2026-12-05
 
+### Added — conversation practice (phase 6)
+- **Branching role-play, offline** (architecture 3 of `docs/AI-CONVERSATION-FEASIBILITY-FA.md`,
+  approved by management): 4 authored scenarios (A2-B1 café order, A2-B1 hotel check-in, B1-B2 at
+  the doctor, B2-C1 disagreeing in a meeting), 4 nodes each. The other person's line is shown and
+  spoken; the learner answers by tapping a reply or by saying it (device speech recognition). A
+  wrong reply gets a rule-based explanation and the node repeats; a right one advances. Speech is
+  matched to the closest reply by token overlap and scored word-by-word.
+- **Pronunciation scorer fixes**: `I'd / you'd / we'll / isn't …` contractions now expand in both
+  directions; fillers (um, uh, thanks) are dropped; extra words cost a quarter instead of a full
+  word; "like" is no longer treated as a filler. 46 unit tests green.
+- Feasibility document: three architectures compared (on-device LLM, server proxy, offline
+  branching), Iran sanctions/filtering facts, store rules, privacy impact, honest limits of
+  ASR-based pronunciation scoring (no intonation claims).
+- Tour overlay now hides while the learner is on a different screen than its step.
+
+### Tested
+- Emulator API 35 x86_64: Home → «تمرین مکالمه» → doctor scenario → wrong reply feedback →
+  3 right replies → «مرور تمام شد · ۴ پاسخ درست از ۵ تلاش». English bubble is LTR. 0 crashes.
+- **Not tested**: the microphone path (emulator has no recognizer); ARM.
+
 ### Added — content pipeline + first new lessons (phase 5)
 - **`content-pipeline/`**: `build_lesson.py` turns a reviewed source JSON (paragraphs EN+FA, vocab,
   phrases) into a complete episode with proportional word timings and a 150-wpm duration;
