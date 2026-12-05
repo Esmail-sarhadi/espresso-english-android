@@ -58,8 +58,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // R8 on since 5.5.0 (phase 7): dex ~50 MB -> much smaller. Rules in proguard-rules.pro
+            // keep the JNI (sherpa-onnx/piper), Room, serialization and Media3 surfaces.
+            isMinifyEnabled = true
+            isShrinkResources = true
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

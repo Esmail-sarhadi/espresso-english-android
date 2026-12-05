@@ -1,0 +1,62 @@
+name: Android CI
+
+# Build + unit tests + content gate on every push/PR to main.
+# The debug variant is used so no signing material is needed; release builds stay a local,
+# signed step (see docs/PUBLISHING-FA.md).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android-app/**"
+      - "content-pipeline/**"
+      - ".github/workflows/android.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "android-app/**"
+      - "content-pipeline/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Content gate (structure, labels, CEFR/accent, review flags)
+        run: python3 android-app/tools/validate_content.py
+
+      # review_content exits 1 when anything is flagged (profanity, promo title, source/host
+      # mismatch, pending removal); the repo is clean, so a non-zero exit means a new unsafe
+      # entry slipped in and the build must fail.
+      - name: Title/label review (must be clean)
+        run: python3 android-app/tools/review_content.py
+
+      - name: Unit tests (JVM)
+        run: cd android-app && ./gradlew testDebugUnitTest --no-daemon --console=plain
+
+      - name: Assemble debug (x86_64 only, fast)
+        run: cd android-app && ./gradlew assembleDebug -Px86Only --no-daemon --console=plain
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-x86_64
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: warn

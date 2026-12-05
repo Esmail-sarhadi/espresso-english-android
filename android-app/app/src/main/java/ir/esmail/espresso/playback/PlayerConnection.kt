@@ -79,6 +79,12 @@ class PlayerConnection(private val context: Context, private val ttsCache: TtsCa
             val ended = playbackState == Player.STATE_ENDED
             _state.update { it.copy(isBuffering = buffering, ended = ended) }
             syncFromController()
+            // Audio-only mode: when a lesson finishes and the learner allows it, build and play the
+            // next one. Synthesis takes a moment, so the "preparing" indicator shows first.
+            if (ended && autoPlayNext) {
+                val next = queue.getOrNull(queueIndex + 1) ?: return
+                scope.launch { playQueue(queue, queueIndex + 1) }
+            }
         }
 
         override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
@@ -170,9 +176,15 @@ class PlayerConnection(private val context: Context, private val ttsCache: TtsCa
     /* Commands                                                                             */
     /* ------------------------------------------------------------------------------------ */
 
+    /** The list the current lesson was started from, for «پخش خودکار درس بعدی». */
+    private var queue: List<Episode> = emptyList()
+    private var queueIndex: Int = -1
+
     fun playQueue(episodes: List<Episode>, startIndex: Int, startMs: Long = 0L) {
         if (episodes.isEmpty()) return
         val index = startIndex.coerceIn(0, episodes.lastIndex)
+        queue = episodes
+        queueIndex = index
         val episode = episodes[index]
         scope.launch {
             val mediaController = withTimeoutOrNull(8_000) { ready.await() } ?: return@launch

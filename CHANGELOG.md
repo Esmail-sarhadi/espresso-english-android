@@ -5,6 +5,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [5.5.0] — 2026-12-05
 
+### Changed — size & stability (phase 7)
+- **R8 / minify enabled** on release with keep rules for the sherpa-onnx and piper-phonemize JNI
+  surfaces, Room entities, kotlinx.serialization companions and Media3. x86_64 build: dex 50 MB →
+  7.5 MB (APK 109 → 105 MB; the rest is native libraries). `mapping.txt` is produced for crash
+  de-obfuscation. Verified on the emulator: content loads, Piper initialises and synthesises,
+  playback reaches PLAYING, 0 crashes.
+- **Auto-advance** (audio-only mode): when a lesson ends and «پخش خودکار درس بعدی» is on, the next
+  lesson is built and played automatically; the «در حال ساخت صوت» indicator shows while it
+  synthesises.
+- **CI** (`.github/workflows/android.yml`): content gate + title review (must be clean), JVM unit
+  tests, debug assemble on every push/PR.
+
+### Not tested under R8
+- ARM device; WorkManager reminder firing; backup import through the file picker; microphone.
+
 ### Added — conversation practice (phase 6)
 - **Branching role-play, offline** (architecture 3 of `docs/AI-CONVERSATION-FEASIBILITY-FA.md`,
   approved by management): 4 authored scenarios (A2-B1 café order, A2-B1 hotel check-in, B1-B2 at
