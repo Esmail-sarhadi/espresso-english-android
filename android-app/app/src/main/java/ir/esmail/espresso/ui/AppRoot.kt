@@ -129,6 +129,9 @@ private val TABS = listOf(
 @Composable
 fun AppRoot(vm: AppViewModel) {
     val content by vm.content.collectAsStateWithLifecycle()
+    var introduction by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) { kotlinx.coroutines.delay(1350); introduction = false }
+    if (introduction) { SplashScreen(); return }
     when (val state = content) {
         is ContentState.Loading -> SplashScreen()
         is ContentState.Failed -> ErrorScreen(message = state.message, onRetry = { vm.loadContent() })
@@ -146,11 +149,7 @@ private fun SplashScreen() {
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Image(
-                painter = painterResource(R.drawable.brand_mark),
-                contentDescription = null,
-                modifier = Modifier.size(88.dp).clip(RoundedCornerShape(24.dp)),
-            )
+            BrandMotion(size = 150.dp)
             Spacer(Modifier.height(18.dp))
             Text(
                 text = "Espresso English",
@@ -211,24 +210,12 @@ private fun ErrorScreen(message: String, onRetry: () -> Unit) {
     }
 }
 
-/** True while the tour is actively running: forward navigation and back are locked. */
-private fun tourLocked(): Boolean {
-    val c = TourBridge.controller ?: return false
-    return c.active && c.current != null
-}
-
-/**
- * Guarded navigation: while the tour runs, only the route the tour itself requested may open,
- * so the spotlight can never be left behind on a screen the learner wandered away from.
- */
 private fun NavHostController.navigateSafe(route: String, builder: NavOptionsBuilder.() -> Unit = {}) {
-    val c = TourBridge.controller
-    if (c != null && c.active && c.current != null && route != c.requestedRoute) return
     navigate(route, builder)
 }
 
 private fun NavHostController.popSafe() {
-    if (!tourLocked()) popBackStack()
+    popBackStack()
 }
 
 private fun NavHostController.navigateTopLevel(route: String) {
@@ -242,9 +229,8 @@ private fun NavHostController.navigateTopLevel(route: String) {
 /** Top-level navigation for the tour itself: never blocked by the guard. */
 private fun NavHostController.navigateTopLevelRaw(route: String) {
     navigate(route) {
-        popUpTo(graph.findStartDestination().id) { saveState = true }
+        popUpTo(graph.findStartDestination().id)
         launchSingleTop = true
-        restoreState = true
     }
 }
 
@@ -256,7 +242,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
     val route = backStackEntry?.destination?.route.orEmpty()
     // Route of the *visible* destination ("home", "library", "player", ...), used by the tour.
     val visibleRoute = route.substringBefore('/').substringBefore('?')
-    val showChrome = TABS.any { it.route == visibleRoute }
+    val showChrome = TABS.any { it.route == visibleRoute } && !ir.esmail.espresso.tour.TourBridge.welcomeVisible
 
     val playerState by vm.player.state.collectAsStateWithLifecycle()
     val currentEpisode = bundle.episode(playerState.episodeId)
@@ -410,6 +396,7 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                         bundle = bundle,
                         bottomInset = LocalBottomInset.current,
                         onClose = { navController.popSafe() },
+                        onOpenLesson = { navController.navigateSafe("$ROUTE_PLAYER/${it.id}") },
                     )
                 }
 
@@ -574,14 +561,23 @@ private fun MainNavigation(vm: AppViewModel, bundle: ContentBundle) {
                 currentRoute = visibleRoute,
                 navigate = { target ->
                     when {
-                        target == ir.esmail.espresso.tour.R_LESSON_FIRST ->
-                            navController.navigate("$ROUTE_PLAYER/${bundle.episodes.firstOrNull()?.id.orEmpty()}")
-                        target == ir.esmail.espresso.tour.R_SONG -> navController.navigate(ROUTE_SONG)
-                        target == ir.esmail.espresso.tour.R_SCAN -> navController.navigate(ROUTE_SCAN)
-                        target == ir.esmail.espresso.tour.R_ROLEPLAY -> navController.navigate(ROUTE_ROLEPLAY)
-                        target == ir.esmail.espresso.tour.R_CONVERSATIONS -> navController.navigate(ROUTE_CONVERSATIONS)
-                        target == ROUTE_SETTINGS -> navController.navigate(ROUTE_SETTINGS)
+                        target == ir.esmail.espresso.tour.R_LESSON_FIRST -> {
+                            val firstId = bundle.episodes.firstOrNull()?.id
+                            if (firstId != null) {
+                                vm.player.pause()
+                                navController.navigate("$ROUTE_PLAYER/$firstId") { launchSingleTop = true }
+                            } else {
+                                navController.navigateTopLevelRaw(ROUTE_LIBRARY)
+                            }
+                        }
+                        target == ir.esmail.espresso.tour.R_PODCASTS -> navController.navigate(ROUTE_PODCASTS) { launchSingleTop = true }
+                        target == ir.esmail.espresso.tour.R_SONG -> navController.navigate(ROUTE_SONG) { launchSingleTop = true }
+                        target == ir.esmail.espresso.tour.R_SCAN -> navController.navigate(ROUTE_SCAN) { launchSingleTop = true }
+                        target == ir.esmail.espresso.tour.R_ROLEPLAY -> navController.navigate(ROUTE_ROLEPLAY) { launchSingleTop = true }
+                        target == ir.esmail.espresso.tour.R_CONVERSATIONS -> navController.navigate(ROUTE_CONVERSATIONS) { launchSingleTop = true }
+                        target == ROUTE_SETTINGS -> navController.navigate(ROUTE_SETTINGS) { launchSingleTop = true }
                         TABS.any { it.route == target } -> navController.navigateTopLevelRaw(target)
+                        else -> navController.navigate(target) { launchSingleTop = true }
                     }
                 },
             )

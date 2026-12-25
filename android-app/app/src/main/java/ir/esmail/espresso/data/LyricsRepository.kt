@@ -92,21 +92,29 @@ class LyricsRepository {
     // ---------------------------------------------------------------- search
 
     suspend fun search(query: String, limit: Int = 10): Result<SearchOutcome> =
+        search(query, artistHint = "", durationSec = 0, limit = limit)
+
+    suspend fun search(
+        query: String,
+        artistHint: String,
+        durationSec: Int = 0,
+        limit: Int = 15,
+    ): Result<SearchOutcome> =
         withContext(Dispatchers.IO) {
             runCatching {
-                val clean = cleanQuery(query)
+                val clean = TrackMatcher.cleanTitle(query, artistHint).ifBlank { query.trim() }
                 if (clean.isBlank()) throw IllegalArgumentException("نام آهنگ یا خواننده را وارد کن.")
-                val variants = queryVariants(clean)
+                val variants = TrackMatcher.queryCandidates(query, artistHint).ifEmpty { listOf(clean) }
 
                 val groups = coroutineScope {
-                    val lrclib = async { guard("LRCLIB") { searchLrclib(variants, limit) } }
-                    val itunes = async { guard("iTunes") { searchItunes(clean, limit) } }
-                    val deezer = async { guard("Deezer") { searchDeezer(clean, limit) } }
+                    val lrclib = async { guard("LRCLIB") { searchLrclib(variants, limit * 2) } }
+                    val itunes = async { guard("iTunes") { searchItunesMulti(variants, limit * 2) } }
+                    val deezer = async { guard("Deezer") { searchDeezerMulti(variants, limit * 2) } }
                     listOf(lrclib.await(), itunes.await(), deezer.await())
                 }
 
                 SearchOutcome(
-                    hits = mergeHits(groups.map { it.hits }, clean).take(limit),
+                    hits = mergeHits(groups.map { it.hits }, clean, artistHint, durationSec).take(limit),
                     reports = groups.map { it.report },
                 )
             }
@@ -124,17 +132,42 @@ class LyricsRepository {
         Group(ProviderReport(name, Reach.BLOCKED, error.message.orEmpty()), emptyList())
     }
 
-    private fun searchLrclib(variants: List<String>, limit: Int): List<TrackHit> {
-        for (candidate in variants) {
-            // LRCLIB's documented free-text parameter is `q`; `query_string` is the legacy name
-            // and silently returns nothing on the current API.
-            val url = URL("$LRCLIB/api/search?q=${URLEncoder.encode(candidate, "UTF-8")}")
-            val body = read(url)
-            val all = json.decodeFromString<List<TrackHit>>(body)
-            val hits = all.filter { it.trackName.isNotBlank() }.map { it.copy(provider = TrackHit.PROVIDER_LRCLIB) }
-            if (hits.isNotEmpty()) return hits.take(limit)
+    /** Tries several cleaned query variants and merges whatever comes back, tolerating partial failures. */
+    private fun multiQuery(variants: List<String>, fetch: (String) -> List<TrackHit>): List<TrackHit> {
+        val collected = ArrayList<TrackHit>()
+        val seen = HashSet<String>()
+        var anySuccess = false
+        var lastError: Throwable? = null
+        for (candidate in variants.take(3)) {
+            try {
+                val hits = fetch(candidate)
+                anySuccess = true
+                for (h in hits) {
+                    val key = "${h.provider}|${h.id}|${TrackMatcher.normalizeTitle(h.trackName)}|${TrackMatcher.normalizeArtist(h.artistName)}"
+                    if (seen.add(key)) collected.add(h)
+                }
+            } catch (e: Throwable) {
+                lastError = e
+            }
+            if (collected.size >= 60) break
         }
-        return emptyList()
+        if (!anySuccess && lastError != null) throw lastError
+        return collected
+    }
+
+    private fun searchLrclib(variants: List<String>, limit: Int): List<TrackHit> = multiQuery(variants) { candidate ->
+        val url = URL("$LRCLIB/api/search?q=${URLEncoder.encode(candidate, "UTF-8")}")
+        val body = read(url)
+        val all = json.decodeFromString<List<TrackHit>>(body)
+        all.filter { it.trackName.isNotBlank() }.map { it.copy(provider = TrackHit.PROVIDER_LRCLIB) }.take(limit)
+    }
+
+    private fun searchItunesMulti(variants: List<String>, limit: Int): List<TrackHit> = multiQuery(variants) { candidate ->
+        searchItunes(candidate, limit.coerceAtMost(40))
+    }
+
+    private fun searchDeezerMulti(variants: List<String>, limit: Int): List<TrackHit> = multiQuery(variants) { candidate ->
+        searchDeezer(candidate, limit.coerceAtMost(40))
     }
 
     private fun searchItunes(query: String, limit: Int): List<TrackHit> {
@@ -178,21 +211,71 @@ class LyricsRepository {
         runCatching {
             if (track.hasLyrics) return@runCatching track
 
-            lookupLrclib(track.trackName, track.artistName, track.duration.toInt())
-                ?.takeIf { it.hasLyrics }
-                ?.let { return@runCatching it.copy(provider = TrackHit.PROVIDER_LRCLIB) }
+            val cleanT = TrackMatcher.cleanTitle(track.trackName, track.artistName).ifBlank { track.trackName }
+            val normT = TrackMatcher.normalizeTitle(track.trackName, track.artistName)
+                .replace(TrackMatcher.versionTagRegexPublic, " ")
+                .replace(Regex("\\s+"), " ").trim()
+                .ifBlank { cleanT }
+            val artistClean = track.artistName
+                .replace(Regex("(?i)vevo\\s*$"), " ")
+                .replace(Regex("(?i)\\s*[-–—]\\s*topic\\b"), " ")
+                .replace(Regex("""\s*[\(\[\{][^\)\]\}]*[\)\]\}]"""), " ")
+                .trim()
+            val dur = track.duration.toInt()
 
-            fetchOvh(track.trackName, track.artistName)
-                ?.let { return@runCatching track.copy(plainLyrics = it, provider = TrackHit.PROVIDER_OVH) }
+            val titles = listOf(cleanT, normT, track.trackName).filter { it.isNotBlank() }.distinct()
+            for (t in titles) {
+                val hit = lookupLrclib(t, artistClean, dur)
+                if (hit != null && hit.hasLyrics && acceptableLyricsMatch(track, hit)) {
+                    return@runCatching hit.copy(provider = TrackHit.PROVIDER_LRCLIB)
+                }
+            }
 
-            throw IOException("ترانه‌ای برای «${track.trackName}» در هیچ منبعی پیدا نشد.")
+            // Fuzzy LRCLIB search with scored candidates (exact /api/get misses bracketed or misspelt titles).
+            val fuzzyQueries = listOf(
+                if (artistClean.isNotBlank()) "$normT $artistClean" else normT,
+                normT,
+            ).distinct()
+            for (q in fuzzyQueries) {
+                if (q.isBlank()) continue
+                val found = runCatching { searchLrclib(listOf(q), 12) }.getOrDefault(emptyList())
+                val best = found
+                    .filter { it.hasLyrics }
+                    .maxByOrNull { TrackMatcher.scoreHit(it, normT, artistClean, dur) }
+                if (best != null && TrackMatcher.scoreHit(best, normT, artistClean, dur) >= 0.76) {
+                    return@runCatching best
+                }
+            }
+
+            fetchOvh(cleanT, artistClean)?.let { return@runCatching track.copy(plainLyrics = it, provider = TrackHit.PROVIDER_OVH) }
+            if (normT != cleanT) {
+                fetchOvh(normT, artistClean)?.let { return@runCatching track.copy(plainLyrics = it, provider = TrackHit.PROVIDER_OVH) }
+            }
+
+            throw IOException("ترانه‌ای برای «${track.displayTitle}» در هیچ منبعی پیدا نشد.")
         }
     }
 
+    private fun acceptableLyricsMatch(original: TrackHit, candidate: TrackHit): Boolean {
+        if (TrackMatcher.isSameTrack(original.trackName, original.artistName, candidate.trackName, candidate.artistName)) {
+            return true
+        }
+        val tSim = TrackMatcher.similarity(
+            TrackMatcher.normalizeTitle(original.trackName, original.artistName),
+            TrackMatcher.normalizeTitle(candidate.trackName, candidate.artistName),
+        )
+        val aSim = TrackMatcher.similarity(
+            TrackMatcher.normalizeArtist(original.artistName),
+            TrackMatcher.normalizeArtist(candidate.artistName),
+        )
+        return tSim >= 0.85 && aSim >= 0.7
+    }
+
     private fun lookupLrclib(track: String, artist: String, duration: Int): TrackHit? {
+        val durParam = if (duration > 0) "&duration=$duration" else ""
         val url = URL(
             "$LRCLIB/api/get?track_name=${URLEncoder.encode(track.trim(), "UTF-8")}" +
-                "&artist_name=${URLEncoder.encode(artist.trim(), "UTF-8")}&duration=$duration",
+                "&artist_name=${URLEncoder.encode(artist.trim(), "UTF-8")}$durParam",
         )
         val body = runCatching { read(url) }.getOrNull() ?: return null
         return runCatching { json.decodeFromString<TrackHit>(body) }.getOrNull()
@@ -264,38 +347,53 @@ class LyricsRepository {
 
     // ---------------------------------------------------------------- helpers
 
-    private fun mergeHits(groups: List<List<TrackHit>>, query: String): List<TrackHit> {
+    private fun mergeHits(
+        groups: List<List<TrackHit>>,
+        cleanQuery: String,
+        artistHint: String,
+        durationSec: Int,
+    ): List<TrackHit> {
         val merged = LinkedHashMap<String, TrackHit>()
         for (hit in groups.flatten()) {
-            val key = "${fold(hit.trackName)}|${fold(hit.artistName)}"
-            val existing = merged[key]
+            val normT = TrackMatcher.normalizeTitle(hit.trackName, hit.artistName)
+            val normA = TrackMatcher.normalizeArtist(hit.artistName)
+            val exactKey = "$normT|$normA"
+            val existing = merged[exactKey]
             when {
-                existing == null -> merged[key] = hit
-                !existing.hasLyrics && hit.hasLyrics -> merged[key] = hit
+                existing == null -> merged[exactKey] = hit
+                !existing.hasLyrics && hit.hasLyrics -> merged[exactKey] = hit.copy(
+                    plainLyrics = hit.plainLyrics,
+                    syncedLyrics = hit.syncedLyrics,
+                )
+                existing.syncedLyrics.isNullOrBlank() && !hit.syncedLyrics.isNullOrBlank() -> merged[exactKey] =
+                    existing.copy(syncedLyrics = hit.syncedLyrics)
             }
         }
-        val tokens = query.lowercase().split(" ").filter { it.length > 1 }
-        return merged.values.sortedByDescending { relevance(it, tokens) }
+        // Merge near-identical duplicates (e.g. "Yellow (Official)" vs "Yellow") that carry different ids.
+        val values = merged.values.toList()
+        val deduped = ArrayList<TrackHit>()
+        for (candidate in values) {
+            val idx = deduped.indexOfFirst { kept ->
+                val kt = TrackMatcher.normalizeTitle(kept.trackName, kept.artistName)
+                val ct = TrackMatcher.normalizeTitle(candidate.trackName, candidate.artistName)
+                val ka = TrackMatcher.normalizeArtist(kept.artistName)
+                val ca = TrackMatcher.normalizeArtist(candidate.artistName)
+                kt.isNotEmpty() && kt == ct && (ka == ca || (ka.isNotEmpty() && ca.isNotEmpty() && TrackMatcher.similarity(ka, ca) > 0.88))
+            }
+            if (idx < 0) {
+                deduped.add(candidate)
+            } else {
+                val kept = deduped[idx]
+                deduped[idx] = when {
+                    !kept.hasLyrics && candidate.hasLyrics -> candidate
+                    kept.syncedLyrics.isNullOrBlank() && !candidate.syncedLyrics.isNullOrBlank() ->
+                        kept.copy(syncedLyrics = candidate.syncedLyrics, plainLyrics = kept.plainLyrics ?: candidate.plainLyrics)
+                    else -> kept
+                }
+            }
+        }
+        return deduped.sortedByDescending { TrackMatcher.scoreHit(it, cleanQuery, artistHint, durationSec) }
     }
-
-    /** Rows that match the typed words and already carry lyrics float to the top. */
-    private fun relevance(hit: TrackHit, tokens: List<String>): Int {
-        val hay = fold("${hit.trackName} ${hit.artistName}")
-        var score = tokens.count { hay.contains(fold(it)) } * 3
-        if (hit.hasLyrics) score += 2
-        if (hit.provider == TrackHit.PROVIDER_LRCLIB) score += 1
-        return score
-    }
-
-    private fun fold(value: String): String = value.lowercase().replace(Regex("[^\\p{L}\\p{N}]+"), "")
-
-    private fun queryVariants(clean: String): List<String> = listOfNotNull(
-        clean,
-        clean.replace(Regex("(?i)\\s*\\(?(live|remix|official|audio|lyrics|video|hd|hq)\\)?"), " ")
-            .replace(Regex("\\s+"), " ").trim()
-            .takeIf { it.isNotBlank() && it != clean },
-        clean.split(" - ").firstOrNull()?.trim()?.takeIf { it.length > 2 },
-    ).distinct()
 
     companion object {
         private const val LRCLIB = "https://lrclib.net"
@@ -306,11 +404,7 @@ class LyricsRepository {
         const val SOURCE_URL = "https://lrclib.net"
 
         /** Removes junk that media sessions often append to file names. */
-        fun cleanQuery(raw: String): String = raw
-            .replace(Regex("(?i)[-–—_\\s]*(download|\\.ir|\\.com|music|mp3|official|lyrics)[-–—_\\s]*"), " ")
-            .replace(Regex("(?i)\\s*www\\.\\S+"), " ")
-            .replace(Regex("\\s+"), " ")
-            .trim()
+        fun cleanQuery(raw: String): String = TrackMatcher.cleanTitle(raw).ifBlank { raw.trim() }
 
         /** Parses LRC time tags into simple lines; falls back to plain lyrics. */
         fun parseLines(track: TrackHit): List<LyricLine> {
@@ -372,22 +466,8 @@ class LyricsRepository {
          * blob is searched rather than the title alone. Catalogue rows can also arrive as
          * "Coldplay - Yellow", so every " - " segment is tried as well.
          */
-        fun matchesPlayback(snapshotTitle: String, snapshotArtist: String, trackName: String): Boolean {
-            val hay = foldText(snapshotTitle + " " + snapshotArtist)
-            if (hay.isEmpty()) return false
-            val candidates = LinkedHashSet<String>()
-            for (part in trackName.split(" - ", " – ", " — ", "-")) {
-                val folded = foldText(part)
-                if (folded.length >= 3) candidates.add(folded)
-            }
-            if (candidates.isEmpty()) return false
-            return candidates.any { candidate ->
-                hay.contains(candidate) || (candidate.length >= 5 && hay.contains(candidate.take(5)))
-            }
-        }
-
-        private fun foldText(value: String): String =
-            value.lowercase().replace(Regex("[^\\p{L}\\p{N}]"), "")
+        fun matchesPlayback(snapshotTitle: String, snapshotArtist: String, trackName: String): Boolean =
+            TrackMatcher.isSameTrack(snapshotTitle, snapshotArtist, trackName)
     }
 }
 

@@ -20,8 +20,8 @@ data class NowPlaying(
     val album: String = "",
     val durationSeconds: Int = 0,
 ) {
-    val query: String get() = listOf(trackOnly(), artist).filter { it.isNotBlank() }.joinToString(" ")
-    private fun trackOnly(): String = title
+    val query: String get() = TrackMatcher.searchQuery(title, artist)
+    val cleanTitle: String get() = TrackMatcher.cleanTitle(title, artist)
 }
 
 /**
@@ -108,17 +108,19 @@ class NowPlayingDetector(private val context: Context) {
     private fun playingController(): MediaController? {
         if (!isListenerEnabled()) return null
         val sessions = runCatching { manager?.getActiveSessions(listenerComponent) }.getOrNull() ?: return null
-        for (controller in sessions) {
-            val state = controller.playbackState?.state ?: continue
-            if (state != PlaybackState.STATE_PLAYING &&
-                state != PlaybackState.STATE_BUFFERING &&
-                state != PlaybackState.STATE_PAUSED
-            ) {
-                continue
-            }
-            if (controller.metadata == null) continue
-            return controller
+        val candidates = sessions.filter { controller ->
+            controller.packageName != context.packageName &&
+                controller.packageName != context.packageName.removeSuffix(".debug") &&
+                !controller.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE).isNullOrBlank() &&
+                when (controller.playbackState?.state) {
+                    PlaybackState.STATE_PLAYING,
+                    PlaybackState.STATE_BUFFERING,
+                    PlaybackState.STATE_PAUSED -> true
+                    else -> false
+                }
         }
-        return null
+        return candidates.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }
+            ?: candidates.firstOrNull { it.playbackState?.state == PlaybackState.STATE_BUFFERING }
+            ?: candidates.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PAUSED }
     }
 }

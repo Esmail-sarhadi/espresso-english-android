@@ -14,12 +14,10 @@ import kotlinx.coroutines.flow.map
 private val Context.tourDataStore: DataStore<Preferences> by preferencesDataStore(name = "espresso_tour")
 
 /**
- * Versioned, resumable tour progress in Preferences DataStore.
+ * Versioned tour progress in Preferences DataStore.
  *
- * - `version`      : highest TOUR_VERSION the learner has completed; steps with a higher version
- *                    are shown to them as "new" next time.
- * - `stepIndex`    : where "بعداً ادامه می‌دهم" paused; the tour resumes from here.
- * - `completed`    : the whole tour was finished for [version].
+ * `welcomeSeen` gates the first-launch personalisation screen; once true (or once the user has
+ * completed any earlier tour version), opening the app never hijacks the screen with the tour.
  */
 class TourStore(private val context: Context) {
 
@@ -27,9 +25,10 @@ class TourStore(private val context: Context) {
         val VERSION = intPreferencesKey("version")
         val STEP = intPreferencesKey("step")
         val COMPLETED = booleanPreferencesKey("completed")
+        val STARTED = booleanPreferencesKey("started")
+        val WELCOME_SEEN = booleanPreferencesKey("welcome_seen")
     }
 
-    /** Index (in the full unseen list) at which the last `pending()` resumed; for absolute numbering. */
     @Volatile
     var resumeOffset: Int = 0
         private set
@@ -39,33 +38,41 @@ class TourStore(private val context: Context) {
             version = p[Keys.VERSION] ?: 0,
             stepIndex = p[Keys.STEP] ?: 0,
             completed = p[Keys.COMPLETED] ?: false,
+            started = p[Keys.STARTED] ?: false,
+            welcomeSeen = p[Keys.WELCOME_SEEN] ?: false,
         )
     }
 
     suspend fun current(): TourProgress = progress.first()
 
-    /** True when there is at least one step the learner has not completed yet. */
     suspend fun shouldShow(steps: List<TourStep>): Boolean {
         val p = current()
-        if (p.version >= TOUR_VERSION && p.completed) return false
-        return steps.any { it.version > p.version }
+        if (p.completed && p.version >= TOUR_VERSION) return false
+        return !p.welcomeSeen
     }
 
-    /** Steps still to show, in order, starting at the saved index when the version is unchanged. */
+    /** Full tooltip queue (welcome marker excluded), plus where an unfinished run should resume. */
     suspend fun pending(steps: List<TourStep>): List<TourStep> {
         val p = current()
-        // The welcome/personalisation is a full screen (TourWelcomeScreen); the matching step is a
-        // marker for versioning only and is never shown as a tooltip.
-        val unseen = steps.filter { it.version > p.version && it.id != PERSONALISATION_STEP }
-        // Resume only when the saved index points inside the unseen list of the same version.
-        resumeOffset = if (!p.completed && p.stepIndex in 1..unseen.size) p.stepIndex.coerceAtMost(unseen.size - 1) else 0
-        return unseen.drop(resumeOffset)
+        val full = steps.filter { it.id != PERSONALISATION_STEP }
+        resumeOffset = if (!p.completed && p.stepIndex in 1 until full.size) p.stepIndex else 0
+        return full
     }
 
-    /** Stores the absolute queue index to resume at (0-based), matching [pending]'s drop offset. */
-    suspend fun saveStep(step: TourStep, indexInPending: Int) {
+    suspend fun saveStep(step: TourStep, indexInQueue: Int) {
         context.tourDataStore.edit { p ->
-            p[Keys.STEP] = indexInPending
+            p[Keys.STEP] = indexInQueue
+            p[Keys.STARTED] = true
+            p[Keys.WELCOME_SEEN] = true
+        }
+    }
+
+    suspend fun markWelcomeSeen() {
+        context.tourDataStore.edit { p ->
+            p[Keys.WELCOME_SEEN] = true
+            p[Keys.STARTED] = false
+            p[Keys.COMPLETED] = false
+            p[Keys.STEP] = 0
         }
     }
 
@@ -73,6 +80,18 @@ class TourStore(private val context: Context) {
         context.tourDataStore.edit { p ->
             p[Keys.VERSION] = TOUR_VERSION
             p[Keys.COMPLETED] = true
+            p[Keys.WELCOME_SEEN] = true
+            p[Keys.STEP] = 0
+        }
+    }
+
+    /** Single atomic edit used by Settings "اجرای دوباره تور". */
+    suspend fun prepareReplay() {
+        context.tourDataStore.edit { p ->
+            p[Keys.VERSION] = 0
+            p[Keys.COMPLETED] = false
+            p[Keys.WELCOME_SEEN] = true
+            p[Keys.STARTED] = true
             p[Keys.STEP] = 0
         }
     }
@@ -81,6 +100,7 @@ class TourStore(private val context: Context) {
         context.tourDataStore.edit { p ->
             p[Keys.VERSION] = 0
             p[Keys.COMPLETED] = false
+            p[Keys.STARTED] = false
             p[Keys.STEP] = 0
         }
     }

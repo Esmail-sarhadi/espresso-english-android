@@ -11,6 +11,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -97,16 +100,18 @@ fun ConversationsScreen(vm: AppViewModel, bundle: ContentBundle, bottomInset: Dp
 
     var level by remember { mutableStateOf("همه") }
     var topic by remember { mutableStateOf("همه") }
+    var search by remember { mutableStateOf("") }
     var selected by remember { mutableStateOf<ConversationDrill?>(null) }
 
     val topics = remember(drills) {
         listOf("همه" to "همه موضوع‌ها") + drills.map { it.topic to it.topicFa }.distinctBy { it.first }
     }
 
-    val filtered = remember(drills, level, topic) {
+    val filtered = remember(drills, level, topic, search) {
         drills.filter {
             (level == "همه" || it.cefr == level || (level == "A2" && it.cefr == "A2-B1")) &&
-                (topic == "همه" || it.topic == topic)
+                (topic == "همه" || it.topic == topic) &&
+                (search.isBlank() || "${it.titleFa} ${it.reply} ${it.focus} ${it.contrast}".contains(search.trim(), ignoreCase = true))
         }
     }
 
@@ -129,6 +134,14 @@ fun ConversationsScreen(vm: AppViewModel, bundle: ContentBundle, bottomInset: Dp
         Spacer(Modifier.height(12.dp))
 
         if (selected == null) {
+            androidx.compose.material3.OutlinedTextField(value = search, onValueChange = { search = it }, singleLine = true,
+                label = { Text("جستجوی موقعیت، صدای هدف یا جمله") }, modifier = Modifier.fillMaxWidth())
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Box(Modifier.tourAnchor(ir.esmail.espresso.tour.A.CONVOS_LAB)) {
+                    androidx.compose.material3.TextButton(onClick = { topic = "pronunciation-lab"; level = "همه" }) { Text("آزمایشگاه تلفظ") }
+                }
+                Text("${Fa.num(filtered.size)} تمرین", style = MaterialTheme.typography.labelSmall, color = palette.textTertiary, modifier = Modifier.padding(top = 16.dp))
+            }
             DrillList(
                 drills = filtered,
                 topics = topics,
@@ -174,6 +187,7 @@ private fun DrillList(
     onPick: (ConversationDrill) -> Unit,
 ) {
     val palette = espresso
+    var showTopics by remember { mutableStateOf(false) }
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(10.dp),
         contentPadding = PaddingValues(bottom = bottomInset + 24.dp),
@@ -238,7 +252,7 @@ private fun DrillList(
         }
 
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 DRILL_LEVELS.forEach { lvl ->
                     FilterChip(text = lvl, active = level == lvl, onClick = { onLevel(lvl) })
                 }
@@ -246,14 +260,21 @@ private fun DrillList(
         }
 
         item {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                topics.forEach { (key, label) ->
-                    FilterChip(text = label, active = topic == key, onClick = { onTopic(key) })
+            Box {
+                androidx.compose.material3.OutlinedButton(onClick = { showTopics = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("موضوع: ${topics.firstOrNull { it.first == topic }?.second ?: topic}", color = palette.accent)
+                }
+                androidx.compose.material3.DropdownMenu(expanded = showTopics, onDismissRequest = { showTopics = false },
+                    modifier = Modifier.height(320.dp).background(palette.surface)) {
+                    topics.forEach { (key, label) ->
+                        androidx.compose.material3.DropdownMenuItem(text = { Text(label, color = if (topic == key) palette.accent else palette.textPrimary) },
+                            onClick = { onTopic(key); showTopics = false })
+                    }
                 }
             }
+        }
+        if (drills.isEmpty()) {
+            item { Text("تمرینی با این جستجو پیدا نشد؛ سطح یا موضوع را تغییر بده.", color = palette.textSecondary, modifier = Modifier.padding(20.dp)) }
         }
 
         items(drills, key = { it.id }) { drill ->
@@ -339,6 +360,7 @@ private fun DrillRunner(
     var revealed by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var attempts by remember { mutableIntStateOf(0) }
+    var credited by remember(drill.id) { mutableStateOf(false) }
 
     LaunchedEffect(drill.id) {
         score = null
@@ -365,7 +387,10 @@ private fun DrillRunner(
             vm.recordAttempt(drill.reply, text, s.overall)
             if (s.overall >= 70) {
                 vm.playSound(SoundManager.CORRECT)
-                vm.setConversationsDone(done + 1)
+                if (!credited) {
+                    vm.setConversationsDone(done + 1)
+                    credited = true
+                }
             } else {
                 vm.playSound(SoundManager.WRONG)
             }
@@ -374,19 +399,19 @@ private fun DrillRunner(
         }
     }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) launchSpeech(speechLauncher, drill.reply) else message = "برای گفتن، اجازهٔ میکروفون لازم است."
+        if (granted) launchSpeech(speechLauncher, drill.reply, drill.accent) { message = it } else message = "برای گفتن، اجازهٔ میکروفون لازم است."
     }
 
     fun listen() {
         message = null
         if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-            launchSpeech(speechLauncher, drill.reply)
+            launchSpeech(speechLauncher, drill.reply, drill.accent) { message = it }
         } else {
             permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
     }
 
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = bottomInset + 20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SoftIconButton(Icons.Rounded.ArrowBack, "بازگشت به فهرست", onBackToList, background = Color.Transparent)
             Spacer(Modifier.width(4.dp))
@@ -399,6 +424,22 @@ private fun DrillRunner(
         Spacer(Modifier.height(10.dp))
 
         Text("موقعیت: ${drill.settingFa}", style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
+        if (drill.focus.isNotBlank()) {
+            Spacer(Modifier.height(12.dp))
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(palette.accentSoft).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(drill.focus, color = palette.accent, style = MaterialTheme.typography.titleMedium)
+                Text("${drill.ipa}   ·   ${drill.contrast}", color = palette.textPrimary, style = MaterialTheme.typography.titleMedium.copy(textDirection = TextDirection.Ltr))
+                Text(drill.tipFa, color = palette.textSecondary, style = MaterialTheme.typography.bodyMedium)
+                drill.practiceStepsFa.forEachIndexed { index, step -> Text("${Fa.num(index + 1)}. $step", color = palette.textSecondary, style = MaterialTheme.typography.bodySmall) }
+                Text(drill.reply, color = palette.textPrimary, style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Ltr))
+                Text(drill.replyFa, color = palette.textSecondary, style = MaterialTheme.typography.bodySmall)
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.material3.TextButton(onClick = { speak(drill.reply) }) { Text("شنیدن پاسخ نمونه") }
+            androidx.compose.material3.TextButton(onClick = { if (speaker.available) speaker.say(drill.reply, 0.7f) }) { Text("شنیدن آهسته") }
+        }
+        Text("امتیاز، تطبیق واژه‌های بازشناسی‌شده است؛ سنجش تخصصی صدای واج‌ها نیست.", color = palette.textTertiary, style = MaterialTheme.typography.labelSmall)
         Spacer(Modifier.height(14.dp))
 
         // The other person's bubble.
@@ -513,7 +554,7 @@ private fun DrillRunner(
 
         message?.let { Spacer(Modifier.height(6.dp)); Text(it, style = MaterialTheme.typography.bodySmall, color = palette.danger) }
 
-        Spacer(Modifier.weight(1f))
+        Spacer(Modifier.height(24.dp))
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("تلاش: ${Fa.num(attempts)}", style = MaterialTheme.typography.labelSmall, color = palette.textTertiary, modifier = Modifier.weight(1f))
@@ -543,12 +584,14 @@ private fun DrillRunner(
 private fun launchSpeech(
     speechLauncher: androidx.activity.compose.ManagedActivityResultLauncher<Intent, androidx.activity.result.ActivityResult>,
     prompt: String,
+    accent: String,
+    onError: (String) -> Unit,
 ) {
     runCatching {
         speechLauncher.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-US")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, if (accent == "gb") "en-GB" else "en-US")
             putExtra(RecognizerIntent.EXTRA_PROMPT, prompt)
         })
-    }.onFailure { }
+    }.onFailure { onError("تشخیص گفتار روی این دستگاه در دسترس نیست؛ پاسخ نمونه و تمرین شنیداری همچنان قابل استفاده‌اند.") }
 }

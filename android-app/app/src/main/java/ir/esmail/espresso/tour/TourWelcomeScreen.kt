@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -79,40 +80,47 @@ fun TourWelcomeScreen(
             )
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 22.dp)
-            .padding(top = 56.dp, bottom = 24.dp),
+            .padding(top = 56.dp, bottom = 48.dp),
     ) {
+        ir.esmail.espresso.ui.BrandMotion(size = 92.dp, modifier = Modifier.align(Alignment.CenterHorizontally))
+        Spacer(Modifier.height(16.dp))
         Text("به Espresso English خوش آمدی", style = MaterialTheme.typography.headlineMedium, color = palette.textPrimary)
         Spacer(Modifier.height(6.dp))
         Text(
-            "چهار انتخاب کوتاه تا پیشنهادها و هدف روزانه‌ات مناسب تو باشد. بعداً از تنظیمات عوض می‌شود.",
+            "چهار انتخاب کوتاه تا پیشنهادها و هدف روزانه‌ات مناسب تو باشد؛ بعد از آن یک تور کوتاه ۱۲ مرحله‌ای همراهت می‌شود که در هر لحظه می‌توانی متوقفش کنی.",
             style = MaterialTheme.typography.bodyMedium, color = palette.textSecondary,
         )
         Spacer(Modifier.height(26.dp))
 
         SectionLabel("سطحت کجاست؟")
+        val cefrColors = listOf(Color(0xFF57C785), Color(0xFF4E8DFF), Color(0xFFA06BFF), Color(0xFFFF6FAE), Color(0xFFFFB84D), Color(0xFF3BB6D9))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            LEVELS.forEach { lvl ->
+            LEVELS.forEachIndexed { idx, lvl ->
                 val selected = lvl == cefr
+                val c = cefrColors[idx]
+                val ink = if (c.luminance() > 0.44f) Color(0xFF17121E) else Color.White
                 Box(
                     Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(if (selected) palette.accent else palette.surfaceHigh)
+                        .clip(RoundedCornerShape(13.dp))
+                        .background(if (selected) Brush.linearGradient(listOf(c, Color(c.red * 0.86f, c.green * 0.86f, c.blue * 0.86f))) else Brush.linearGradient(listOf(palette.surfaceHigh, palette.surfaceHigh)))
+                        .border(1.dp, if (selected) c else c.copy(alpha = 0.32f), RoundedCornerShape(13.dp))
                         .clickable { cefr = lvl }
                         .padding(vertical = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         lvl, style = MaterialTheme.typography.titleSmall,
-                        color = if (selected) palette.accentInk else palette.textSecondary,
+                        color = if (selected) ink else palette.textPrimary,
+                        fontWeight = FontWeight.Bold,
                     )
                 }
             }
         }
-        if (cefr == "A1" || cefr == "C2") {
+        if (cefr == "C2") {
             Spacer(Modifier.height(6.dp))
             Text(
-                "برای $cefr فعلاً درس اختصاصی کم داریم؛ پیشنهادها از نزدیک‌ترین سطح شروع می‌شوند.",
+                "برای C2 در حال حاضر ۶ درس اختصاصی داریم؛ پیشنهادهای مکمل از سطح C1 هم می‌آیند.",
                 style = MaterialTheme.typography.labelSmall, color = palette.textTertiary,
             )
         }
@@ -183,7 +191,7 @@ fun TourWelcomeScreen(
         }
         Spacer(Modifier.height(10.dp))
         Text(
-            "بعداً ادامه می‌دهم",
+            "فعلاً نه، خودم شروع می‌کنم",
             style = MaterialTheme.typography.labelLarge,
             color = palette.textTertiary,
             textAlign = TextAlign.Center,

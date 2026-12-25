@@ -58,7 +58,8 @@ class BundledTts(private val context: Context, private val voiceDir: String = DE
             model = modelFile,
             lexicon = "",
             tokens = tokensFile,
-            dataDir = dataDir,
+            // sherpa-onnx >= 2.0 ignores dataDir and takes piper_phonemize codepoints instead.
+            dataDir = "",
             dictDir = "",
             noiseScale = 0.667f,
             noiseScaleW = 0.8f,
@@ -130,7 +131,7 @@ class BundledTts(private val context: Context, private val voiceDir: String = DE
             val result = AssetTreeCopier.copy(AssetManagerSource(context.assets), dataDir, target)
             Log.i(TAG, "seeded espeak data (${result.filesCopied} files, ${result.dirsCreated} dirs)")
         } catch (error: Throwable) {
-            Log.w(TAG, "espeak seed failed; library will use its own assets copy", error)
+            Log.w(TAG, "espeak seed failed", error)
         }
     }
 
@@ -147,16 +148,19 @@ class BundledTts(private val context: Context, private val voiceDir: String = DE
         val clean = text.trim().replace(WHITESPACE, " ")
         require(clean.isNotEmpty()) { "متنی برای ساخت صوت وجود ندارد." }
 
-        // Fall back to the plain text API (sherpa-onnx phonemizes internally) if a chunk
-        // somehow yields no phonemes — keeps audio available even if espeak data is damaged.
+        // Phonemes always come from piperPhonemizeText; if one long sentence yields none,
+        // split it at a word boundary and synthesize the halves separately.
         val engine = ensure()
         val audio = synthesizeWithPhonemes(engine, clean, speed)
         if (audio != null && audio.samples.isNotEmpty()) return audio
 
-        Log.w(TAG, "phoneme path produced no audio for: ${clean.take(80)}; trying plain generate")
-        val plain = runCatching { engine.generate(clean, 0, speed.coerceIn(0.5f, 1.5f)) }
-            .getOrNull()
-        if (plain != null && plain.samples.isNotEmpty()) return plain
+        Log.w(TAG, "phoneme path produced no audio for: ${clean.take(80)}")
+        if (clean.length > 60) {
+            val mid = clean.lastIndexOf(' ', clean.length / 2).takeIf { it > 0 } ?: (clean.length / 2)
+            val left = synthesize(clean.substring(0, mid), speed)
+            val right = synthesize(clean.substring(mid), speed)
+            return GeneratedAudio(left.samples + right.samples, left.sampleRate)
+        }
 
         error("صوت برای «${clean.take(40)}» ساخته نشد (هیچ نمونه‌ای تولید نشد).")
     }

@@ -158,7 +158,6 @@ fun LibraryScreen(
 
         item {
             LazyRow(
-                modifier = Modifier.tourAnchor(ir.esmail.espresso.tour.A.LIB_LEVEL),
                 contentPadding = PaddingValues(horizontal = 18.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {

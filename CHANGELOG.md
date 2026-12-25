@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 5.9.0 — versionCode 16 (2026-12-25)
+
+- Smart fuzzy song matching (`TrackMatcher`): handles typos (`Yelow` -> Yellow), channel suffixes (`ColdplayVEVO`, `Topic`), video tags (`Official Video`), bitrate junk and Arabic/Persian ی/ک variants, while penalising remixes; shows «بهترین تطبیق» with match percentage and keeps live playback sync + Persian translation.
+- Rebuilt 12-step tour (TOUR_VERSION 6): non-blocking scrim (taps and scrolls pass through to the real UI), anchor-aware auto-scroll clamped to the scrollable viewport, never auto-plays lessons during the tour (and no next-lesson autoplay race), off-route «برو به این صفحه» chip, Back-to-pause and persistent «ادامهٔ تور» resume from Settings, replay and welcome personalisation (accent, level, topics, daily goal).
+- Design: glossy 3D glass brand emblem and logo motion (`BrandMotion`), new A1–C2 level cards in Explore, 24/24 3D icons and 11/11 art banners in both dark and light themes, fixed welcome screen overlapping bottom navigation.
+- Offline TTS: Piper / sherpa-onnx 2.x with external `piperPhonemize` phonemes and clean fallback order (system natural voice -> bundled offline voice), fixed bundled espeak seeding and native crash.
+- Content: 711 lessons, 490 short conversation drills (400 general + 90 pronunciation-lab sentences in 30 patterns with numbered steps), 18 stories, 29 podcasts, 28 roleplay scenarios; reviewed flags completed for all 83 AI-origin episodes (0 content-gate errors).
+- Size & packaging: default ABI filter `arm64-v8a` (`-Px86Only` for emulators, `-Parm32` for armeabi-v7a), JSON assets re-compressed (~4.8 MB saved), 628 cover PNGs quantised without visible loss (~9.5 MB saved), non-English espeak dictionaries and duplicate AAR `espeak-ng-data` removed. Final arm64 release APK: **103,371,588 bytes (98.6 MiB / 103.37 MB)** — well under the 140 MB ceiling, down 37% from 5.7.0 ARM (164.3 MB). All 66 JVM unit tests pass.
+
 ## [5.7.0] — 2026-12-05
 
 ### Added — content

@@ -81,7 +81,7 @@ class PlayerConnection(private val context: Context, private val ttsCache: TtsCa
             syncFromController()
             // Audio-only mode: when a lesson finishes and the learner allows it, build and play the
             // next one. Synthesis takes a moment, so the "preparing" indicator shows first.
-            if (ended && autoPlayNext) {
+            if (ended && autoPlayNext && !isTourActive()) {
                 val next = queue.getOrNull(queueIndex + 1) ?: return
                 scope.launch { playQueue(queue, queueIndex + 1) }
             }
@@ -180,6 +180,8 @@ class PlayerConnection(private val context: Context, private val ttsCache: TtsCa
     private var queue: List<Episode> = emptyList()
     private var queueIndex: Int = -1
 
+    private fun isTourActive(): Boolean = ir.esmail.espresso.tour.TourBridge.controller?.active == true
+
     fun playQueue(episodes: List<Episode>, startIndex: Int, startMs: Long = 0L) {
         if (episodes.isEmpty()) return
         val index = startIndex.coerceIn(0, episodes.lastIndex)
@@ -187,10 +189,16 @@ class PlayerConnection(private val context: Context, private val ttsCache: TtsCa
         queueIndex = index
         val episode = episodes[index]
         scope.launch {
+            if (isTourActive()) return@launch
             val mediaController = withTimeoutOrNull(8_000) { ready.await() } ?: return@launch
+            if (isTourActive()) return@launch
 
             // Already loaded this lesson? Just resume — no synthesis, no delay.
             if (currentEpisodeId == episode.id && mediaController.currentMediaItem?.mediaId == episode.id) {
+                if (isTourActive()) {
+                    mediaController.pause()
+                    return@launch
+                }
                 val target = startMs.coerceAtMost((mediaController.duration).coerceAtLeast(0L))
                 mediaController.seekTo(target)
                 mediaController.play()
@@ -244,6 +252,10 @@ class PlayerConnection(private val context: Context, private val ttsCache: TtsCa
             }
             if (target > 0L) mediaController.seekTo(target)
             currentEpisodeId = episode.id
+            if (isTourActive()) {
+                mediaController.pause()
+                return@launch
+            }
             mediaController.play()
         }
     }

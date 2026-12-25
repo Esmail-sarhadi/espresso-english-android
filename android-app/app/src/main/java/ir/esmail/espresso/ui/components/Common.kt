@@ -36,6 +36,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -210,36 +211,56 @@ fun FilterPill(
         tween(180),
         label = "pill-fg",
     )
+    val shape = CircleShape
     Box(
         modifier = modifier
-            .clip(CircleShape)
-            .background(bg)
+            .clip(shape)
+            .background(if (selected) Brush.horizontalGradient(palette.warmGradient) else Brush.horizontalGradient(listOf(bg, bg)))
+            .border(
+                1.dp,
+                if (selected) palette.accent.copy(alpha = 0.55f) else palette.outline.copy(alpha = 0.7f),
+                shape,
+            )
             .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 15.dp, vertical = 8.dp),
     ) {
-        Text(text = text, style = MaterialTheme.typography.labelLarge, color = fg)
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            color = fg,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+        )
     }
 }
 
 @Composable
 fun LevelBadge(level: String, modifier: Modifier = Modifier) {
     val palette = espresso
-    val color = when (level.lowercase()) {
-        "beginner" -> palette.mint
+    val raw = level.trim().lowercase()
+    val base = when (raw) {
+        "a1", "a1-a2", "beginner" -> Color(0xFF57C785)
+        "a2", "a2-b1" -> Color(0xFF4E8DFF)
+        "b1", "b1-b2" -> Color(0xFFA06BFF)
+        "b2", "b2-c1" -> Color(0xFFFF6FAE)
+        "c1" -> Color(0xFFFFB84D)
+        "c2" -> Color(0xFF3BB6D9)
         "intermediate" -> palette.accent
         else -> palette.lilac
     }
+    val fg = if (palette.isDark) base else lerp(base, palette.textPrimary, 0.28f)
+    val shape = RoundedCornerShape(8.dp)
     Box(
         modifier = modifier
-            .clip(CircleShape)
-            .background(color.copy(alpha = 0.14f))
-            .border(1.dp, color.copy(alpha = 0.35f), CircleShape)
-            .padding(horizontal = 9.dp, vertical = 3.dp),
+            .clip(shape)
+            .background(base.copy(alpha = if (palette.isDark) 0.16f else 0.13f))
+            .border(1.dp, base.copy(alpha = 0.42f), shape)
+            .padding(horizontal = 8.dp, vertical = 3.dp),
     ) {
         Text(
             text = Fa.level(level),
             style = MaterialTheme.typography.labelSmall,
-            color = color,
+            color = fg,
+            fontWeight = FontWeight.Bold,
         )
     }
 }

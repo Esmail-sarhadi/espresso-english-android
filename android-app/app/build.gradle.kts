@@ -16,19 +16,18 @@ android {
         applicationId = "ir.esmail.espresso"
         minSdk = 24
         targetSdk = 35
-        versionCode = 14
-        versionName = "5.7.0"
+        versionCode = 16
+        versionName = "5.9.0"
         resourceConfigurations += listOf("fa", "en")
         vectorDrawables.useSupportLibrary = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        // Real devices only need ARM. Opt in with -ParmOnly to drop x86/x86_64 and save ~78 MB
-        // of native libs; leave it off for emulator testing / a universal APK.
-        if (project.hasProperty("armOnly")) {
-            ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-        }
-        // Emulator-only build: one ABI keeps the APK small enough for a slow adb bridge.
-        if (project.hasProperty("x86Only")) {
-            ndk { abiFilters += listOf("x86_64") }
+        // Modern phones are 64-bit ARM; shipping a single ABI keeps native ONNX/Piper/OCR libs
+        // small enough to stay well below 140 MB. Use -Px86Only for x86_64 emulators or -Parm32
+        // to also bundle 32-bit ARM.
+        when {
+            project.hasProperty("x86Only") -> ndk { abiFilters += listOf("x86_64") }
+            project.hasProperty("arm32") -> ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+            else -> ndk { abiFilters += listOf("arm64-v8a") }
         }
     }
 
@@ -85,7 +84,22 @@ android {
     }
 
     androidResources {
-        noCompress += listOf("mp3", "json")
+        noCompress += listOf("mp3")
+    }
+}
+
+// piper-phonemize AAR ships its own copy of espeak-ng-data in assets/ (~18 MB). BundledTts copies
+// tts/voice/espeak-ng-data into filesDir/espeak-ng-data before piperPhonemizeInitialize runs, and
+// piper skips asset extraction whenever that folder already exists, so the AAR copy is redundant.
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
+    doLast {
+        val base = layout.buildDirectory.dir("intermediates/assets").orNull?.asFile ?: return@doLast
+        base.listFiles()?.forEach { variantDir ->
+            variantDir.listFiles()?.forEach { taskDir ->
+                val dup = taskDir.resolve("espeak-ng-data")
+                if (dup.isDirectory) dup.deleteRecursively()
+            }
+        }
     }
 }
 

@@ -11,6 +11,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -86,6 +89,8 @@ fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
     val speaker = rememberSpeaker()
     var scenarios by remember { mutableStateOf<List<Scenario>>(emptyList()) }
     var current by remember { mutableStateOf<Scenario?>(null) }
+    var search by remember { mutableStateOf("") }
+    var level by remember { mutableStateOf("همه") }
     var nodeId by remember { mutableStateOf("n1") }
     var feedback by remember { mutableStateOf<String?>(null) }
     var right by remember { mutableStateOf(false) }
@@ -171,7 +176,9 @@ fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
         if (o.correct) { if (o.next == "end") done = true else nodeId = o.next }
     }
 
-    Column(Modifier.fillMaxSize().background(palette.background).statusBarsPadding().padding(horizontal = 20.dp)) {
+    val runnerScroll = rememberScrollState()
+    Column(Modifier.fillMaxSize().background(palette.background).statusBarsPadding()
+        .then(if (current != null) Modifier.verticalScroll(runnerScroll) else Modifier).padding(horizontal = 20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SoftIconButton(Icons.Rounded.Close, "بستن", onClose, background = Color.Transparent)
             Spacer(Modifier.width(8.dp))
@@ -183,6 +190,13 @@ fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
         Spacer(Modifier.height(14.dp))
 
         if (current == null) {
+            androidx.compose.material3.OutlinedTextField(value = search, onValueChange = { search = it }, singleLine = true,
+                label = { Text("جستجوی موقعیت · ${Fa.num(scenarios.size)} سناریو") }, modifier = Modifier.fillMaxWidth())
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf("همه", "A1", "A2", "B1", "B2", "C1").forEach { item ->
+                    androidx.compose.material3.TextButton(onClick = { level = item }) { Text(item, color = if (level == item) palette.accent else palette.textSecondary) }
+                }
+            }
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = bottomInset + 20.dp),
@@ -198,11 +212,11 @@ fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
                     )
                     Spacer(Modifier.height(4.dp))
                 }
-                items(scenarios, key = { it.id }) { sc ->
+                items(scenarios.filter { (level == "همه" || it.cefr.contains(level)) && (search.isBlank() || "${it.title} ${it.titleFa} ${it.settingFa}".contains(search.trim(), true)) }, key = { it.id }) { sc ->
                     Column(
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(palette.surface)
                             .border(1.dp, palette.outline, RoundedCornerShape(20.dp))
-                            .clickable { current = sc; nodeId = "n1"; done = false; correctCount = 0; attempts = 0 }
+                            .clickable { current = sc; nodeId = "n1"; done = false; correctCount = 0; attempts = 0; feedback = null; score = null; heard = null; message = null }
                             .padding(16.dp),
                     ) {
                         Text(sc.title, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = palette.accent, textAlign = TextAlign.Left, modifier = Modifier.fillMaxWidth())
@@ -219,6 +233,8 @@ fun RoleplayScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
 
         val n = node
         if (n != null && !done) {
+            Text("مرحله ${Fa.num((current?.nodes?.indexOf(n) ?: 0) + 1)} از ${Fa.num(current?.nodes?.size ?: 0)}", color = palette.accent, style = MaterialTheme.typography.labelMedium)
+            ir.esmail.espresso.ui.components.ThinProgress(progress = ((current?.nodes?.indexOf(n) ?: 0) + 1f) / (current?.nodes?.size ?: 1), modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp))
             LaunchedEffect(n.id) { speak(n.line) }
             // other person's bubble
             Row(

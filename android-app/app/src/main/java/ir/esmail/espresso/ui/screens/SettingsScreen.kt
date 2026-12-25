@@ -66,6 +66,8 @@ fun SettingsScreen(
     val stats by vm.stats.collectAsStateWithLifecycle()
     val accentAvailable by vm.accentAvailable.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val tourStore = remember { ir.esmail.espresso.tour.TourStore(context) }
+    val tourProgress by tourStore.progress.collectAsStateWithLifecycle<ir.esmail.espresso.tour.TourProgress?>(initialValue = null)
     var confirmClear by remember { mutableStateOf(false) }
     var localScale by remember(settings.fontScale) { mutableStateOf(settings.fontScale) }
     var checking by remember { mutableStateOf(false) }
@@ -260,11 +262,31 @@ fun SettingsScreen(
         item {
             SettingsCard(title = "راهنما") {
                 Text(
-                    text = "تور آموزشی برنامه را یک‌بار دیگر ببین؛ با امکانات اصلی در چهار صفحه آشنا می‌شوی.",
+                    text = "تور آموزشی غیرمزاحم و اختیاری است و هیچ درسی را خودکار پخش نمی‌کند. اگر متوقفش کرده باشی می‌توانی از همان مرحله ادامه بدهی یا از اول ببینی.",
                     style = MaterialTheme.typography.bodySmall,
                     color = palette.textSecondary,
                 )
                 Spacer(Modifier.height(12.dp))
+                val tp = tourProgress
+                val tourActive = run { tp; ir.esmail.espresso.tour.TourBridge.controller?.active == true }
+                if (!tourActive && tp != null && tp.started && !tp.completed && tp.stepIndex in 1 until 12) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(palette.accent)
+                            .clickable {
+                                ir.esmail.espresso.tour.TourBridge.controller?.let { it.start() }
+                            }
+                            .padding(horizontal = 16.dp, vertical = 12.dp),
+                    ) {
+                        Text(
+                            "ادامهٔ تور از مرحلهٔ ${Fa.num(tp.stepIndex + 1)}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = palette.accentInk,
+                        )
+                    }
+                    Spacer(Modifier.height(10.dp))
+                }
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))

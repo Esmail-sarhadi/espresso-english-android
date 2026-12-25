@@ -14,6 +14,8 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,12 +26,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -83,6 +86,7 @@ import ir.esmail.espresso.R
 import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.data.Reach
 import ir.esmail.espresso.data.TrackHit
+import ir.esmail.espresso.data.TrackMatcher
 import ir.esmail.espresso.playback.SoundManager
 import ir.esmail.espresso.tour.tourAnchor
 import ir.esmail.espresso.ui.AppViewModel
@@ -90,12 +94,17 @@ import ir.esmail.espresso.ui.Fa
 import ir.esmail.espresso.ui.components.SoftIconButton
 import ir.esmail.espresso.ui.theme.espresso
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
+import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
+import kotlin.math.roundToInt
 
 /** Lines activate slightly early so the highlight lands with the voice, not after it. */
 private const val DEFAULT_LEAD_MS = 350L
@@ -130,6 +139,70 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
     var translatingDone by remember { mutableIntStateOf(0) }
     var translatingTotal by remember { mutableIntStateOf(0) }
     var resolving by remember { mutableStateOf(false) }
+    var sourceLanguage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("auto") }
+    var targetLanguage by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("fa") }
+    var manualOpen by remember { mutableStateOf(false) }
+    var manualText by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
+    var retry by remember { mutableIntStateOf(0) }
+    var lastAutoKey by remember { mutableStateOf("") }
+    var searchJob by remember { mutableStateOf<Job?>(null) }
+
+    fun openTrack(track: TrackHit) {
+        selected = track
+    }
+
+    fun runSearch(
+        queryText: String = query,
+        auto: Boolean = false,
+        artistHint: String = if (queryText == nowPlaying?.query) nowPlaying?.artist.orEmpty() else "",
+        durationSec: Int = 0,
+    ) {
+        if (queryText.isBlank()) return
+        searchJob?.cancel()
+        loading = true
+        error = null
+        results = emptyList()
+        reports = emptyList()
+        searchJob = scope.launch {
+            try {
+                val outcome = repository.search(
+                    query = queryText,
+                    artistHint = artistHint,
+                    durationSec = durationSec,
+                    limit = 15,
+                ).getOrThrow()
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                results = outcome.hits
+                reports = outcome.reports
+                val targetClean = TrackMatcher.cleanTitle(queryText, artistHint).ifBlank { queryText }
+                val scored = outcome.hits.map { TrackMatcher.scoreHit(it, targetClean, artistHint, durationSec) }
+                val topScore = scored.firstOrNull() ?: 0.0
+                when {
+                    outcome.hits.isNotEmpty() -> Unit
+                    outcome.allBlocked -> error =
+                        "سرویس‌های ترانه از این شبکه در دسترس نیستند. VPN یا اینترنت دیگری را امتحان کن."
+                    else -> error = "هیچ آهنگی با این نام پیدا نشد. نام خواننده را هم اضافه کن یا املای دیگری را امتحان کن."
+                }
+                if (!auto || selected == null) {
+                    vm.playSound(if (outcome.hits.isEmpty()) SoundManager.WRONG else SoundManager.TAP)
+                }
+                if (auto && outcome.hits.isNotEmpty() && topScore >= 0.80) {
+                    val best = outcome.hits.first()
+                    val key = "${TrackMatcher.fold(queryText)}|${best.uid}"
+                    if (key != lastAutoKey && (selected == null || TrackMatcher.isSameTrack(queryText, artistHint, selected?.trackName.orEmpty(), selected?.artistName.orEmpty()))) {
+                        lastAutoKey = key
+                        openTrack(best)
+                    }
+                }
+            } catch (ce: CancellationException) {
+                throw ce
+            } catch (t: Throwable) {
+                error = t.message ?: "جستجو ناموفق بود."
+            } finally {
+                loading = false
+            }
+        }
+    }
 
     fun detectNowPlaying() {
         val current = detector.current()
@@ -137,62 +210,34 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
             nowPlaying = current
             query = current.query
             permissionHint = false
-            vm.playSound(SoundManager.TAP)
+            runSearch(current.query, auto = true, artistHint = current.artist, durationSec = current.durationSeconds)
         } else {
-            permissionHint = true
+            permissionHint = !detector.hasNotificationPermission
+            nowPlaying = null
         }
     }
 
-    fun runSearch() {
-        if (loading) return
-        scope.launch {
-            loading = true
-            error = null
-            results = emptyList()
-            reports = emptyList()
-            repository.search(query)
-                .onSuccess { outcome ->
-                    results = outcome.hits
-                    reports = outcome.reports
-                    when {
-                        outcome.hits.isNotEmpty() -> Unit
-                        outcome.allBlocked -> error =
-                            "سرویس‌های ترانه از این شبکه در دسترس نیستند. VPN یا اینترنت دیگری را امتحان کن."
-                        else -> error = "هیچ آهنگی با این نام پیدا نشد. نام خواننده را هم اضافه کن."
-                    }
-                    vm.playSound(if (outcome.hits.isEmpty()) SoundManager.WRONG else SoundManager.TAP)
-                }
-                .onFailure { error = it.message ?: "جستجو ناموفق بود." }
-            loading = false
-        }
-    }
-
-    fun openTrack(track: TrackHit) {
-        selected = track
+    LaunchedEffect(selected?.uid, sourceLanguage, targetLanguage, retry) {
+        val track = selected ?: return@LaunchedEffect
         translated = emptyMap()
         translatingDone = 0
         translatingTotal = 0
+        error = null
         lines = LyricsRepository.parseLines(track)
-        scope.launch {
+        try {
             if (!track.hasLyrics) {
                 resolving = true
-                repository.resolve(track).onSuccess { resolved ->
-                    selected = resolved
-                    lines = LyricsRepository.parseLines(resolved)
-                }.onFailure { error = it.message }
+                val resolved = repository.resolve(track)
+                kotlinx.coroutines.currentCoroutineContext().ensureActive()
+                resolved.onSuccess { lines = LyricsRepository.parseLines(it) }.onFailure { error = it.message }
                 resolving = false
             }
-            if (lines.isEmpty()) {
-                vm.playSound(SoundManager.WRONG)
-                return@launch
-            }
-
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            if (lines.isEmpty()) return@LaunchedEffect
             translating = true
             translatingTotal = lines.size
-            vm.translator.translateLines(
-                lines = lines.map { it.english },
-                from = "en",
-                to = "fa",
+            val outcome = vm.translator.translateLines(
+                lines = lines.map { it.english }, from = sourceLanguage, to = targetLanguage,
                 onProgress = { done, total, map ->
                     withContext(Dispatchers.Main) {
                         translated = map
@@ -200,9 +245,12 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
                         translatingTotal = total
                     }
                 },
-            ).onFailure { error = it.message }
+            )
+            kotlinx.coroutines.currentCoroutineContext().ensureActive()
+            outcome.onSuccess { translated = it; vm.playSound(SoundManager.SAVE) }.onFailure { error = it.message }
+        } finally {
             translating = false
-            vm.playSound(SoundManager.SAVE)
+            resolving = false
         }
     }
 
@@ -222,6 +270,7 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
             .fillMaxSize()
             .background(palette.background)
             .statusBarsPadding()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -256,7 +305,15 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
             height = 130,
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ir.esmail.espresso.ui.components.LanguagePicker("زبان ترانه", sourceLanguage, allowAuto = true, modifier = Modifier.weight(1f)) { sourceLanguage = it }
+            ir.esmail.espresso.ui.components.LanguagePicker("ترجمه به", targetLanguage, modifier = Modifier.weight(1f)) { targetLanguage = it }
+        }
+        androidx.compose.material3.TextButton(onClick = { manualOpen = true }, modifier = Modifier.fillMaxWidth()) {
+            Text("متن ترانه را خودم وارد می‌کنم · هر زبان / فایل LRC", color = palette.accent)
+        }
+        Spacer(Modifier.height(8.dp))
         nowPlaying?.let { song ->
             Box(
                 modifier = Modifier
@@ -350,14 +407,44 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
 
         Spacer(Modifier.height(14.dp))
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxWidth().height(if (results.isEmpty()) 24.dp else 420.dp),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = bottomInset + 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            items(results, key = { it.uid }) { hit ->
-                ResultRow(hit = hit, onClick = { openTrack(hit) })
+            itemsIndexed(results, key = { _, it -> it.uid }) { index, hit ->
+                val rowArtistHint = if (nowPlaying != null && (query == nowPlaying?.query || TrackMatcher.fold(query).contains(TrackMatcher.normalizeArtist(nowPlaying?.artist.orEmpty())))) nowPlaying?.artist.orEmpty() else ""
+                val rowScore = TrackMatcher.scoreHit(hit, TrackMatcher.cleanTitle(query, rowArtistHint).ifBlank { query }, rowArtistHint, nowPlaying?.durationSeconds ?: 0)
+                ResultRow(
+                    hit = hit,
+                    isBest = index == 0,
+                    score = rowScore,
+                    onClick = { openTrack(hit) },
+                )
             }
         }
+    }
+
+    if (manualOpen) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { manualOpen = false },
+            containerColor = palette.surface,
+            title = { Text("متن ترانه به هر زبان") },
+            text = {
+                Column {
+                    Text("متن معمولی یا ترانه زمان‌دار LRC را بچسبان؛ برای ترجمه، اتصال اینترنت لازم است.", color = palette.textSecondary)
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedTextField(value = manualText, onValueChange = { manualText = it }, minLines = 6, maxLines = 10,
+                        label = { Text("متن اصلی ترانه") }, textStyle = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content))
+                }
+            },
+            confirmButton = {
+                androidx.compose.material3.TextButton(enabled = manualText.isNotBlank(), onClick = {
+                    manualOpen = false
+                    openTrack(TrackHit(id = System.currentTimeMillis(), trackName = query.ifBlank { "ترانه من" }, plainLyrics = manualText, provider = "manual"))
+                }) { Text("نمایش و ترجمه") }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { manualOpen = false }) { Text("انصراف") } },
+        )
     }
 
     selected?.let { track ->
@@ -370,6 +457,12 @@ fun SongLyricsScreen(vm: AppViewModel, bottomInset: Dp, onClose: () -> Unit) {
             translatingTotal = translatingTotal,
             resolving = resolving,
             detector = detector,
+            sourceLanguage = sourceLanguage,
+            targetLanguage = targetLanguage,
+            error = error,
+            onSourceLanguage = { sourceLanguage = it },
+            onTargetLanguage = { targetLanguage = it },
+            onRetry = { retry++ },
             onCopy = {
                 val text = lines.mapIndexed { index, line ->
                     val fa = translated[index]?.let { " — $it" }.orEmpty()
@@ -402,21 +495,38 @@ private fun ProviderChip(report: ProviderReport) {
 }
 
 @Composable
-private fun ResultRow(hit: TrackHit, onClick: () -> Unit) {
+private fun ResultRow(hit: TrackHit, isBest: Boolean = false, score: Double = 0.0, onClick: () -> Unit) {
     val palette = espresso
+    val highlight = isBest && score >= 0.72
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(palette.surface)
-            .border(1.dp, palette.outline, RoundedCornerShape(16.dp))
+            .background(if (highlight) palette.accentSoft.copy(alpha = 0.45f) else palette.surface)
+            .border(if (highlight) 1.5.dp else 1.dp, if (highlight) palette.accent.copy(alpha = 0.65f) else palette.outline, RoundedCornerShape(16.dp))
             .clickable(onClick = onClick)
             .padding(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = palette.accent)
+            Icon(Icons.Rounded.MusicNote, contentDescription = null, tint = if (highlight) palette.accent else palette.textSecondary)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
+                if (isBest && score >= 0.45) {
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(palette.mint.copy(alpha = 0.16f))
+                            .padding(horizontal = 9.dp, vertical = 3.dp),
+                    ) {
+                        Text(
+                            text = "بهترین تطبیق · ${Fa.num((score * 100).roundToInt())}٪",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = palette.mint,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    Spacer(Modifier.height(6.dp))
+                }
                 Text(
                     hit.displayTitle,
                     style = MaterialTheme.typography.titleSmall,
@@ -444,6 +554,12 @@ private fun LyricsPopup(
     translatingTotal: Int,
     resolving: Boolean,
     detector: NowPlayingDetector,
+    sourceLanguage: String,
+    targetLanguage: String,
+    error: String?,
+    onSourceLanguage: (String) -> Unit,
+    onTargetLanguage: (String) -> Unit,
+    onRetry: () -> Unit,
     onCopy: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -488,10 +604,10 @@ private fun LyricsPopup(
     androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
         NeonLyricsFrame(playing = following && playing) {
         Surface(shape = RoundedCornerShape(24.dp), color = palette.surface, tonalElevation = 8.dp) {
-            Column(Modifier.fillMaxWidth().padding(20.dp)) {
+            Column(Modifier.fillMaxWidth().heightIn(max = (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.84f).dp).padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(track.displayTitle, style = MaterialTheme.typography.titleLarge, color = palette.textPrimary)
+                        Text(track.displayTitle, style = MaterialTheme.typography.titleLarge, color = palette.textPrimary, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                         Text(track.displaySubtitle, style = MaterialTheme.typography.bodySmall, color = palette.textSecondary)
                     }
                     SoftIconButton(
@@ -509,6 +625,15 @@ private fun LyricsPopup(
                     )
                 }
 
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ir.esmail.espresso.ui.components.LanguagePicker("مبدأ", sourceLanguage, true, Modifier.weight(1f), onSourceLanguage)
+                    ir.esmail.espresso.ui.components.LanguagePicker("مقصد", targetLanguage, false, Modifier.weight(1f), onTargetLanguage)
+                }
+                error?.let {
+                    Text(it, color = palette.danger, style = MaterialTheme.typography.bodySmall)
+                    androidx.compose.material3.TextButton(onClick = onRetry, enabled = !translating) { Text("تلاش دوباره") }
+                }
+                if (resolving) TranslationProgress(0, 0, true)
                 if (timed) {
                     Spacer(Modifier.height(10.dp))
                     SyncBar(
@@ -529,7 +654,7 @@ private fun LyricsPopup(
                 Spacer(Modifier.height(8.dp))
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.height(392.dp),
+                    modifier = Modifier.weight(1f, fill = false),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(lines.size) { index ->
@@ -611,23 +736,23 @@ private fun LyricRow(
             }
             Text(
                 text = line.english,
-                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Ltr),
+                style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content),
                 color = when {
                     isActive -> palette.accent
                     dimmed -> palette.textPrimary.copy(alpha = 0.45f)
                     else -> palette.textPrimary
                 },
                 fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal,
-                textAlign = TextAlign.Left,
+                textAlign = TextAlign.Start,
                 modifier = Modifier.fillMaxWidth(),
             )
             translation?.let { fa ->
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = fa,
-                    style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Rtl),
+                    style = MaterialTheme.typography.bodySmall.copy(textDirection = TextDirection.Content),
                     color = if (isActive) palette.textPrimary else palette.textSecondary.copy(alpha = if (dimmed) 0.6f else 1f),
-                    textAlign = TextAlign.Right,
+                    textAlign = TextAlign.Start,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }

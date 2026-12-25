@@ -3,6 +3,8 @@ package ir.esmail.espresso.ui.screens
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +22,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -45,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import ir.esmail.espresso.data.ContentBundle
 import ir.esmail.espresso.data.PodcastRef
 import ir.esmail.espresso.R
+import ir.esmail.espresso.tour.tourAnchor
 import ir.esmail.espresso.ui.Fa
 import ir.esmail.espresso.ui.SectionArtBanner
 import ir.esmail.espresso.ui.components.FilterPill
@@ -59,6 +63,7 @@ fun PodcastsScreen(
     bundle: ContentBundle,
     bottomInset: Dp,
     onClose: () -> Unit = {},
+    onOpenLesson: (ir.esmail.espresso.data.Episode) -> Unit,
 ) {
     val palette = espresso
     var level by rememberSaveable { mutableStateOf("all") }
@@ -102,8 +107,7 @@ fun PodcastsScreen(
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "این درس‌ها با متن همگام و آزمون داخل برنامه هستند. بقیهٔ این پادکست‌ها را " +
-                        "می‌توانی از سایت رسمی‌شان گوش کنی؛ همه معتبر و مناسب یادگیری‌اند.",
+                    text = "برای هر پادکست یک مسیر شش‌مرحله‌ای و درس تمرینی اختصاصی داریم؛ قسمت اصلی را از صاحب اثر گوش بده، سپس شنیدن، خلاصه‌گویی و سایه‌خوانی را اینجا تمرین کن.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = palette.textTertiary,
                 )
@@ -130,7 +134,7 @@ fun PodcastsScreen(
                     )
                 }
                 Spacer(Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(
                         "all" to "همهٔ سطوح",
                         "beginner" to "مقدماتی",
@@ -155,9 +159,9 @@ fun PodcastsScreen(
             Spacer(Modifier.height(14.dp))
         }
 
-        podcastShelf("آمریکایی", "American English", american)
-        podcastShelf("بریتیش", "British English", british)
-        podcastShelf("سایر لهجه‌ها", "Australian, Canadian & varied", other)
+        podcastShelf("آمریکایی", "American English", american, bundle, onOpenLesson)
+        podcastShelf("بریتیش", "British English", british, bundle, onOpenLesson)
+        podcastShelf("سایر لهجه‌ها", "Australian, Canadian & varied", other, bundle, onOpenLesson)
 
         if (visible.isEmpty()) {
             item {
@@ -192,6 +196,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.podcastShelf(
     title: String,
     subtitle: String,
     podcasts: List<PodcastRef>,
+    bundle: ContentBundle,
+    onOpenLesson: (ir.esmail.espresso.data.Episode) -> Unit,
 ) {
     if (podcasts.isEmpty()) return
     item(key = "shelf-$title") {
@@ -219,13 +225,14 @@ private fun androidx.compose.foundation.lazy.LazyListScope.podcastShelf(
             )
         }
     }
-    items(podcasts, key = { "podcast-${it.name}" }) { podcast ->
-        PodcastCard(podcast = podcast)
+    itemsIndexed(podcasts, key = { _, it -> "podcast-${it.name}" }) { index, podcast ->
+        PodcastCard(podcast = podcast, bundle = bundle, onOpenLesson = onOpenLesson, anchorFirst = index == 0)
     }
 }
 
 @Composable
-private fun PodcastCard(podcast: PodcastRef) {
+private fun PodcastCard(podcast: PodcastRef, bundle: ContentBundle, onOpenLesson: (ir.esmail.espresso.data.Episode) -> Unit, anchorFirst: Boolean = false) {
+    var expanded by rememberSaveable(podcast.name) { mutableStateOf(false) }
     val palette = espresso
     val context = LocalContext.current
     val accent = CoverPalette[podcast.name.hashCode().let { if (it < 0) -it else it } % CoverPalette.size]
@@ -314,6 +321,35 @@ private fun PodcastCard(podcast: PodcastRef) {
             }
         }
 
+        Spacer(Modifier.height(12.dp))
+        androidx.compose.material3.OutlinedButton(
+            onClick = { expanded = !expanded },
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (anchorFirst) Modifier.tourAnchor(ir.esmail.espresso.tour.A.PODCAST_PATH) else Modifier),
+        ) {
+            Text(if (expanded) "بستن مسیر آموزشی" else "شروع مسیر آموزشی · ۶ مرحله", color = palette.accent)
+        }
+        androidx.compose.animation.AnimatedVisibility(expanded) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(vertical = 12.dp)) {
+                podcast.studyStepsFa.forEachIndexed { index, step ->
+                    Row(verticalAlignment = Alignment.Top) {
+                        Box(Modifier.size(28.dp).clip(CircleShape).background(palette.accentSoft), contentAlignment = Alignment.Center) {
+                            Text(Fa.num(index + 1), color = palette.accent, style = MaterialTheme.typography.labelMedium)
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        Text(step, color = palette.textSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    }
+                }
+                podcast.lessonIds.mapNotNull(bundle::episode).forEach { lesson ->
+                    androidx.compose.material3.Button(onClick = { onOpenLesson(lesson) }, modifier = Modifier.fillMaxWidth(),
+                        colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = palette.accent, contentColor = palette.accentInk)) {
+                        Text("تمرین داخلی: ${lesson.titleFa}")
+                    }
+                }
+                Text("تمرین‌ها اختصاصی برنامه‌اند؛ صدا و متن قسمت رسمی این پادکست بازنشر نشده است.", style = MaterialTheme.typography.labelSmall, color = palette.textTertiary)
+            }
+        }
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (podcast.level.isNotBlank()) LevelBadge(podcast.level)

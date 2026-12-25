@@ -142,14 +142,43 @@ fun ReviewScreen(
 
             current == null -> {
                 if (cards.isEmpty()) {
-                    SectionArtBanner(
-                        art = R.drawable.art_review,
-                artLight = R.drawable.art_review_light,
-                        title = "مرور فاصله‌دار، حافظهٔ بلندمدت",
-                        subtitle = "واژه‌های تازه را از متن درس‌ها ذخیره کن تا این‌جا مرور شوند",
-                        height = 130,
-                        modifier = Modifier.padding(top = 12.dp),
-                    )
+                    var demoRevealed by remember { mutableStateOf(false) }
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 18.dp, vertical = 6.dp)
+                            .clip(RoundedCornerShape(24.dp))
+                            .background(palette.surfaceHigh)
+                            .border(1.dp, palette.outline, RoundedCornerShape(24.dp))
+                            .tourAnchor(ir.esmail.espresso.tour.A.REVIEW_REVEAL)
+                            .clickable {
+                                demoRevealed = !demoRevealed
+                                ir.esmail.espresso.tour.TourBridge.report(ir.esmail.espresso.tour.TourAction.REVEAL_MEANING)
+                            }
+                            .padding(horizontal = 20.dp, vertical = 16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            text = "کارت نمونهٔ مرور — برای امتحان لمس کن",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = palette.textTertiary,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = "serendipity",
+                            fontFamily = Fraunces,
+                            fontSize = 26.sp,
+                            color = palette.textPrimary,
+                            textAlign = TextAlign.Center,
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = if (demoRevealed) "یافتن چیز خوب بدون اینکه دنبالش بگردی؛ اتفاق خوش‌یمن" else "نمایش معنی",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = if (demoRevealed) palette.mint else palette.accent,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
                 EmptyState(
                     icon = if (cards.isEmpty()) Icons.Rounded.Style else Icons.Rounded.CheckCircle,

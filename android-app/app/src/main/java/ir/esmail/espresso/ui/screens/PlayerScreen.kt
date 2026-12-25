@@ -149,6 +149,10 @@ fun PlayerScreen(
     }
 
     LaunchedEffect(episode.id) {
+        if (ir.esmail.espresso.tour.TourBridge.controller?.active == true) {
+            vm.player.pause()
+            return@LaunchedEffect
+        }
         if (vm.player.state.value.episodeId != episode.id) {
             val saved = vm.progress.value[episode.id]
             val fraction = if (saved != null && saved.durationMs > 0L) {
@@ -289,7 +293,13 @@ fun PlayerScreen(
                     onSpeedMenu = { speedMenu = it },
                     timerMenu = timerMenu,
                     onTimerMenu = { timerMenu = it },
-                    onToggle = { vm.player.toggle() },
+                    onToggle = {
+                        if (playerState.episodeId != episode.id) {
+                            vm.player.playQueue(bundle.episodes, episodeIndex, sourcePositionMs.coerceAtLeast(0L))
+                        } else {
+                            vm.player.toggle()
+                        }
+                    },
                     onBack = { vm.player.seekBy(-10_000) },
                     onForward = { vm.player.seekBy(10_000) },
                     onSpeed = { vm.setSpeed(it) },
@@ -679,25 +689,21 @@ private fun TranscriptTab(
 
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize().tourAnchor(ir.esmail.espresso.tour.A.LESSON_TRANSCRIPT),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         itemsIndexed(episode.segments, key = { _, segment -> segment.id }) { index, segment ->
             SegmentRow(
+                modifier = if (index == 0) Modifier.tourAnchor(ir.esmail.espresso.tour.A.LESSON_TRANSCRIPT) else Modifier,
                 segment = segment,
                 active = index == activeSegment,
                 activeWord = if (index == activeSegment) activeWord else -1,
                 savedKeys = savedKeys,
                 onWordTap = {
                     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    val tour = ir.esmail.espresso.tour.TourBridge.controller
-                    val waitingForWord = tour?.current?.expects == ir.esmail.espresso.tour.TourAction.TAP_ANY_WORD &&
-                        !tour.actionDone
                     ir.esmail.espresso.tour.TourBridge.report(ir.esmail.espresso.tour.TourAction.TAP_ANY_WORD)
-                    // While the tour waits for this tap, keep its tooltip reachable instead of
-                    // covering it with the word sheet.
-                    if (!waitingForWord) onWordTap(it)
+                    onWordTap(it)
                 },
                 onSeek = { onSeek(segment.startMs) },
             )
@@ -713,10 +719,11 @@ private fun SegmentRow(
     savedKeys: Set<String>,
     onWordTap: (WordToken) -> Unit,
     onSeek: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val palette = espresso
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(if (active) palette.accent.copy(alpha = 0.09f) else Color.Transparent)

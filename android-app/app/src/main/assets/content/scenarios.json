@@ -7,7 +7,10 @@
     "goalFa": "سفارش بدهی، اندازه و شیر را مشخص کنی و مودبانه پاسخ بدهی.",
     "cefr": "A2-B1",
     "accent": "gb",
-    "topics": ["daily", "travel"],
+    "topics": [
+      "daily",
+      "travel"
+    ],
     "nodes": [
       {
         "id": "n1",
@@ -15,9 +18,30 @@
         "lineFa": "سلام! چه چیزی برایتان بیاورم؟",
         "hintFa": "برای سفارش از «Can I have …» یا «I'd like …» استفاده کن.",
         "options": [
-          {"id": "a", "say": "Can I have a latte, please?", "sayFa": "یک لاته لطفاً", "correct": true, "feedbackFa": "کامل و مؤدبانه: Can I have + اسم + please.", "next": "n2"},
-          {"id": "b", "say": "You, latte.", "sayFa": "تو، لاته.", "correct": false, "feedbackFa": "خیلی مستقیم و بی‌ادب است. «Can I have a latte, please?» بهتر است.", "next": "n1"},
-          {"id": "c", "say": "I am a latte.", "sayFa": "من یک لاته هستم.", "correct": false, "feedbackFa": "یعنی «من لاته هستم»! برای خواستن: «I'd like a latte».", "next": "n1"}
+          {
+            "id": "a",
+            "say": "Can I have a latte, please?",
+            "sayFa": "یک لاته لطفاً",
+            "correct": true,
+            "feedbackFa": "کامل و مؤدبانه: Can I have + اسم + please.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "You, latte.",
+            "sayFa": "تو، لاته.",
+            "correct": false,
+            "feedbackFa": "خیلی مستقیم و بی‌ادب است. «Can I have a latte, please?» بهتر است.",
+            "next": "n1"
+          },
+          {
+            "id": "c",
+            "say": "I am a latte.",
+            "sayFa": "من یک لاته هستم.",
+            "correct": false,
+            "feedbackFa": "یعنی «من لاته هستم»! برای خواستن: «I'd like a latte».",
+            "next": "n1"
+          }
         ]
       },
       {
@@ -26,9 +50,30 @@
         "lineFa": "حتماً. چه اندازه‌ای — کوچک، متوسط یا بزرگ؟",
         "hintFa": "اندازه را با «a …, please» بگو.",
         "options": [
-          {"id": "a", "say": "A medium, please.", "sayFa": "یک متوسط، لطفاً.", "correct": true, "feedbackFa": "درست و طبیعی. حرف تعریف a را فراموش نکن.", "next": "n3"},
-          {"id": "b", "say": "Medium size yes.", "sayFa": "اندازهٔ متوسط بله.", "correct": false, "feedbackFa": "معنا می‌رسد ولی نامرتب است. «A medium, please.» کامل‌تر است.", "next": "n2"},
-          {"id": "c", "say": "I don't know.", "sayFa": "نمی‌دانم.", "correct": false, "feedbackFa": "اگر مطمئن نیستی می‌توانی بپرسی: «What's in a medium?» — ولی اینجا یک اندازه انتخاب کن.", "next": "n2"}
+          {
+            "id": "a",
+            "say": "A medium, please.",
+            "sayFa": "یک متوسط، لطفاً.",
+            "correct": true,
+            "feedbackFa": "درست و طبیعی. حرف تعریف a را فراموش نکن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "Medium size yes.",
+            "sayFa": "اندازهٔ متوسط بله.",
+            "correct": false,
+            "feedbackFa": "معنا می‌رسد ولی نامرتب است. «A medium, please.» کامل‌تر است.",
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "say": "I don't know.",
+            "sayFa": "نمی‌دانم.",
+            "correct": false,
+            "feedbackFa": "اگر مطمئن نیستی می‌توانی بپرسی: «What's in a medium?» — ولی اینجا یک اندازه انتخاب کن.",
+            "next": "n2"
+          }
         ]
       },
       {
@@ -37,9 +82,30 @@
         "lineFa": "عالی. شیر می‌خواهید — معمولی، جو دوسر یا بدون شیر؟",
         "hintFa": "با «Regular, please» یا «No milk, thanks» جواب بده.",
         "options": [
-          {"id": "a", "say": "Regular milk, please.", "sayFa": "شیر معمولی، لطفاً.", "correct": true, "feedbackFa": "عالی. برای رد کردن: «No milk, thanks».", "next": "n4"},
-          {"id": "b", "say": "Yes.", "sayFa": "بله.", "correct": false, "feedbackFa": "بله کدام؟ باید نوع شیر را بگویی: «Oat milk, please».", "next": "n3"},
-          {"id": "c", "say": "Milk is good.", "sayFa": "شیر خوب است.", "correct": false, "feedbackFa": "نامشخص است. نوع را بگو: regular یا oat.", "next": "n3"}
+          {
+            "id": "a",
+            "say": "Regular milk, please.",
+            "sayFa": "شیر معمولی، لطفاً.",
+            "correct": true,
+            "feedbackFa": "عالی. برای رد کردن: «No milk, thanks».",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "Yes.",
+            "sayFa": "بله.",
+            "correct": false,
+            "feedbackFa": "بله کدام؟ باید نوع شیر را بگویی: «Oat milk, please».",
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "say": "Milk is good.",
+            "sayFa": "شیر خوب است.",
+            "correct": false,
+            "feedbackFa": "نامشخص است. نوع را بگو: regular یا oat.",
+            "next": "n3"
+          }
         ]
       },
       {
@@ -48,9 +114,30 @@
         "lineFa": "عالی. سه پوند و چهل پنس می‌شود. بنشینید، می‌آورم.",
         "hintFa": "با «Thank you» یا «Thanks a lot» تمام کن.",
         "options": [
-          {"id": "a", "say": "Thank you very much.", "sayFa": "خیلی ممنون.", "correct": true, "feedbackFa": "پایان مؤدبانه. «Cheers» هم در بریتانیا رایج است.", "next": "end"},
-          {"id": "b", "say": "Nothing.", "sayFa": "هیچی.", "correct": false, "feedbackFa": "در انگلیسی جواب دادن با سکوت یا «nothing» بی‌ادب است. «Thanks» کافی است.", "next": "n4"},
-          {"id": "c", "say": "Give me.", "sayFa": "بده.", "correct": false, "feedbackFa": "بعد از پرداخت لازم نیست چیزی بخواهی؛ فقط تشکر کن.", "next": "n4"}
+          {
+            "id": "a",
+            "say": "Thank you very much.",
+            "sayFa": "خیلی ممنون.",
+            "correct": true,
+            "feedbackFa": "پایان مؤدبانه. «Cheers» هم در بریتانیا رایج است.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "Nothing.",
+            "sayFa": "هیچی.",
+            "correct": false,
+            "feedbackFa": "در انگلیسی جواب دادن با سکوت یا «nothing» بی‌ادب است. «Thanks» کافی است.",
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "say": "Give me.",
+            "sayFa": "بده.",
+            "correct": false,
+            "feedbackFa": "بعد از پرداخت لازم نیست چیزی بخواهی؛ فقط تشکر کن.",
+            "next": "n4"
+          }
         ],
         "endFa": "آفرین! سفارش دادی، اندازه و شیر را گفتی و مؤدبانه تمام کردی."
       }
@@ -64,7 +151,9 @@
     "goalFa": "علائم را توصیف کنی، مدت و شدت را بگویی و سؤال دکتر را بفهمی.",
     "cefr": "B1-B2",
     "accent": "us",
-    "topics": ["daily"],
+    "topics": [
+      "daily"
+    ],
     "nodes": [
       {
         "id": "n1",
@@ -72,9 +161,30 @@
         "lineFa": "بیایید داخل. امروز چه مشکلی دارید؟",
         "hintFa": "برای علامت: «I've had a … for two days».",
         "options": [
-          {"id": "a", "say": "I've had a sore throat and a headache for two days.", "sayFa": "دو روز است گلودرد و سردرد دارم.", "correct": true, "feedbackFa": "کامل: علائم + مدت با present perfect (I've had).", "next": "n2"},
-          {"id": "b", "say": "I am sick.", "sayFa": "مریضم.", "correct": false, "feedbackFa": "کلی است. دکتر به جزئیات نیاز دارد: چه علامتی و از چه زمانی.", "next": "n1"},
-          {"id": "c", "say": "You tell me.", "sayFa": "شما بگویید.", "correct": false, "feedbackFa": "این جواب مناسب نیست؛ دکتر نمی‌تواند حدس بزند.", "next": "n1"}
+          {
+            "id": "a",
+            "say": "I've had a sore throat and a headache for two days.",
+            "sayFa": "دو روز است گلودرد و سردرد دارم.",
+            "correct": true,
+            "feedbackFa": "کامل: علائم + مدت با present perfect (I've had).",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "I am sick.",
+            "sayFa": "مریضم.",
+            "correct": false,
+            "feedbackFa": "کلی است. دکتر به جزئیات نیاز دارد: چه علامتی و از چه زمانی.",
+            "next": "n1"
+          },
+          {
+            "id": "c",
+            "say": "You tell me.",
+            "sayFa": "شما بگویید.",
+            "correct": false,
+            "feedbackFa": "این جواب مناسب نیست؛ دکتر نمی‌تواند حدس بزند.",
+            "next": "n1"
+          }
         ]
       },
       {
@@ -83,9 +193,30 @@
         "lineFa": "متوجه شدم. از یک تا ده، سردرد چقدر بد است؟",
         "hintFa": "عدد بگو و مقایسه کن: «About a six. It's worse in the morning.»",
         "options": [
-          {"id": "a", "say": "About a six. It's worse in the morning.", "sayFa": "حدود شش. صبح‌ها بدتر است.", "correct": true, "feedbackFa": "عالی: عدد + زمانی که بدتر است.", "next": "n3"},
-          {"id": "b", "say": "Bad.", "sayFa": "بد.", "correct": false, "feedbackFa": "دکتر عدد خواسته. «About a six» جواب درست است.", "next": "n2"},
-          {"id": "c", "say": "Ten! Ten!", "sayFa": "ده! ده!", "correct": false, "feedbackFa": "اگر واقعاً ده است اشکال ندارد، ولی اگر اغراق کنی درمان درست نمی‌شود. صادقانه: «About a six».", "next": "n2"}
+          {
+            "id": "a",
+            "say": "About a six. It's worse in the morning.",
+            "sayFa": "حدود شش. صبح‌ها بدتر است.",
+            "correct": true,
+            "feedbackFa": "عالی: عدد + زمانی که بدتر است.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "Bad.",
+            "sayFa": "بد.",
+            "correct": false,
+            "feedbackFa": "دکتر عدد خواسته. «About a six» جواب درست است.",
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "say": "Ten! Ten!",
+            "sayFa": "ده! ده!",
+            "correct": false,
+            "feedbackFa": "اگر واقعاً ده است اشکال ندارد، ولی اگر اغراق کنی درمان درست نمی‌شود. صادقانه: «About a six».",
+            "next": "n2"
+          }
         ]
       },
       {
@@ -94,9 +225,30 @@
         "lineFa": "تب دارید؟ و دارویی مصرف می‌کنید؟",
         "hintFa": "دو سؤال است؛ به هر دو جواب بده: «No fever. I took …»",
         "options": [
-          {"id": "a", "say": "No fever. I took some painkillers, but they didn't help much.", "sayFa": "تب ندارم. مسکن خوردم ولی زیاد کمک نکرد.", "correct": true, "feedbackFa": "کامل و دقیق: didn't help = کمک نکرد.", "next": "n4"},
-          {"id": "b", "say": "Yes.", "sayFa": "بله.", "correct": false, "feedbackFa": "به کدام سؤال؟ دو سؤال بود. بگو: «No fever, and I took a painkiller».", "next": "n3"},
-          {"id": "c", "say": "I don't like medicine.", "sayFa": "دارو دوست ندارم.", "correct": false, "feedbackFa": "سؤال این نبود که دوست داری یا نه؛ پرسید مصرف کردی یا نه.", "next": "n3"}
+          {
+            "id": "a",
+            "say": "No fever. I took some painkillers, but they didn't help much.",
+            "sayFa": "تب ندارم. مسکن خوردم ولی زیاد کمک نکرد.",
+            "correct": true,
+            "feedbackFa": "کامل و دقیق: didn't help = کمک نکرد.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "Yes.",
+            "sayFa": "بله.",
+            "correct": false,
+            "feedbackFa": "به کدام سؤال؟ دو سؤال بود. بگو: «No fever, and I took a painkiller».",
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "say": "I don't like medicine.",
+            "sayFa": "دارو دوست ندارم.",
+            "correct": false,
+            "feedbackFa": "سؤال این نبود که دوست داری یا نه؛ پرسید مصرف کردی یا نه.",
+            "next": "n3"
+          }
         ]
       },
       {
@@ -105,9 +257,30 @@
         "lineFa": "باشه. به نظر عفونت خفیف است. دارویی تجویز می‌کنم — روزی دو بار بعد از غذا. سؤالی داری؟",
         "hintFa": "اگر سؤال داری بپرس؛ وگرنه تشکر کن. «How long should I take it?»",
         "options": [
-          {"id": "a", "say": "How long should I take it? And thank you.", "sayFa": "چند روز مصرف کنم؟ و ممنون.", "correct": true, "feedbackFa": "سؤال خوب و مؤدبانه. How long + should I?", "next": "end"},
-          {"id": "b", "say": "No. Bye.", "sayFa": "نه. خداحافظ.", "correct": false, "feedbackFa": "کمی بریده و بی‌ادب است. «No, thank you» بهتر است.", "next": "n4"},
-          {"id": "c", "say": "What is twice?", "sayFa": "twice یعنی چی؟", "correct": false, "feedbackFa": "سؤالت درست است ولی این‌طور بپرس: «Sorry, twice a day — does that mean morning and night?»", "next": "n4"}
+          {
+            "id": "a",
+            "say": "How long should I take it? And thank you.",
+            "sayFa": "چند روز مصرف کنم؟ و ممنون.",
+            "correct": true,
+            "feedbackFa": "سؤال خوب و مؤدبانه. How long + should I?",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "No. Bye.",
+            "sayFa": "نه. خداحافظ.",
+            "correct": false,
+            "feedbackFa": "کمی بریده و بی‌ادب است. «No, thank you» بهتر است.",
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "say": "What is twice?",
+            "sayFa": "twice یعنی چی؟",
+            "correct": false,
+            "feedbackFa": "سؤالت درست است ولی این‌طور بپرس: «Sorry, twice a day — does that mean morning and night?»",
+            "next": "n4"
+          }
         ],
         "endFa": "عالی! علائم را دقیق گفتی و سؤال روشن‌کننده پرسیدی."
       }
@@ -121,7 +294,9 @@
     "goalFa": "رزرو را تأیید کنی، مدت اقامت بگویی و دربارهٔ صبحانه و وای‌فای بپرسی.",
     "cefr": "A2-B1",
     "accent": "mixed",
-    "topics": ["travel"],
+    "topics": [
+      "travel"
+    ],
     "nodes": [
       {
         "id": "n1",
@@ -129,9 +304,30 @@
         "lineFa": "عصر بخیر! رزرو دارید؟",
         "hintFa": "«Yes, under the name …» برای رزرو به اسم کسی.",
         "options": [
-          {"id": "a", "say": "Yes, under the name Sara Mohammadi.", "sayFa": "بله، به نام سارا محمدی.", "correct": true, "feedbackFa": "عالی. under the name = به نام.", "next": "n2"},
-          {"id": "b", "say": "Maybe.", "sayFa": "شاید.", "correct": false, "feedbackFa": "مطمئن باش! «Yes, I have a reservation» یا «No, I don't».", "next": "n1"},
-          {"id": "c", "say": "I want room.", "sayFa": "اتاق می‌خواهم.", "correct": false, "feedbackFa": "اول باید به سؤال جواب بدهی: رزرو داری یا نه.", "next": "n1"}
+          {
+            "id": "a",
+            "say": "Yes, under the name Sara Mohammadi.",
+            "sayFa": "بله، به نام سارا محمدی.",
+            "correct": true,
+            "feedbackFa": "عالی. under the name = به نام.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "Maybe.",
+            "sayFa": "شاید.",
+            "correct": false,
+            "feedbackFa": "مطمئن باش! «Yes, I have a reservation» یا «No, I don't».",
+            "next": "n1"
+          },
+          {
+            "id": "c",
+            "say": "I want room.",
+            "sayFa": "اتاق می‌خواهم.",
+            "correct": false,
+            "feedbackFa": "اول باید به سؤال جواب بدهی: رزرو داری یا نه.",
+            "next": "n1"
+          }
         ]
       },
       {
@@ -140,9 +336,30 @@
         "lineFa": "پیدا شد. چند شب می‌مانید؟",
         "hintFa": "«For three nights» یا «Three nights».",
         "options": [
-          {"id": "a", "say": "For three nights, until Friday.", "sayFa": "سه شب، تا جمعه.", "correct": true, "feedbackFa": "کامل: مدت + تا چه زمانی.", "next": "n3"},
-          {"id": "b", "say": "Long time.", "sayFa": "زمان زیاد.", "correct": false, "feedbackFa": "دقیق بگو: «Three nights».", "next": "n2"},
-          {"id": "c", "say": "Friday.", "sayFa": "جمعه.", "correct": false, "feedbackFa": "نصف جواب است. «Until Friday — three nights» کامل است.", "next": "n2"}
+          {
+            "id": "a",
+            "say": "For three nights, until Friday.",
+            "sayFa": "سه شب، تا جمعه.",
+            "correct": true,
+            "feedbackFa": "کامل: مدت + تا چه زمانی.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "Long time.",
+            "sayFa": "زمان زیاد.",
+            "correct": false,
+            "feedbackFa": "دقیق بگو: «Three nights».",
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "say": "Friday.",
+            "sayFa": "جمعه.",
+            "correct": false,
+            "feedbackFa": "نصف جواب است. «Until Friday — three nights» کامل است.",
+            "next": "n2"
+          }
         ]
       },
       {
@@ -151,9 +368,30 @@
         "lineFa": "عالی. صبحانه از هفت تا ده است. اتاق در طبقهٔ بالاتر می‌خواهید؟",
         "hintFa": "ترجیح بگو: «Yes, please» یا «I'd prefer a lower floor».",
         "options": [
-          {"id": "a", "say": "Yes, a higher floor, please. And is the Wi-Fi free?", "sayFa": "بله، طبقهٔ بالاتر لطفاً. و وای‌فای رایگان است؟", "correct": true, "feedbackFa": "پاسخ + سؤال مؤدبانه. عالی.", "next": "n4"},
-          {"id": "b", "say": "Wi-Fi?", "sayFa": "وای‌فای؟", "correct": false, "feedbackFa": "سؤال کامل بپرس: «Is the Wi-Fi free?».", "next": "n3"},
-          {"id": "c", "say": "Don't care.", "sayFa": "اهمیت نمی‌دهم.", "correct": false, "feedbackFa": "بی‌ادب است. «Either is fine, thanks» بگو.", "next": "n3"}
+          {
+            "id": "a",
+            "say": "Yes, a higher floor, please. And is the Wi-Fi free?",
+            "sayFa": "بله، طبقهٔ بالاتر لطفاً. و وای‌فای رایگان است؟",
+            "correct": true,
+            "feedbackFa": "پاسخ + سؤال مؤدبانه. عالی.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "Wi-Fi?",
+            "sayFa": "وای‌فای؟",
+            "correct": false,
+            "feedbackFa": "سؤال کامل بپرس: «Is the Wi-Fi free?».",
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "say": "Don't care.",
+            "sayFa": "اهمیت نمی‌دهم.",
+            "correct": false,
+            "feedbackFa": "بی‌ادب است. «Either is fine, thanks» بگو.",
+            "next": "n3"
+          }
         ]
       },
       {
@@ -162,9 +400,30 @@
         "lineFa": "وای‌فای رایگان است و این کارت کلید شما. کوپن‌های صبحانه داخلش است. اقامت خوبی داشته باشید!",
         "hintFa": "با «Thank you, you too» یا «Thanks very much» تمام کن.",
         "options": [
-          {"id": "a", "say": "Thank you very much. Have a good evening!", "sayFa": "خیلی ممنون. عصر بخیر!", "correct": true, "feedbackFa": "پایان کامل و دوستانه.", "next": "end"},
-          {"id": "b", "say": "OK.", "sayFa": "باشه.", "correct": false, "feedbackFa": "کمی سرد است. «Thanks, you too» کافی و گرم است.", "next": "n4"},
-          {"id": "c", "say": "Where is my room?", "sayFa": "اتاقم کجاست؟", "correct": false, "feedbackFa": "سؤال خوبی است ولی اول تشکر کن، بعد بپرس: «Thanks! Which floor is the room on?»", "next": "n4"}
+          {
+            "id": "a",
+            "say": "Thank you very much. Have a good evening!",
+            "sayFa": "خیلی ممنون. عصر بخیر!",
+            "correct": true,
+            "feedbackFa": "پایان کامل و دوستانه.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "OK.",
+            "sayFa": "باشه.",
+            "correct": false,
+            "feedbackFa": "کمی سرد است. «Thanks, you too» کافی و گرم است.",
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "say": "Where is my room?",
+            "sayFa": "اتاقم کجاست؟",
+            "correct": false,
+            "feedbackFa": "سؤال خوبی است ولی اول تشکر کن، بعد بپرس: «Thanks! Which floor is the room on?»",
+            "next": "n4"
+          }
         ],
         "endFa": "احسنت! رزروت را تأیید کردی، مدت گفتی و دو سؤال کاربردی پرسیدی."
       }
@@ -178,7 +437,9 @@
     "goalFa": "با احترام مخالفت کنی، دلیل بگویی و جایگزین پیشنهاد بدهی.",
     "cefr": "B2-C1",
     "accent": "us",
-    "topics": ["work"],
+    "topics": [
+      "work"
+    ],
     "nodes": [
       {
         "id": "n1",
@@ -186,9 +447,30 @@
         "lineFa": "پس فکر می‌کنم راه‌اندازی را به جمعهٔ هفتهٔ آینده بیاوریم. همه موافق‌اند؟",
         "hintFa": "اول نظر را تصدیق کن، بعد مخالفت: «I see your point, but …»",
         "options": [
-          {"id": "a", "say": "I see your point, but I'm not sure next Friday gives us enough time to test.", "sayFa": "حرفت را می‌فهمم، ولی مطمئن نیستم جمعهٔ هفتهٔ آینده وقت کافی برای تست بدهد.", "correct": true, "feedbackFa": "ساختار کامل: تصدیق + but + دلیل مشخص.", "next": "n2"},
-          {"id": "b", "say": "No, that's a bad idea.", "sayFa": "نه، ایدهٔ بدی است.", "correct": false, "feedbackFa": "مستقیم و تند است. با «I see your point, but …» شروع کن.", "next": "n1"},
-          {"id": "c", "say": "Yes, fine.", "sayFa": "بله، باشه.", "correct": false, "feedbackFa": "اگر مخالفی، گفتن «fine» مشکل را به بعد می‌اندازد. مؤدبانه مخالفت کن.", "next": "n1"}
+          {
+            "id": "a",
+            "say": "I see your point, but I'm not sure next Friday gives us enough time to test.",
+            "sayFa": "حرفت را می‌فهمم، ولی مطمئن نیستم جمعهٔ هفتهٔ آینده وقت کافی برای تست بدهد.",
+            "correct": true,
+            "feedbackFa": "ساختار کامل: تصدیق + but + دلیل مشخص.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "No, that's a bad idea.",
+            "sayFa": "نه، ایدهٔ بدی است.",
+            "correct": false,
+            "feedbackFa": "مستقیم و تند است. با «I see your point, but …» شروع کن.",
+            "next": "n1"
+          },
+          {
+            "id": "c",
+            "say": "Yes, fine.",
+            "sayFa": "بله، باشه.",
+            "correct": false,
+            "feedbackFa": "اگر مخالفی، گفتن «fine» مشکل را به بعد می‌اندازد. مؤدبانه مخالفت کن.",
+            "next": "n1"
+          }
         ]
       },
       {
@@ -197,9 +479,30 @@
         "lineFa": "منصفانه است. به‌جایش چه پیشنهاد داری؟",
         "hintFa": "جایگزین مشخص: «What if we …?» یا «How about …?»",
         "options": [
-          {"id": "a", "say": "What if we launch the Friday after, and use this week only for testing?", "sayFa": "اگر جمعهٔ بعدش راه‌اندازی کنیم و این هفته را فقط برای تست بگذاریم؟", "correct": true, "feedbackFa": "پیشنهاد مشخص و قابل‌اجرا. What if + گذشتهٔ ساده برای پیشنهاد.", "next": "n3"},
-          {"id": "b", "say": "I don't know. Something else.", "sayFa": "نمی‌دانم. چیز دیگری.", "correct": false, "feedbackFa": "مخالفت بدون جایگزین کم‌ارزش است. یک زمان مشخص پیشنهاد بده.", "next": "n2"},
-          {"id": "c", "say": "You decide.", "sayFa": "شما تصمیم بگیر.", "correct": false, "feedbackFa": "در جلسه باید نظر بدهی؛ «What if we …» بگو.", "next": "n2"}
+          {
+            "id": "a",
+            "say": "What if we launch the Friday after, and use this week only for testing?",
+            "sayFa": "اگر جمعهٔ بعدش راه‌اندازی کنیم و این هفته را فقط برای تست بگذاریم؟",
+            "correct": true,
+            "feedbackFa": "پیشنهاد مشخص و قابل‌اجرا. What if + گذشتهٔ ساده برای پیشنهاد.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "I don't know. Something else.",
+            "sayFa": "نمی‌دانم. چیز دیگری.",
+            "correct": false,
+            "feedbackFa": "مخالفت بدون جایگزین کم‌ارزش است. یک زمان مشخص پیشنهاد بده.",
+            "next": "n2"
+          },
+          {
+            "id": "c",
+            "say": "You decide.",
+            "sayFa": "شما تصمیم بگیر.",
+            "correct": false,
+            "feedbackFa": "در جلسه باید نظر بدهی؛ «What if we …» بگو.",
+            "next": "n2"
+          }
         ]
       },
       {
@@ -208,9 +511,30 @@
         "lineFa": "می‌تواند جواب بدهد. ولی مشتری روی تاریخ زودتر اصرار دارد. چطور مدیریتش کنیم؟",
         "hintFa": "راه‌حل میانی: «We could explain that … and offer …»",
         "options": [
-          {"id": "a", "say": "We could explain that a week of testing prevents bigger delays, and offer a preview on Friday.", "sayFa": "می‌توانیم توضیح بدهیم که یک هفته تست از تأخیرهای بزرگ‌تر جلوگیری می‌کند و یک پیش‌نمایش جمعه پیشنهاد بدهیم.", "correct": true, "feedbackFa": "دلیل + پیشنهاد میانی. prevents + اسم/gerund.", "next": "n4"},
-          {"id": "b", "say": "The client is wrong.", "sayFa": "مشتری اشتباه می‌کند.", "correct": false, "feedbackFa": "دربارهٔ مشتری این‌طور حرف نزن. روی ریسک و راه‌حل تمرکز کن.", "next": "n3"},
-          {"id": "c", "say": "Let's just do what they want.", "sayFa": "هرچه می‌خواهند همان را بکنیم.", "correct": false, "feedbackFa": "دادن امتیاز بی‌دلیل اعتبار فنی تیم را پایین می‌آورد. یک پیشنهاد میانی بده.", "next": "n3"}
+          {
+            "id": "a",
+            "say": "We could explain that a week of testing prevents bigger delays, and offer a preview on Friday.",
+            "sayFa": "می‌توانیم توضیح بدهیم که یک هفته تست از تأخیرهای بزرگ‌تر جلوگیری می‌کند و یک پیش‌نمایش جمعه پیشنهاد بدهیم.",
+            "correct": true,
+            "feedbackFa": "دلیل + پیشنهاد میانی. prevents + اسم/gerund.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "The client is wrong.",
+            "sayFa": "مشتری اشتباه می‌کند.",
+            "correct": false,
+            "feedbackFa": "دربارهٔ مشتری این‌طور حرف نزن. روی ریسک و راه‌حل تمرکز کن.",
+            "next": "n3"
+          },
+          {
+            "id": "c",
+            "say": "Let's just do what they want.",
+            "sayFa": "هرچه می‌خواهند همان را بکنیم.",
+            "correct": false,
+            "feedbackFa": "دادن امتیاز بی‌دلیل اعتبار فنی تیم را پایین می‌آورد. یک پیشنهاد میانی بده.",
+            "next": "n3"
+          }
         ]
       },
       {
@@ -219,11 +543,2792 @@
         "lineFa": "فکر خوبی است. با طرح پیش‌نمایش جلو می‌رویم. ممنون که مخالفت کردی.",
         "hintFa": "پاسخ کوتاه و حرفه‌ای بده.",
         "options": [
-          {"id": "a", "say": "Happy to help — I think it'll save us a lot of stress later.", "sayFa": "خوشحال می‌کنم — فکر می‌کنم بعداً از خیلی استرس نجاتمان می‌دهد.", "correct": true, "feedbackFa": "طبیعی و حرفه‌ای. Happy to help.", "next": "end"},
-          {"id": "b", "say": "I told you so.", "sayFa": "بهت گفتم.", "correct": false, "feedbackFa": "پیروزی را نشان نده؛ «Glad we found a middle ground» بهتر است.", "next": "n4"},
-          {"id": "c", "say": "Nothing.", "sayFa": "هیچی.", "correct": false, "feedbackFa": "سکوت بعد از تشکر سرد است؛ یک جمله بگو.", "next": "n4"}
+          {
+            "id": "a",
+            "say": "Happy to help — I think it'll save us a lot of stress later.",
+            "sayFa": "خوشحال می‌کنم — فکر می‌کنم بعداً از خیلی استرس نجاتمان می‌دهد.",
+            "correct": true,
+            "feedbackFa": "طبیعی و حرفه‌ای. Happy to help.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "I told you so.",
+            "sayFa": "بهت گفتم.",
+            "correct": false,
+            "feedbackFa": "پیروزی را نشان نده؛ «Glad we found a middle ground» بهتر است.",
+            "next": "n4"
+          },
+          {
+            "id": "c",
+            "say": "Nothing.",
+            "sayFa": "هیچی.",
+            "correct": false,
+            "feedbackFa": "سکوت بعد از تشکر سرد است؛ یک جمله بگو.",
+            "next": "n4"
+          }
         ],
         "endFa": "عالی! مؤدبانه مخالفت کردی، دلیل داشتی و راه‌حل میانی پیشنهاد دادی."
+      }
+    ]
+  },
+  {
+    "id": "practice-airport",
+    "title": "Airport",
+    "titleFa": "فرودگاه و تغییر گیت",
+    "settingFa": "موقعیت واقعی: فرودگاه و تغییر گیت. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "travel"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "May I see your boarding pass?",
+        "lineFa": "می‌شود کارت پروازتان را ببینم؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Here it is. Which gate should I go to?",
+            "sayFa": "بفرمایید. باید به کدام گیت بروم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بفرمایید. باید به کدام گیت بروم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بفرمایید. باید به کدام گیت بروم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Your flight now leaves from gate twelve.",
+        "lineFa": "پروازتان حالا از گیت دوازده انجام می‌شود.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Has the departure time changed as well?",
+            "sayFa": "زمان پرواز هم عوض شده است؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: زمان پرواز هم عوض شده است؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: زمان پرواز هم عوض شده است؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "It is delayed by thirty minutes.",
+        "lineFa": "سی دقیقه تأخیر دارد.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Thank you. Where can I wait?",
+            "sayFa": "ممنون. کجا می‌توانم منتظر بمانم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنون. کجا می‌توانم منتظر بمانم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنون. کجا می‌توانم منتظر بمانم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "There are seats beside the gate.",
+        "lineFa": "کنار گیت صندلی هست.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Great, I will wait there.",
+            "sayFa": "عالی است، آنجا منتظر می‌مانم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: عالی است، آنجا منتظر می‌مانم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: عالی است، آنجا منتظر می‌مانم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «فرودگاه و تغییر گیت» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-pharmacy",
+    "title": "Pharmacy",
+    "titleFa": "داروخانه و پرسیدن روش مصرف",
+    "settingFa": "موقعیت واقعی: داروخانه و پرسیدن روش مصرف. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "travel"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "How can I help you today?",
+        "lineFa": "امروز چگونه کمکتان کنم؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I would like to speak to the pharmacist.",
+            "sayFa": "می‌خواهم با داروساز صحبت کنم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌خواهم با داروساز صحبت کنم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌خواهم با داروساز صحبت کنم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Is this about a prescription?",
+        "lineFa": "درباره نسخه است؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, could you explain the instructions?",
+            "sayFa": "بله، می‌شود دستور مصرف را توضیح بدهید؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله، می‌شود دستور مصرف را توضیح بدهید؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله، می‌شود دستور مصرف را توضیح بدهید؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "Please follow the instructions on the label.",
+        "lineFa": "لطفاً دستور روی برچسب را دنبال کنید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Does it say whether to take it with food?",
+            "sayFa": "نوشته که همراه غذا مصرف شود یا نه؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: نوشته که همراه غذا مصرف شود یا نه؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: نوشته که همراه غذا مصرف شود یا نه؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Let me check that with the pharmacist.",
+        "lineFa": "بگذارید با داروساز بررسی کنم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Thank you. I will wait for their advice.",
+            "sayFa": "ممنون، منتظر راهنمایی ایشان می‌مانم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنون، منتظر راهنمایی ایشان می‌مانم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنون، منتظر راهنمایی ایشان می‌مانم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «داروخانه و پرسیدن روش مصرف» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-refund",
+    "title": "Refund",
+    "titleFa": "پیگیری کالای معیوب",
+    "settingFa": "موقعیت واقعی: پیگیری کالای معیوب. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "travel"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "What seems to be the problem?",
+        "lineFa": "مشکل چیست؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "The headphones stopped working after two days.",
+            "sayFa": "هدفون بعد از دو روز از کار افتاد.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: هدفون بعد از دو روز از کار افتاد. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: هدفون بعد از دو روز از کار افتاد. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Do you have your receipt?",
+        "lineFa": "رسید دارید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, I have the digital receipt on my phone.",
+            "sayFa": "بله، رسید دیجیتال در تلفنم هست.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله، رسید دیجیتال در تلفنم هست. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله، رسید دیجیتال در تلفنم هست. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "Would you prefer a replacement or a refund?",
+        "lineFa": "تعویض می‌خواهید یا بازپرداخت؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I would prefer a refund, if possible.",
+            "sayFa": "اگر ممکن باشد بازپرداخت را ترجیح می‌دهم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: اگر ممکن باشد بازپرداخت را ترجیح می‌دهم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: اگر ممکن باشد بازپرداخت را ترجیح می‌دهم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "We can return the money to your card.",
+        "lineFa": "می‌توانیم پول را به کارتتان برگردانیم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Could you tell me how long that usually takes?",
+            "sayFa": "می‌شود بگویید معمولاً چقدر زمان می‌برد؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌شود بگویید معمولاً چقدر زمان می‌برد؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌شود بگویید معمولاً چقدر زمان می‌برد؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «پیگیری کالای معیوب» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-directions",
+    "title": "Directions",
+    "titleFa": "پرسیدن مسیر در شهر",
+    "settingFa": "موقعیت واقعی: پرسیدن مسیر در شهر. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A1-A2",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "travel"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Are you looking for something?",
+        "lineFa": "دنبال چیزی می‌گردید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, where is the nearest station?",
+            "sayFa": "بله، نزدیک‌ترین ایستگاه کجاست؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله، نزدیک‌ترین ایستگاه کجاست؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله، نزدیک‌ترین ایستگاه کجاست؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Go straight and turn left at the bank.",
+        "lineFa": "مستقیم بروید و کنار بانک به چپ بپیچید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Is it far from here?",
+            "sayFa": "از اینجا دور است؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: از اینجا دور است؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: از اینجا دور است؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "It is about a ten-minute walk.",
+        "lineFa": "حدود ده دقیقه پیاده‌روی است.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Can I walk there safely?",
+            "sayFa": "می‌توانم با خیال راحت پیاده بروم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌توانم با خیال راحت پیاده بروم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌توانم با خیال راحت پیاده بروم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Yes, there is a footpath all the way.",
+        "lineFa": "بله، در تمام مسیر پیاده‌رو هست.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Thank you for your help.",
+            "sayFa": "ممنون از کمکتان.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنون از کمکتان. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنون از کمکتان. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «پرسیدن مسیر در شهر» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-restaurant",
+    "title": "Restaurant",
+    "titleFa": "سفارش غذا و حساسیت غذایی",
+    "settingFa": "موقعیت واقعی: سفارش غذا و حساسیت غذایی. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "travel"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Are you ready to order?",
+        "lineFa": "آماده سفارش هستید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Could I ask about the ingredients first?",
+            "sayFa": "می‌شود اول درباره مواد تشکیل‌دهنده بپرسم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌شود اول درباره مواد تشکیل‌دهنده بپرسم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌شود اول درباره مواد تشکیل‌دهنده بپرسم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Of course. What would you like to know?",
+        "lineFa": "البته. چه چیزی می‌خواهید بدانید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Does this dish contain peanuts?",
+            "sayFa": "این غذا بادام‌زمینی دارد؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: این غذا بادام‌زمینی دارد؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: این غذا بادام‌زمینی دارد؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "I will check with the kitchen.",
+        "lineFa": "با آشپزخانه بررسی می‌کنم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Thank you. I have a peanut allergy.",
+            "sayFa": "ممنون. به بادام‌زمینی حساسیت دارم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنون. به بادام‌زمینی حساسیت دارم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنون. به بادام‌زمینی حساسیت دارم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "The chef will come and speak to you.",
+        "lineFa": "آشپز می‌آید با شما صحبت کند.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I appreciate it. I will wait before ordering.",
+            "sayFa": "ممنونم. پیش از سفارش منتظر می‌مانم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنونم. پیش از سفارش منتظر می‌مانم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنونم. پیش از سفارش منتظر می‌مانم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «سفارش غذا و حساسیت غذایی» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-taxi",
+    "title": "Taxi",
+    "titleFa": "هماهنگی مقصد تاکسی",
+    "settingFa": "موقعیت واقعی: هماهنگی مقصد تاکسی. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A1-A2",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "travel"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Where would you like to go?",
+        "lineFa": "کجا می‌خواهید بروید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "To the central station, please.",
+            "sayFa": "به ایستگاه مرکزی، لطفاً.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: به ایستگاه مرکزی، لطفاً. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: به ایستگاه مرکزی، لطفاً. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Would you like the main entrance?",
+        "lineFa": "ورودی اصلی را می‌خواهید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, near the ticket office.",
+            "sayFa": "بله، نزدیک باجه بلیت.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله، نزدیک باجه بلیت. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله، نزدیک باجه بلیت. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "The journey should take twenty minutes.",
+        "lineFa": "سفر باید بیست دقیقه طول بکشد.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "How much will it cost approximately?",
+            "sayFa": "تقریباً چقدر هزینه دارد؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: تقریباً چقدر هزینه دارد؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: تقریباً چقدر هزینه دارد؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "About fifteen pounds, depending on traffic.",
+        "lineFa": "بسته به ترافیک حدود پانزده پوند.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "That is fine. Thank you.",
+            "sayFa": "خوب است. ممنون.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: خوب است. ممنون. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: خوب است. ممنون. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «هماهنگی مقصد تاکسی» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-interview",
+    "title": "Interview",
+    "titleFa": "مصاحبه شغلی و مثال مشخص",
+    "settingFa": "موقعیت واقعی: مصاحبه شغلی و مثال مشخص. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B2-C1",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "business"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Tell me about a challenge you faced at work.",
+        "lineFa": "از چالشی که در کار داشتید بگویید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Our team once had to deliver a project with limited time.",
+            "sayFa": "گروهمان یک بار باید پروژه‌ای را در زمان محدود تحویل می‌داد.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: گروهمان یک بار باید پروژه‌ای را در زمان محدود تحویل می‌داد. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: گروهمان یک بار باید پروژه‌ای را در زمان محدود تحویل می‌داد. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "How did you respond?",
+        "lineFa": "چطور عمل کردید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I broke the work into smaller tasks and clarified priorities.",
+            "sayFa": "کار را به وظایف کوچک‌تر تقسیم کردم و اولویت‌ها را روشن کردم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: کار را به وظایف کوچک‌تر تقسیم کردم و اولویت‌ها را روشن کردم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: کار را به وظایف کوچک‌تر تقسیم کردم و اولویت‌ها را روشن کردم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "What was the outcome?",
+        "lineFa": "نتیجه چه بود؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "We delivered the essential features on time.",
+            "sayFa": "بخش‌های ضروری را به‌موقع تحویل دادیم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بخش‌های ضروری را به‌موقع تحویل دادیم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بخش‌های ضروری را به‌موقع تحویل دادیم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "What did you learn from that experience?",
+        "lineFa": "از آن تجربه چه یاد گرفتید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Clear communication matters as much as technical skill.",
+            "sayFa": "ارتباط روشن به اندازه مهارت فنی مهم است.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ارتباط روشن به اندازه مهارت فنی مهم است. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ارتباط روشن به اندازه مهارت فنی مهم است. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «مصاحبه شغلی و مثال مشخص» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-deadline",
+    "title": "Deadline",
+    "titleFa": "مذاکره برای مهلت واقعی",
+    "settingFa": "موقعیت واقعی: مذاکره برای مهلت واقعی. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B2-C1",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "business"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Can the report be ready by tomorrow?",
+        "lineFa": "گزارش می‌تواند تا فردا آماده شود؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I can finish the summary, but the full analysis needs longer.",
+            "sayFa": "خلاصه را تمام می‌کنم اما تحلیل کامل زمان بیشتری می‌خواهد.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: خلاصه را تمام می‌کنم اما تحلیل کامل زمان بیشتری می‌خواهد. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: خلاصه را تمام می‌کنم اما تحلیل کامل زمان بیشتری می‌خواهد. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "What is holding it up?",
+        "lineFa": "چه چیزی عقبش انداخته است؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "We are still waiting for the final figures.",
+            "sayFa": "هنوز منتظر ارقام نهایی هستیم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: هنوز منتظر ارقام نهایی هستیم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: هنوز منتظر ارقام نهایی هستیم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "When could you deliver the complete version?",
+        "lineFa": "نسخه کامل را چه زمانی می‌توانید تحویل دهید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Friday would be realistic if the figures arrive today.",
+            "sayFa": "اگر ارقام امروز برسند، جمعه واقع‌بینانه است.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: اگر ارقام امروز برسند، جمعه واقع‌بینانه است. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: اگر ارقام امروز برسند، جمعه واقع‌بینانه است. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Let us agree on Friday, then.",
+        "lineFa": "پس روی جمعه توافق کنیم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Thank you. I will send a progress update tomorrow.",
+            "sayFa": "ممنون. فردا گزارش پیشرفت می‌فرستم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنون. فردا گزارش پیشرفت می‌فرستم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنون. فردا گزارش پیشرفت می‌فرستم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «مذاکره برای مهلت واقعی» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-rental",
+    "title": "Rental",
+    "titleFa": "بازدید خانه اجاره‌ای",
+    "settingFa": "موقعیت واقعی: بازدید خانه اجاره‌ای. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "What would you like to know about the flat?",
+        "lineFa": "درباره آپارتمان چه می‌خواهید بدانید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Are any bills included in the rent?",
+            "sayFa": "آیا هزینه‌ای در اجاره حساب شده است؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: آیا هزینه‌ای در اجاره حساب شده است؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: آیا هزینه‌ای در اجاره حساب شده است؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Water is included, but electricity is separate.",
+        "lineFa": "آب حساب شده اما برق جداست.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "How long is the minimum contract?",
+            "sayFa": "حداقل مدت قرارداد چقدر است؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: حداقل مدت قرارداد چقدر است؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: حداقل مدت قرارداد چقدر است؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "The initial contract is for twelve months.",
+        "lineFa": "قرارداد اولیه دوازده‌ماهه است.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Could I read the terms before making a decision?",
+            "sayFa": "پیش از تصمیم می‌شود شرایط را بخوانم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: پیش از تصمیم می‌شود شرایط را بخوانم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: پیش از تصمیم می‌شود شرایط را بخوانم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Certainly. I can email them to you.",
+        "lineFa": "حتماً. می‌توانم ایمیل کنم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "That would be helpful. Thank you.",
+            "sayFa": "خیلی مفید است. ممنون.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: خیلی مفید است. ممنون. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: خیلی مفید است. ممنون. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «بازدید خانه اجاره‌ای» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-bank",
+    "title": "Bank",
+    "titleFa": "پرسیدن هزینه خدمات بانکی",
+    "settingFa": "موقعیت واقعی: پرسیدن هزینه خدمات بانکی. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "What kind of account are you interested in?",
+        "lineFa": "به چه نوع حسابی علاقه دارید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I am looking for an account with no monthly fee.",
+            "sayFa": "دنبال حسابی بدون هزینه ماهانه هستم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: دنبال حسابی بدون هزینه ماهانه هستم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: دنبال حسابی بدون هزینه ماهانه هستم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Do you need international transfers?",
+        "lineFa": "به انتقال بین‌المللی نیاز دارید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Occasionally. What are the charges?",
+            "sayFa": "گاهی. هزینه‌ها چقدر است؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: گاهی. هزینه‌ها چقدر است؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: گاهی. هزینه‌ها چقدر است؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "The charge depends on the destination.",
+        "lineFa": "هزینه به مقصد بستگی دارد.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Could you show me the fee schedule?",
+            "sayFa": "می‌شود جدول هزینه‌ها را نشان بدهید؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌شود جدول هزینه‌ها را نشان بدهید؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌شود جدول هزینه‌ها را نشان بدهید؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Of course. Here is a printed copy.",
+        "lineFa": "البته. این نسخه چاپی است.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I will review it before choosing an account.",
+            "sayFa": "پیش از انتخاب حساب بررسی‌اش می‌کنم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: پیش از انتخاب حساب بررسی‌اش می‌کنم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: پیش از انتخاب حساب بررسی‌اش می‌کنم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «پرسیدن هزینه خدمات بانکی» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-appointment",
+    "title": "Appointment",
+    "titleFa": "تغییر وقت ملاقات",
+    "settingFa": "موقعیت واقعی: تغییر وقت ملاقات. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "You have an appointment at ten on Tuesday.",
+        "lineFa": "سه‌شنبه ساعت ده وقت دارید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Could I move it to a later time?",
+            "sayFa": "می‌توانم به ساعت دیرتری تغییرش بدهم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌توانم به ساعت دیرتری تغییرش بدهم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌توانم به ساعت دیرتری تغییرش بدهم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "We have a slot at three in the afternoon.",
+        "lineFa": "ساعت سه بعدازظهر وقت داریم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "That works for me. Is it on the same day?",
+            "sayFa": "برایم مناسب است. همان روز است؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: برایم مناسب است. همان روز است؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: برایم مناسب است. همان روز است؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "Yes, Tuesday at three.",
+        "lineFa": "بله، سه‌شنبه ساعت سه.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Could you send me a confirmation?",
+            "sayFa": "می‌شود تأییدیه برایم بفرستید؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌شود تأییدیه برایم بفرستید؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌شود تأییدیه برایم بفرستید؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "You will receive a message shortly.",
+        "lineFa": "به‌زودی پیامی دریافت می‌کنید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Thank you for arranging that.",
+            "sayFa": "ممنون که هماهنگ کردید.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنون که هماهنگ کردید. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنون که هماهنگ کردید. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «تغییر وقت ملاقات» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-delivery",
+    "title": "Delivery",
+    "titleFa": "پیگیری بسته نرسیده",
+    "settingFa": "موقعیت واقعی: پیگیری بسته نرسیده. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "How can I assist you with your order?",
+        "lineFa": "چگونه درباره سفارشتان کمک کنم؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "My parcel is marked as delivered, but I have not received it.",
+            "sayFa": "بسته تحویل‌شده ثبت شده اما دریافتش نکرده‌ام.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بسته تحویل‌شده ثبت شده اما دریافتش نکرده‌ام. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بسته تحویل‌شده ثبت شده اما دریافتش نکرده‌ام. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Have you checked with your neighbours?",
+        "lineFa": "از همسایه‌ها پرسیده‌اید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, and none of them has it.",
+            "sayFa": "بله و دست هیچ‌کدام نیست.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله و دست هیچ‌کدام نیست. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله و دست هیچ‌کدام نیست. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "Could you confirm the delivery address?",
+        "lineFa": "می‌شود نشانی تحویل را تأیید کنید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "The address on the order is correct.",
+            "sayFa": "نشانی روی سفارش درست است.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: نشانی روی سفارش درست است. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: نشانی روی سفارش درست است. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "I will open an investigation with the courier.",
+        "lineFa": "با شرکت حمل پیگیری می‌کنم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Please send me the reference number.",
+            "sayFa": "لطفاً شماره پیگیری را برایم بفرستید.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: لطفاً شماره پیگیری را برایم بفرستید. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: لطفاً شماره پیگیری را برایم بفرستید. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «پیگیری بسته نرسیده» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-networking",
+    "title": "Networking",
+    "titleFa": "آشنایی حرفه‌ای در رویداد",
+    "settingFa": "موقعیت واقعی: آشنایی حرفه‌ای در رویداد. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "business"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "What brought you to this event?",
+        "lineFa": "چه چیزی شما را به این رویداد آورد؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I am interested in meeting people who work in design.",
+            "sayFa": "علاقه دارم با فعالان طراحی آشنا شوم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: علاقه دارم با فعالان طراحی آشنا شوم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: علاقه دارم با فعالان طراحی آشنا شوم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "What sort of projects do you work on?",
+        "lineFa": "روی چه نوع پروژه‌هایی کار می‌کنید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Mostly educational apps and interactive websites.",
+            "sayFa": "بیشتر برنامه‌های آموزشی و وب‌سایت‌های تعاملی.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بیشتر برنامه‌های آموزشی و وب‌سایت‌های تعاملی. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بیشتر برنامه‌های آموزشی و وب‌سایت‌های تعاملی. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "That sounds interesting. Are you working on anything new?",
+        "lineFa": "جالب است. روی چیز تازه‌ای کار می‌کنید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, a language-learning tool focused on speaking.",
+            "sayFa": "بله، ابزار یادگیری زبان با تمرکز بر گفتار.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله، ابزار یادگیری زبان با تمرکز بر گفتار. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله، ابزار یادگیری زبان با تمرکز بر گفتار. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Shall we exchange contact details?",
+        "lineFa": "اطلاعات تماس را ردوبدل کنیم؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Certainly. It was good to meet you.",
+            "sayFa": "حتماً. از آشنایی با شما خوشحال شدم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: حتماً. از آشنایی با شما خوشحال شدم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: حتماً. از آشنایی با شما خوشحال شدم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «آشنایی حرفه‌ای در رویداد» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-study",
+    "title": "Study",
+    "titleFa": "برنامه مطالعه گروهی",
+    "settingFa": "موقعیت واقعی: برنامه مطالعه گروهی. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "When shall we study together?",
+        "lineFa": "چه زمانی با هم درس بخوانیم؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "How about Wednesday afternoon?",
+            "sayFa": "چهارشنبه بعدازظهر چطور است؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: چهارشنبه بعدازظهر چطور است؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: چهارشنبه بعدازظهر چطور است؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "I have a class until four.",
+        "lineFa": "تا ساعت چهار کلاس دارم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Then let us meet at half past four.",
+            "sayFa": "پس ساعت چهار و نیم دیدار کنیم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: پس ساعت چهار و نیم دیدار کنیم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: پس ساعت چهار و نیم دیدار کنیم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "What should we work on first?",
+        "lineFa": "اول روی چه چیزی کار کنیم؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I would like to practise the speaking questions.",
+            "sayFa": "می‌خواهم سؤال‌های گفتاری را تمرین کنم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌خواهم سؤال‌های گفتاری را تمرین کنم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌خواهم سؤال‌های گفتاری را تمرین کنم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Good idea. I will bring my notes.",
+        "lineFa": "فکر خوبی است. یادداشت‌هایم را می‌آورم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Great, I will bring a few examples.",
+            "sayFa": "عالی است، چند مثال می‌آورم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: عالی است، چند مثال می‌آورم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: عالی است، چند مثال می‌آورم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «برنامه مطالعه گروهی» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-museum",
+    "title": "Museum",
+    "titleFa": "بازدید موزه و راهنمای صوتی",
+    "settingFa": "موقعیت واقعی: بازدید موزه و راهنمای صوتی. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Would you like a ticket for the main exhibition?",
+        "lineFa": "بلیت نمایشگاه اصلی می‌خواهید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, and is an audio guide available?",
+            "sayFa": "بله، راهنمای صوتی هم هست؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله، راهنمای صوتی هم هست؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله، راهنمای صوتی هم هست؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "It is available in several languages.",
+        "lineFa": "به چند زبان موجود است.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Does it include English?",
+            "sayFa": "انگلیسی هم دارد؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: انگلیسی هم دارد؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: انگلیسی هم دارد؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "Yes. You can collect it at the desk.",
+        "lineFa": "بله. می‌توانید از میز دریافتش کنید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "How long does the exhibition usually take?",
+            "sayFa": "بازدید معمولاً چقدر زمان می‌برد؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بازدید معمولاً چقدر زمان می‌برد؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بازدید معمولاً چقدر زمان می‌برد؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Most visitors spend about an hour.",
+        "lineFa": "بیشتر بازدیدکنندگان حدود یک ساعت می‌مانند.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Thank you. I will start with the first gallery.",
+            "sayFa": "ممنون. از سالن اول شروع می‌کنم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنون. از سالن اول شروع می‌کنم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنون. از سالن اول شروع می‌کنم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «بازدید موزه و راهنمای صوتی» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-train",
+    "title": "Train",
+    "titleFa": "تغییر بلیت قطار",
+    "settingFa": "موقعیت واقعی: تغییر بلیت قطار. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "What would you like to change?",
+        "lineFa": "چه چیزی را می‌خواهید تغییر دهید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I need to travel on Friday instead of Thursday.",
+            "sayFa": "باید به‌جای پنجشنبه جمعه سفر کنم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: باید به‌جای پنجشنبه جمعه سفر کنم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: باید به‌جای پنجشنبه جمعه سفر کنم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Is your ticket flexible?",
+        "lineFa": "بلیتتان قابل تغییر است؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I am not sure. Could you check the conditions?",
+            "sayFa": "مطمئن نیستم. می‌شود شرایط را بررسی کنید؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: مطمئن نیستم. می‌شود شرایط را بررسی کنید؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: مطمئن نیستم. می‌شود شرایط را بررسی کنید؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "There may be a difference in price.",
+        "lineFa": "ممکن است تفاوت قیمت داشته باشد.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Please tell me the total before making the change.",
+            "sayFa": "لطفاً پیش از تغییر، مبلغ کل را بگویید.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: لطفاً پیش از تغییر، مبلغ کل را بگویید. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: لطفاً پیش از تغییر، مبلغ کل را بگویید. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "The additional cost is eight pounds.",
+        "lineFa": "هزینه اضافی هشت پوند است.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "That is acceptable. Please go ahead.",
+            "sayFa": "قابل قبول است. لطفاً انجام دهید.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: قابل قبول است. لطفاً انجام دهید. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: قابل قبول است. لطفاً انجام دهید. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «تغییر بلیت قطار» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-lost",
+    "title": "Lost",
+    "titleFa": "گزارش کیف گمشده",
+    "settingFa": "موقعیت واقعی: گزارش کیف گمشده. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Can you describe the item you lost?",
+        "lineFa": "می‌توانید وسیله گمشده را توصیف کنید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "It is a small black backpack with a red zip.",
+            "sayFa": "کوله‌پشتی سیاه کوچکی با زیپ قرمز است.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: کوله‌پشتی سیاه کوچکی با زیپ قرمز است. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: کوله‌پشتی سیاه کوچکی با زیپ قرمز است. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Where did you last see it?",
+        "lineFa": "آخرین بار کجا دیدیدش؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "On the bus, beside my seat.",
+            "sayFa": "در اتوبوس، کنار صندلی‌ام.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: در اتوبوس، کنار صندلی‌ام. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: در اتوبوس، کنار صندلی‌ام. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "Was there anything distinctive inside?",
+        "lineFa": "چیز مشخصی داخلش بود؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "A blue notebook with my name on the cover.",
+            "sayFa": "دفتر آبی با نامم روی جلد.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: دفتر آبی با نامم روی جلد. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: دفتر آبی با نامم روی جلد. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Please leave a contact number.",
+        "lineFa": "لطفاً شماره تماس بگذارید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Of course. Could I have a reference number too?",
+            "sayFa": "حتماً. می‌شود شماره پیگیری هم بگیرم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: حتماً. می‌شود شماره پیگیری هم بگیرم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: حتماً. می‌شود شماره پیگیری هم بگیرم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «گزارش کیف گمشده» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-presentation",
+    "title": "Presentation",
+    "titleFa": "پاسخ به سؤال در ارائه",
+    "settingFa": "موقعیت واقعی: پاسخ به سؤال در ارائه. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B2-C1",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "business"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Could you explain what this chart shows?",
+        "lineFa": "می‌شود توضیح دهید نمودار چه چیزی را نشان می‌دهد؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "It compares the results before and after the change.",
+            "sayFa": "نتایج پیش و پس از تغییر را مقایسه می‌کند.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: نتایج پیش و پس از تغییر را مقایسه می‌کند. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: نتایج پیش و پس از تغییر را مقایسه می‌کند. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Does that prove the change caused the improvement?",
+        "lineFa": "ثابت می‌کند تغییر باعث بهبود شده است؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Not on its own. Other factors may have contributed.",
+            "sayFa": "به‌تنهایی نه. عوامل دیگری هم ممکن است نقش داشته باشند.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: به‌تنهایی نه. عوامل دیگری هم ممکن است نقش داشته باشند. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: به‌تنهایی نه. عوامل دیگری هم ممکن است نقش داشته باشند. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "What further information would you need?",
+        "lineFa": "به چه اطلاعات دیگری نیاز دارید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "A comparison group and a longer observation period.",
+            "sayFa": "گروه مقایسه و دوره مشاهده طولانی‌تر.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: گروه مقایسه و دوره مشاهده طولانی‌تر. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: گروه مقایسه و دوره مشاهده طولانی‌تر. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Thank you for clarifying that.",
+        "lineFa": "ممنون که روشن کردید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Thank you for raising an important question.",
+            "sayFa": "ممنون که سؤال مهمی مطرح کردید.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ممنون که سؤال مهمی مطرح کردید. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ممنون که سؤال مهمی مطرح کردید. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «پاسخ به سؤال در ارائه» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-neighbour",
+    "title": "Neighbour",
+    "titleFa": "درخواست محترمانه کاهش سروصدا",
+    "settingFa": "موقعیت واقعی: درخواست محترمانه کاهش سروصدا. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Is everything all right?",
+        "lineFa": "همه چیز خوب است؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I wanted to ask about the noise late at night.",
+            "sayFa": "می‌خواستم درباره سروصدای آخر شب صحبت کنم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌خواستم درباره سروصدای آخر شب صحبت کنم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌خواستم درباره سروصدای آخر شب صحبت کنم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "I did not realise you could hear it.",
+        "lineFa": "نمی‌دانستم می‌توانید بشنویدش.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "The walls are quite thin, so it carries through.",
+            "sayFa": "دیوارها نازک‌اند و صدا منتقل می‌شود.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: دیوارها نازک‌اند و صدا منتقل می‌شود. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: دیوارها نازک‌اند و صدا منتقل می‌شود. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "What time would be better for you?",
+        "lineFa": "چه زمانی برایتان بهتر است؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Could you keep it down after ten, please?",
+            "sayFa": "می‌شود بعد از ده صدا را کمتر کنید؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌شود بعد از ده صدا را کمتر کنید؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌شود بعد از ده صدا را کمتر کنید؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Of course. Thanks for telling me.",
+        "lineFa": "البته. ممنون که گفتید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I appreciate your understanding.",
+            "sayFa": "از درکتان ممنونم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: از درکتان ممنونم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: از درکتان ممنونم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «درخواست محترمانه کاهش سروصدا» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-volunteer",
+    "title": "Volunteer",
+    "titleFa": "ثبت‌نام کار داوطلبانه",
+    "settingFa": "موقعیت واقعی: ثبت‌نام کار داوطلبانه. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Have you volunteered with us before?",
+        "lineFa": "قبلاً با ما داوطلبانه کار کرده‌اید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "No, but I would like to help.",
+            "sayFa": "نه اما دوست دارم کمک کنم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: نه اما دوست دارم کمک کنم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: نه اما دوست دارم کمک کنم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "What days are you available?",
+        "lineFa": "چه روزهایی وقت دارید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I am free on Saturday mornings.",
+            "sayFa": "صبح‌های شنبه آزادم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: صبح‌های شنبه آزادم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: صبح‌های شنبه آزادم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "Would you prefer sorting books or welcoming visitors?",
+        "lineFa": "مرتب کردن کتاب یا استقبال از بازدیدکننده را ترجیح می‌دهید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I would enjoy welcoming visitors.",
+            "sayFa": "از استقبال بازدیدکنندگان لذت می‌برم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: از استقبال بازدیدکنندگان لذت می‌برم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: از استقبال بازدیدکنندگان لذت می‌برم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "We provide a short introduction before you start.",
+        "lineFa": "پیش از شروع آموزش کوتاهی می‌دهیم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "That sounds helpful. When should I arrive?",
+            "sayFa": "خوب است. چه زمانی بیایم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: خوب است. چه زمانی بیایم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: خوب است. چه زمانی بیایم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «ثبت‌نام کار داوطلبانه» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-opinion",
+    "title": "Opinion",
+    "titleFa": "بیان نظر با پذیرش دیدگاه دیگر",
+    "settingFa": "موقعیت واقعی: بیان نظر با پذیرش دیدگاه دیگر. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B2-C1",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Do you think everyone should work from home?",
+        "lineFa": "فکر می‌کنید همه باید از خانه کار کنند؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "I think flexibility is useful, but it depends on the role.",
+            "sayFa": "انعطاف مفید است اما به نوع کار بستگی دارد.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: انعطاف مفید است اما به نوع کار بستگی دارد. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: انعطاف مفید است اما به نوع کار بستگی دارد. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Some people say it weakens teamwork.",
+        "lineFa": "بعضی می‌گویند کار تیمی را ضعیف می‌کند.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "That is a fair concern, especially for new employees.",
+            "sayFa": "نگرانی قابل قبولی است، مخصوصاً برای کارکنان تازه.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: نگرانی قابل قبولی است، مخصوصاً برای کارکنان تازه. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: نگرانی قابل قبولی است، مخصوصاً برای کارکنان تازه. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "So what would you recommend?",
+        "lineFa": "پس چه توصیه می‌کنید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "A mixed approach with clear expectations and regular meetings.",
+            "sayFa": "رویکرد ترکیبی با انتظارات روشن و جلسات منظم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: رویکرد ترکیبی با انتظارات روشن و جلسات منظم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: رویکرد ترکیبی با انتظارات روشن و جلسات منظم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Could that work for a small team?",
+        "lineFa": "برای گروه کوچک هم جواب می‌دهد؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Possibly, provided the team reviews what is working.",
+            "sayFa": "شاید، به شرطی که گروه روش‌های مؤثر را بررسی کند.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: شاید، به شرطی که گروه روش‌های مؤثر را بررسی کند. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: شاید، به شرطی که گروه روش‌های مؤثر را بررسی کند. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «بیان نظر با پذیرش دیدگاه دیگر» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-repair",
+    "title": "Repair",
+    "titleFa": "گزارش مشکل به تعمیرکار",
+    "settingFa": "موقعیت واقعی: گزارش مشکل به تعمیرکار. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "When did the problem start?",
+        "lineFa": "مشکل از چه زمانی شروع شد؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "The washing machine began making a loud noise yesterday.",
+            "sayFa": "ماشین لباس‌شویی دیروز صدای بلندی پیدا کرد.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: ماشین لباس‌شویی دیروز صدای بلندی پیدا کرد. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: ماشین لباس‌شویی دیروز صدای بلندی پیدا کرد. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Does it happen throughout the cycle?",
+        "lineFa": "در تمام چرخه اتفاق می‌افتد؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "No, only when it starts spinning.",
+            "sayFa": "نه، فقط وقتی شروع به چرخیدن می‌کند.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: نه، فقط وقتی شروع به چرخیدن می‌کند. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: نه، فقط وقتی شروع به چرخیدن می‌کند. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "Have you used it since then?",
+        "lineFa": "از آن زمان استفاده‌اش کرده‌اید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "No, I stopped using it and switched it off.",
+            "sayFa": "نه، استفاده را متوقف و خاموشش کردم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: نه، استفاده را متوقف و خاموشش کردم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: نه، استفاده را متوقف و خاموشش کردم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "I can arrange a visit tomorrow.",
+        "lineFa": "می‌توانم برای فردا بازدید هماهنگ کنم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Could you confirm the call-out fee first?",
+            "sayFa": "می‌شود اول هزینه بازدید را مشخص کنید؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: می‌شود اول هزینه بازدید را مشخص کنید؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: می‌شود اول هزینه بازدید را مشخص کنید؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «گزارش مشکل به تعمیرکار» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-gym",
+    "title": "Gym",
+    "titleFa": "پرسیدن شرایط عضویت باشگاه",
+    "settingFa": "موقعیت واقعی: پرسیدن شرایط عضویت باشگاه. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "A2-B1",
+    "accent": "us",
+    "topics": [
+      "daily",
+      "life"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Are you interested in a membership?",
+        "lineFa": "به عضویت علاقه دارید؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, could you explain the different options?",
+            "sayFa": "بله، می‌شود گزینه‌ها را توضیح دهید؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله، می‌شود گزینه‌ها را توضیح دهید؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله، می‌شود گزینه‌ها را توضیح دهید؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "We offer monthly and annual plans.",
+        "lineFa": "برنامه ماهانه و سالانه داریم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Can I try a session before joining?",
+            "sayFa": "پیش از عضویت می‌توانم یک جلسه امتحان کنم؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: پیش از عضویت می‌توانم یک جلسه امتحان کنم؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: پیش از عضویت می‌توانم یک جلسه امتحان کنم؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "You can book an introductory session.",
+        "lineFa": "می‌توانید جلسه آشنایی رزرو کنید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Are the classes included in the monthly fee?",
+            "sayFa": "کلاس‌ها در هزینه ماهانه حساب شده‌اند؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: کلاس‌ها در هزینه ماهانه حساب شده‌اند؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: کلاس‌ها در هزینه ماهانه حساب شده‌اند؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Most classes are included, but some cost extra.",
+        "lineFa": "بیشتر کلاس‌ها بله اما بعضی هزینه جدا دارند.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Please show me which ones have an extra charge.",
+            "sayFa": "لطفاً نشان بدهید کدام‌ها هزینه اضافه دارند.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: لطفاً نشان بدهید کدام‌ها هزینه اضافه دارند. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: لطفاً نشان بدهید کدام‌ها هزینه اضافه دارند. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «پرسیدن شرایط عضویت باشگاه» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
+      }
+    ]
+  },
+  {
+    "id": "practice-remote",
+    "title": "Remote",
+    "titleFa": "رفع ابهام در جلسه آنلاین",
+    "settingFa": "موقعیت واقعی: رفع ابهام در جلسه آنلاین. گفت‌وگو را با سؤال روشن و پاسخ مرتبط پیش ببر.",
+    "goalFa": "چهار مرحله گفت‌وگو را کامل کن؛ سؤال را بفهم، جزئیات بده، ابهام را رفع کن و مؤدبانه تمام کن.",
+    "cefr": "B1-B2",
+    "accent": "gb",
+    "topics": [
+      "daily",
+      "business"
+    ],
+    "nodes": [
+      {
+        "id": "n1",
+        "line": "Can everyone hear me clearly?",
+        "lineFa": "همه صدایم را واضح می‌شنوند؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Your audio is breaking up a little.",
+            "sayFa": "صدایتان کمی قطع و وصل می‌شود.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: صدایتان کمی قطع و وصل می‌شود. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n2"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: صدایتان کمی قطع و وصل می‌شود. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n1"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n2",
+        "line": "Is it better now?",
+        "lineFa": "حالا بهتر است؟",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Yes, but could you repeat the last point?",
+            "sayFa": "بله اما می‌شود نکته آخر را تکرار کنید؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بله اما می‌شود نکته آخر را تکرار کنید؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n3"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بله اما می‌شود نکته آخر را تکرار کنید؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n2"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n3",
+        "line": "We need to review the proposal before Friday.",
+        "lineFa": "باید پیش از جمعه پیشنهاد را بررسی کنیم.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Does that include the budget section?",
+            "sayFa": "بخش بودجه را هم شامل می‌شود؟",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: بخش بودجه را هم شامل می‌شود؟ برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "n4"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: بخش بودجه را هم شامل می‌شود؟ پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n3"
+          }
+        ],
+        "endFa": ""
+      },
+      {
+        "id": "n4",
+        "line": "Yes, please review that as well.",
+        "lineFa": "بله، آن را هم بررسی کنید.",
+        "hintFa": "ابتدا هدف سؤال را تشخیص بده؛ پاسخ باید مرتبط، مشخص و مؤدبانه باشد.",
+        "options": [
+          {
+            "id": "a",
+            "say": "Understood. I will add my comments by Thursday.",
+            "sayFa": "متوجه شدم. تا پنجشنبه نظرهایم را اضافه می‌کنم.",
+            "correct": true,
+            "feedbackFa": "پاسخ مرتبط و روشن: متوجه شدم. تا پنجشنبه نظرهایم را اضافه می‌کنم. برای تلفظ طبیعی، واژه‌های اطلاعاتی جمله را برجسته کن.",
+            "next": "end"
+          },
+          {
+            "id": "b",
+            "say": "That is not what I wanted to discuss.",
+            "sayFa": "این چیزی نیست که می‌خواستم درباره‌اش صحبت کنم.",
+            "correct": false,
+            "feedbackFa": "این پاسخ به سؤال فعلی جواب نمی‌دهد. هدف این مرحله: متوجه شدم. تا پنجشنبه نظرهایم را اضافه می‌کنم. پاسخ نمونه را بشنو و دوباره تلاش کن.",
+            "next": "n4"
+          }
+        ],
+        "endFa": "مسیر «رفع ابهام در جلسه آنلاین» کامل شد. حالا بدون متن، چهار پاسخ را دوباره بگو و جزئیات را با شرایط خودت عوض کن."
       }
     ]
   }

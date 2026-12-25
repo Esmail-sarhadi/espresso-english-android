@@ -56,6 +56,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.style.TextAlign
+import ir.esmail.espresso.ui.theme.LtrTextStyle
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -167,7 +171,7 @@ fun ExploreScreen(
         CategoryItem("grammar", "گرامر", "${Fa.num(bundle.episodes.count { it.category == "grammar" })} درس کاربردی", Icons.Rounded.School, palette.accent) {
             onOpenLibraryFilter("category", "grammar")
         },
-        CategoryItem("speaking", "تمرین مکالمه", "۴۰۰ تمرین کوتاه با بازخورد", Icons.Rounded.Forum, palette.mint, onOpenConversations),
+        CategoryItem("speaking", "تمرین مکالمه", "${Fa.num(bundle.conversations.size)} تمرین با بازخورد", Icons.Rounded.Forum, palette.mint, onOpenConversations),
         CategoryItem("stories", "داستان و کتاب", "${Fa.num(stories.size)} داستان سطح‌بندی‌شده", Icons.Rounded.AutoStories, palette.mint) {
             onOpenLibraryFilter("collection", "stories")
         },
@@ -223,18 +227,25 @@ fun ExploreScreen(
         }
 
         item {
-            Column(Modifier.padding(horizontal = 18.dp).tourAnchor(A.EXPLORE_LEVELS)) {
-                SectionTitle(title = "منابع سطح‌بندی‌شده")
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "سطح واقعی هر درس، بدون برچسب الکی؛ روی سطح خودت بزن.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = palette.textTertiary,
-                )
+            Column(Modifier.padding(horizontal = 18.dp)) {
+                Column(Modifier.fillMaxWidth()) {
+                    SectionTitle(title = "منابع سطح‌بندی‌شده")
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "سطح واقعی هر درس، بدون برچسب الکی؛ روی سطح خودت بزن.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = palette.textTertiary,
+                    )
+                }
                 Spacer(Modifier.height(12.dp))
                 LEVELS.chunked(2).forEachIndexed { rowIndex, pair ->
                     if (rowIndex > 0) Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .then(if (rowIndex == 0) Modifier.tourAnchor(A.EXPLORE_LEVELS) else Modifier),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
                         pair.forEach { level ->
                             val count = bundle.episodes.count { Fa.cefrBucket(it.cefr) == level.cefr }
                             LevelTile(
@@ -277,7 +288,7 @@ fun ExploreScreen(
                         CourseCard(
                             title = "مکالمه و نقش‌آفرینی",
                             subtitle = "جواب بده، نمرهٔ تلفظ بگیر",
-                            meta = "۴ سناریو · آفلاین",
+                            meta = "۲۸ سناریو · چهار مرحله",
                             icon = Icons.Rounded.Forum,
                             color = palette.coral,
                             onClick = onOpenRoleplay,
@@ -285,7 +296,7 @@ fun ExploreScreen(
                     }
                     item {
                         CourseCard(
-                            title = "۴۰۰ تمرین مکالمه",
+                            title = "تمرین‌های مکالمه",
                             subtitle = "تمرین کوتاه با بازخورد واژه‌به‌واژه",
                             meta = "${Fa.num(bundle.conversations.size)} تمرین · A1 تا C2",
                             icon = Icons.Rounded.RecordVoiceOver,
@@ -460,69 +471,140 @@ fun ExploreScreen(
 private fun LevelTile(level: LevelInfo, count: Int, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val palette = espresso
     val available = count > 0
-    val ink = if (level.color.luminance() > 0.55f) Color(0xFF17121E) else Color(0xFFFFFFFF)
+    val shape = RoundedCornerShape(22.dp)
+    val badgeInk = if (level.color.luminance() > 0.42f) Color(0xFF1A121E) else Color(0xFFFFFFFF)
+    val badgeDeep = lerp(level.color, Color(0xFF17101F), if (palette.isDark) 0.34f else 0.22f)
+    val levelIndex = LEVELS.indexOfFirst { it.cefr == level.cefr }.coerceAtLeast(0)
+    val levelArt: Pair<Int, Int> = when (level.cefr) {
+        "A1" -> R.drawable.ic3d_vocab to R.drawable.ic3d_vocab_light
+        "A2" -> R.drawable.ic3d_stories to R.drawable.ic3d_stories_light
+        "B1" -> R.drawable.ic3d_conversation to R.drawable.ic3d_conversation_light
+        "B2" -> R.drawable.ic3d_podcasts to R.drawable.ic3d_podcasts_light
+        "C1" -> R.drawable.ic3d_grammar to R.drawable.ic3d_grammar_light
+        else -> R.drawable.ic3d_exam to R.drawable.ic3d_exam_light
+    }
+
     Column(
         modifier = modifier
-            .height(104.dp)
-            .clip(RoundedCornerShape(20.dp))
+            .height(166.dp)
+            .shadow(if (available) 8.dp else 0.dp, shape)
+            .clip(shape)
+            .background(palette.surface)
             .background(
-                if (available) {
-                    Brush.linearGradient(listOf(level.color, level.color.copy(alpha = 0.78f)))
-                } else {
-                    Brush.linearGradient(listOf(palette.surfaceHigh, palette.surface))
-                },
+                Brush.linearGradient(
+                    colors = if (palette.isDark) {
+                        listOf(level.color.copy(alpha = 0.26f), palette.surface, palette.surfaceHigh)
+                    } else {
+                        listOf(palette.surface, level.color.copy(alpha = 0.15f), Color.White)
+                    },
+                ),
             )
             .border(
-                1.dp,
-                if (available) level.color.copy(alpha = 0.55f) else palette.outline,
-                RoundedCornerShape(20.dp),
+                width = 1.2.dp,
+                brush = Brush.linearGradient(
+                    colors = listOf(
+                        level.color.copy(alpha = if (available) 0.9f else 0.3f),
+                        level.color.copy(alpha = 0.22f),
+                        palette.accent.copy(alpha = 0.32f),
+                    ),
+                ),
+                shape = shape,
             )
             .clickable(enabled = available, onClick = onClick)
-            .padding(14.dp),
+            .padding(horizontal = 12.dp, vertical = 11.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = level.cefr,
-                style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold),
-                color = if (available) ink else palette.textTertiary,
-            )
-            Spacer(Modifier.weight(1f))
-            val levelArt: Pair<Int, Int>? = when (level.cefr) {
-                "A1" -> R.drawable.ic3d_vocab to R.drawable.ic3d_vocab_light
-                "A2" -> R.drawable.ic3d_stories to R.drawable.ic3d_stories_light
-                "B1" -> R.drawable.ic3d_conversation to R.drawable.ic3d_conversation_light
-                "B2" -> R.drawable.ic3d_podcasts to R.drawable.ic3d_podcasts_light
-                "C1" -> R.drawable.ic3d_grammar to R.drawable.ic3d_grammar_light
-                "C2" -> R.drawable.ic3d_exam to R.drawable.ic3d_exam_light
-                else -> null
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(46.dp)
+                    .shadow(4.dp, RoundedCornerShape(15.dp))
+                    .clip(RoundedCornerShape(15.dp))
+                    .background(Brush.linearGradient(listOf(level.color, badgeDeep)))
+                    .border(
+                        1.dp,
+                        Brush.linearGradient(
+                            listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0.08f)),
+                        ),
+                        RoundedCornerShape(15.dp),
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = level.cefr,
+                    style = LtrTextStyle.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold),
+                    color = badgeInk,
+                    textAlign = TextAlign.Center,
+                )
             }
-            if (levelArt != null && available) {
+
+            Box(
+                modifier = Modifier
+                    .size(58.dp)
+                    .background(
+                        Brush.radialGradient(
+                            colors = listOf(level.color.copy(alpha = 0.34f), Color.Transparent),
+                        ),
+                        CircleShape,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
                 Image(
                     painter = painterResource(if (palette.isDark) levelArt.first else levelArt.second),
                     contentDescription = null,
-                    modifier = Modifier.size(30.dp),
+                    modifier = Modifier.size(50.dp),
+                    contentScale = ContentScale.Fit,
                 )
-                Spacer(Modifier.width(6.dp))
             }
-            Text(
-                text = level.en,
-                style = MaterialTheme.typography.labelSmall,
-                color = if (available) ink.copy(alpha = 0.75f) else palette.textTertiary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
         }
-        Spacer(Modifier.weight(1f))
+
+        Spacer(Modifier.height(7.dp))
         Text(
             text = level.fa,
-            style = MaterialTheme.typography.titleSmall,
-            color = if (available) ink else palette.textSecondary,
+            style = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp),
+            fontWeight = FontWeight.ExtraBold,
+            color = palette.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Clip,
         )
         Spacer(Modifier.height(2.dp))
         Text(
             text = if (available) "${Fa.num(count)} درس" else "به‌زودی",
-            style = MaterialTheme.typography.labelSmall,
-            color = if (available) ink.copy(alpha = 0.8f) else palette.textTertiary,
+            style = MaterialTheme.typography.labelMedium,
+            color = palette.textSecondary,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+        )
+        Spacer(Modifier.height(6.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
+            for (i in 0 until 6) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(3.5.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(
+                            if (i <= levelIndex && available) level.color
+                            else palette.outline.copy(alpha = 0.55f),
+                        ),
+                )
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = level.en,
+            style = LtrTextStyle.copy(fontSize = 9.5.sp, fontWeight = FontWeight.Medium),
+            color = palette.textTertiary,
+            textAlign = TextAlign.Left,
+            maxLines = 1,
+            overflow = TextOverflow.Clip,
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -558,7 +640,7 @@ private fun CourseCard(
             val courseArt: Pair<Int, Int>? = when (title) {
                 "قصه‌های کوتاه" -> R.drawable.ic3d_stories to R.drawable.ic3d_stories_light
                 "مکالمه و نقش‌آفرینی" -> R.drawable.ic3d_conversation to R.drawable.ic3d_conversation_light
-                "۴۰۰ تمرین مکالمه" -> R.drawable.ic3d_mic to R.drawable.ic3d_mic_light
+                "تمرین‌های مکالمه" -> R.drawable.ic3d_mic to R.drawable.ic3d_mic_light
                 "واژگان در بافت" -> R.drawable.ic3d_vocab to R.drawable.ic3d_vocab_light
                 "گرامر کاربردی" -> R.drawable.ic3d_grammar to R.drawable.ic3d_grammar_light
                 else -> null

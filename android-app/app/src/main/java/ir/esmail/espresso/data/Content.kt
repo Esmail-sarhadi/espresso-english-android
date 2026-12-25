@@ -102,6 +102,8 @@ data class PodcastRef(
     val whyFa: String = "",
     val tags: List<String> = emptyList(),
     val badge: String = "",
+    val lessonIds: List<String> = emptyList(),
+    val studyStepsFa: List<String> = emptyList(),
 )
 
 /**
@@ -138,6 +140,10 @@ data class ConversationDrill(
     val reply: String,
     val replyFa: String = "",
     val tipFa: String = "",
+    val focus: String = "",
+    val ipa: String = "",
+    val contrast: String = "",
+    val practiceStepsFa: List<String> = emptyList(),
 )
 
 /** Everything the UI needs, resolved once. */

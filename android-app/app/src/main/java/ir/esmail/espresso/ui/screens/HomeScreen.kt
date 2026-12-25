@@ -151,7 +151,7 @@ fun HomeScreen(
                 Spacer(Modifier.height(12.dp))
                 val cats = listOf(
                     CategoryItem(
-                        "talk", "تمرین مکالمه", "۴۰۰ تمرین کوتاه با بازخورد تلفظ",
+                        "talk", "تمرین مکالمه", "${Fa.num(bundle.conversations.size)} تمرین و آزمایشگاه تلفظ",
                         Icons.Rounded.Forum, palette.mint, onOpenConversations,
                     ),
                     CategoryItem(
@@ -170,6 +170,8 @@ fun HomeScreen(
                         "music", "آهنگ", "متن همگام با ترجمه",
                         Icons.Rounded.MusicNote, palette.coral, onOpenSongs,
                     ),
+                    CategoryItem("pronunciation", "آزمایشگاه تلفظ", "۳۰ الگو و ۹۰ جمله هدفمند", Icons.Rounded.Mic, palette.lilac, onOpenConversations),
+                    CategoryItem("speaking", "نقش‌آفرینی", "۲۸ موقعیت چندمرحله‌ای", Icons.Rounded.Forum, palette.mint, onOpenRoleplay),
                     CategoryItem(
                         "all", "همه دسته‌ها", "مرور منظم کاوش",
                         Icons.Rounded.GridView, palette.accent, onOpenExplore,
@@ -185,10 +187,13 @@ fun HomeScreen(
         }
 
         item {
-            Column(Modifier.padding(horizontal = 18.dp).tourAnchor(ir.esmail.espresso.tour.A.HOME_TOOLS)) {
+            Column(Modifier.padding(horizontal = 18.dp)) {
                 SectionTitle(title = "ابزارهای هوشمند", trailing = null, onTrailingClick = null)
                 Spacer(Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    modifier = Modifier.tourAnchor(ir.esmail.espresso.tour.A.HOME_TOOLS),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
                     ToolCard(
                         title = "تشخیص آهنگ",
                         subtitle = "متن آهنگ با ترجمه",
@@ -305,26 +310,11 @@ private fun TalkHero(onClick: () -> Unit) {
             .tourAnchor(ir.esmail.espresso.tour.A.HOME_TALK)
             .clickable(onClick = onClick),
     ) {
-        Image(
-            painter = painterResource(if (palette.isDark) R.drawable.hero_talk else R.drawable.hero_talk_light),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        0f to Color.Transparent,
-                        0.42f to palette.background.copy(alpha = 0.40f),
-                        1f to palette.background.copy(alpha = 0.95f),
-                    ),
-                ),
-        )
-        Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
+        Row(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(palette.surfaceHigh, palette.surface)))
+            .border(1.dp, palette.accent.copy(alpha = 0.22f), RoundedCornerShape(28.dp)).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1.35f).padding(end = 12.dp)) {
             Text(
-                text = "AI Speaking · آفلاین",
+                text = "SPEAKING STUDIO",
                 style = MaterialTheme.typography.labelMedium,
                 color = palette.mint,
             )
@@ -352,6 +342,10 @@ private fun TalkHero(onClick: () -> Unit) {
                 Spacer(Modifier.width(6.dp))
                 Text("شروع مکالمه", style = MaterialTheme.typography.labelLarge, color = palette.accentInk)
             }
+        }
+        Image(painterResource(if (palette.isDark) R.drawable.hero_talk else R.drawable.hero_talk_light),
+            contentDescription = null, contentScale = ContentScale.Crop,
+            modifier = Modifier.weight(1f).height(176.dp).clip(RoundedCornerShape(20.dp)))
         }
     }
 }
@@ -416,7 +410,7 @@ private fun Header(onOpenSettings: () -> Unit, onOpenTranslate: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painter = painterResource(R.drawable.brand_mark),
+            painter = painterResource(if (palette.isDark) R.drawable.brand_mark else R.drawable.brand_mark_light),
             contentDescription = null,
             modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)),
         )
